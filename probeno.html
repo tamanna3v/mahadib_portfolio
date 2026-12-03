@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f2ec9'/><text y='.9em' font-size='58' x='20' fill='white'>🎓</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --indigo-950:#1a1a1a;
@@ -395,6 +395,85 @@ h1,h2,.sec-title,.closing h2{font-family:Calibri,"Segoe UI",system-ui,-apple-sys
 .stat .v{font-family:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700}
 .card .ic,.member .av,.road .r .num,.pill .pi{border-radius:50%!important}
 footer{font-family:"IBM Plex Mono",monospace}
+
+/* ── POSTER LAYER (site theme): dotted cream · navy · green · yellow · Hind Siliguri · rounded navy-outlined cards ── */
+:root{--pn:#0f2a3a;--pt:#173f4f;--pg:#17b26a;--pgd:#0f9455;--pgs:#e3f5ea;--py:#f9c74f;--pc:#faf6ec}
+body{background:var(--pc)!important;background-image:radial-gradient(rgba(15,42,58,.09) 1.2px,transparent 1.2px)!important;background-size:22px 22px!important;
+  font-family:"Hind Siliguri","Hanken Grotesk",system-ui,sans-serif!important;color:#2d4250!important}
+h1,h2,h3,h4,.sec-title,.closing h2,.brand,.card h3,.member h4,.prog h4,.tier h4,.road .r h4,.press h4,.ask-card h3,.dim h4,.level h4,.impact h4{
+  font-family:"Hind Siliguri","Hanken Grotesk",system-ui,sans-serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.005em!important;font-style:normal!important}
+.sec-title{color:var(--pn)!important}
+.sec-title::after{content:".";color:var(--pg)}
+.frame .sec-title,.live .sec-title,.closing h2{color:#fff!important}
+.sec-sub{color:var(--pt)!important}
+.frame .sec-sub,.live .sec-sub{color:rgba(255,255,255,.82)!important}
+.eyebrow,.topnav a,.stat .l,.flow .node .n-d,.prog .pk,.tier .tk,.member .role,.press .pk,.level .lk,.ripple-card h3,.shot .bar span,.hero-visual .cap,.urlchip,.tier .flag,.photo-frame .tag{
+  font-family:"Hind Siliguri",system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:700!important}
+.eyebrow{color:var(--pgd)!important;font-size:14px!important}
+.hero .eyebrow,.frame .eyebrow,.live .eyebrow{color:var(--py)!important}
+.eyebrow::before{display:none!important}
+/* top bar */
+.topbar{background:rgba(250,246,236,.95)!important;border-bottom:2px solid var(--pn)!important}
+.brand{color:var(--pn)!important}
+.brand::after{color:var(--pg)!important}
+.topnav a{color:var(--pn)!important;font-size:15px!important;border-radius:999px;padding:6px 12px}
+.topnav a:hover{background:var(--pgs);color:var(--pn)!important}
+.topbar .lang-switch-btn{border:2px solid var(--pn)!important;color:var(--pn)!important;border-radius:999px!important}
+.topbar .cta{background:var(--py)!important;color:var(--pn)!important;border-color:var(--py)!important}
+.topbar .cta:hover{background:var(--pn)!important;color:#fff!important;border-color:var(--pn)!important}
+/* navy blocks */
+.hero,.frame,.live,.closing,.divide-visual,.finbox{background:var(--pn)!important}
+.closing,.divide-visual,.finbox{border-radius:32px!important}
+.hero h1 .u{color:var(--py)!important}
+.hero-visual,.shot,.dim,.level{border-radius:22px!important;border:1.5px solid rgba(255,255,255,.18)!important;background:var(--pt)!important}
+.hero-visual img,.shot img{border-radius:14px!important}
+/* buttons */
+.btn,.topbar .cta{border-radius:999px!important;font-family:"Hind Siliguri",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:15px!important}
+.btn-primary,.hero .btn-primary,.closing .btn-primary,.tier.feat .btn-primary{background:var(--pg)!important;border:2px solid var(--pg)!important;color:#fff!important}
+.btn-primary:hover,.hero .btn-primary:hover,.closing .btn-primary:hover{background:#fff!important;border-color:#fff!important;color:var(--pn)!important}
+.btn-ghost{background:transparent!important;border:2px solid #fff!important;color:#fff!important}
+.btn-ghost:hover{background:#fff!important;color:var(--pn)!important}
+/* stats → yellow / navy pills-cards */
+.stat{background:#fff!important;border:2.5px solid var(--pn)!important;border-radius:24px!important;color:var(--pn)!important}
+.stat:first-child{background:var(--py)!important;border-color:var(--py)!important}
+.stat .v{color:var(--pn)!important;font-family:"Hind Siliguri",system-ui,sans-serif!important;font-weight:700!important}
+.stat .l{color:var(--pt)!important}
+/* cards: rounded, navy outline, gentle tilt */
+.card,.pill,.tier,.ask-card,.road .r,.member,.press,.partnerstrip,.prog,.flow .node,.photo-frame{
+  background:#fff!important;border:2.5px solid var(--pn)!important;border-radius:24px!important;box-shadow:none!important}
+.card,.member,.tier,.prog,.ask-card{transform:rotate(-.6deg);transition:transform .2s ease}
+.card:nth-child(even),.member:nth-child(even),.tier:nth-child(even),.prog:nth-child(even),.ask-card:nth-child(even){transform:rotate(.6deg)}
+.card:hover,.member:hover,.tier:hover,.prog:hover,.ask-card:hover{transform:rotate(0) translateY(-3px)}
+.tier.feat,.ask-card.fund{background:var(--py)!important;border-color:var(--py)!important}
+.ask-card.collab,.ask-card.fund,.prog{border-left-width:2.5px!important}
+.partnerstrip{border-radius:999px!important}
+.flow .node{border-radius:20px!important}
+.flow .arrow{color:var(--pg)!important}
+.card .ic,.pill .pi,.dim .di,.ripple-step .rs-ic{border-radius:50%!important;background:var(--pgs)!important}
+.needlist .x{border-radius:50%!important;background:var(--py)!important;color:var(--pn)!important}
+.road .r .num,.member .av{border-radius:50%!important;background:var(--pg)!important;color:#fff!important;font-family:"Hind Siliguri",system-ui,sans-serif!important}
+.prog .map{border-radius:999px!important;background:var(--pgs)!important;color:var(--pgd)!important}
+.prog .pk,.member .role,.press .pk,.tier .tk{color:var(--pgd)!important}
+.stake span,.model-chips span,.frame-badge,.urlchip,.finbox .badge{border-radius:999px!important;font-family:"Hind Siliguri",system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+.stake span{background:var(--pgs)!important;color:var(--pgd)!important;border:none!important}
+.stake span.future{background:var(--py)!important;color:var(--pn)!important}
+.tier .flag,.photo-frame .tag{border-radius:999px!important;background:var(--pn)!important;color:#fff!important}
+.divide-visual .dv-bar,.divide-visual .dv-bar i{border-radius:999px!important}
+.divide-visual .dv-bar i{background:var(--py)!important}
+.tier li::before,.ask-card li::before{color:var(--pg)!important}
+.problem,.ask{background:transparent!important;border:none!important}
+footer{background:var(--pn)!important;font-family:"Hind Siliguri",system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important}
+@media(max-width:640px),(prefers-reduced-motion:reduce){.card,.member,.tier,.prog,.ask-card,.card:nth-child(even),.member:nth-child(even),.tier:nth-child(even),.prog:nth-child(even),.ask-card:nth-child(even){transform:none!important}}
+.topnav{gap:4px!important}
+.topnav a{white-space:nowrap;font-size:14px!important;padding:6px 9px}
+.impact{border-radius:24px!important;border:2.5px solid var(--pn)!important}
+.impact.a{background:var(--pn)!important}
+.impact.b{background:var(--py)!important;border-color:var(--py)!important;color:var(--pn)!important}
+.impact.b h4,.impact.b p{color:var(--pn)!important}
+.impact.c{background:var(--pg)!important;border-color:var(--pg)!important}
+.divide-visual{min-width:0;max-width:100%}
+@media(max-width:860px){.problem .lead-row > *{min-width:0}}
+@media(max-width:640px){.divide-visual .dv-row{flex-wrap:wrap;gap:6px 10px}.divide-visual .dv-l{flex:1 1 100%}.divide-visual .dv-bar{max-width:none}}
 </style>
 </head>
 <body id="top">
