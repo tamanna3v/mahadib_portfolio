@@ -2489,6 +2489,29 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .lg-cta span{font-size:14px;color:var(--muted)}
 @media(max-width:1000px){.lg-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-fact:nth-child(3){padding-left:0;border-left:none}.lg-sessions,.lg-outcomes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:640px){.lg-facts,.lg-sessions,.lg-outcomes,.lg-credits{grid-template-columns:minmax(0,1fr)}.lg-fact,.lg-fact + .lg-fact{padding-left:0;border-left:none;border-bottom:1px solid var(--line)}.lg-tags{margin-top:-24px}}
+/* Government Officials AIPA deck */
+.ga-jump{position:sticky;top:calc(var(--nav-h,64px) + 46px);z-index:30;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin:-24px 0 28px;background:#fff;border-bottom:1px solid var(--line)}
+.ga-jump a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-family:var(--label);font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.ga-jump a span{font-weight:700;color:var(--accent)}
+.ga-jump a:hover{background:var(--amber);border-color:var(--amber)}
+.ga-deck{display:flex;flex-direction:column;gap:32px}
+.ga-slide{scroll-margin-top:calc(var(--nav-h,64px) + 120px);min-height:min(72vh,720px);border:1.5px solid var(--ink);padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:18px;background:#fff}
+.ga-slide:nth-child(even){background:var(--paper-2)}
+.ga-slide-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.ga-num{font-family:var(--cond);font-weight:700;font-size:clamp(40px,4vw,56px);line-height:1;color:var(--amber)}
+.ga-code{font-family:var(--label);font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--ink)}
+.ga-slide-title{font-family:var(--cond)!important;font-weight:700;font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin:6px 0 0;color:var(--ink);text-transform:uppercase}
+.ga-slide-sub{font-family:"Hind Siliguri",var(--sans);font-size:clamp(18px,1.7vw,22px);line-height:1.75;color:var(--ink-2);margin:0 0 18px;max-width:70ch;padding-bottom:4px}
+.ga-slide .lg{padding-top:0}
+.ga-slide .lg-tags{margin:0 0 20px}
+.ga-h4{margin:36px 0 16px;border-bottom:2px solid var(--ink)}
+.ga-h4 h4{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;margin:0 0 10px;color:var(--ink)}
+.ga-slide .lg-facts{margin-top:auto}
+.ga-slide:not(#ga-lged) .lg-facts{margin-top:auto}
+.ga-slide .lg .ga-slide-title{font-family:var(--cond)!important;line-height:1.15;margin:6px 0 12px}
+.ga-slide:not(#ga-lged){min-height:440px}
+.ga-slide:not(#ga-lged) .lg-facts{margin-top:28px}
+@media(max-width:640px){.ga-jump{top:auto;position:static}.ga-slide{min-height:0}}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -2548,7 +2571,7 @@ const NAV = [
     {text:"AIPA Session Plan",id:"aipa-session-plan"},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
-    {text:"LGED Government Engineers AI Accelerator",id:"lged-ai-accelerator"}
+    {text:"Government Officials AIPA",id:"gov-aipa"}
   ]},
   {text:"Consulting",id:"consulting"},
   {text:"Research",id:"research"},
@@ -5201,7 +5224,7 @@ const LGED_SESSIONS = [
   {day:"দিন ২",n:"সেশন ৬",topic:"দাপ্তরিক কাজে প্রয়োগ",work:"দাপ্তরিক নথিপত্র, বাজেট বিশ্লেষণ, প্রকল্পের হালনাগাদ, Gantt Chart ও তথ্য বিশ্লেষণ তৈরি",tech:"Context Management, Model Selection ও Management",out:"Capstone: নিজের একটি কাজের সম্পূর্ণ AI Workflow",capstone:true}
 ];
 
-function pageLGED(){
+function lgedSlide(){
   const facts = [
     ["অংশগ্রহণকারী","EDGE Nominated LGED Professionals"],
     ["সময়কাল","মোট ৬ ঘণ্টা, ২ দিনে (প্রতিদিন ৩ ঘণ্টা; দিন ১: সেশন ১–৩, দিন ২: সেশন ৪–৬)"],
@@ -5225,20 +5248,20 @@ function pageLGED(){
   const outcomes = LGED_SESSIONS.map((x,i)=>`<li><span>${i+1}</span>${x.out}</li>`).join('');
   return `
     <div class="lg">
-      <h2 class="section-title">LGED Government Engineers AI Accelerator</h2>
-      <p class="section-sub">ইঞ্জিনিয়ারিং প্রকল্প ব্যবস্থাপকদের জন্য ৬ ঘণ্টার AI কারিকুলাম · AI Proficiency Accelerator (AIPA) · ডিসেম্বর ২০২৬</p>
+      <h3 class="ga-slide-title">LGED Government Engineers AI Accelerator</h3>
+      <p class="ga-slide-sub">ইঞ্জিনিয়ারিং প্রকল্প ব্যবস্থাপকদের জন্য ৬ ঘণ্টার AI কারিকুলাম · AI Proficiency Accelerator (AIPA) · ডিসেম্বর ২০২৬</p>
 
       <div class="lg-tags"><span class="lg-tag">প্রস্তাবিত</span><span class="lg-tag">EDGE Project</span><span class="lg-tag">LGED</span><span class="lg-tag">৬ ঘণ্টা · ২ দিন · ৬ সেশন</span></div>
 
       <div class="lg-facts">${facts.map(([k,v])=>`<div class="lg-fact"><div class="lg-fact-k">${k}</div><div class="lg-fact-v">${v}</div></div>`).join('')}</div>
 
-      <div class="sub-label"><h3>ঘণ্টাভিত্তিক কারিকুলাম</h3><div class="sub-label-line"></div></div>
+      <div class="ga-h4"><h4>ঘণ্টাভিত্তিক কারিকুলাম</h4></div>
       ${days}
 
-      <div class="sub-label"><h3>অংশগ্রহণকারীরা যা নিয়ে ফিরবেন</h3><div class="sub-label-line"></div></div>
+      <div class="ga-h4"><h4>অংশগ্রহণকারীরা যা নিয়ে ফিরবেন</h4></div>
       <ol class="lg-outcomes">${outcomes}</ol>
 
-      <div class="sub-label"><h3>প্রস্তুতকারী ও সমন্বয়</h3><div class="sub-label-line"></div></div>
+      <div class="ga-h4"><h4>প্রস্তুতকারী ও সমন্বয়</h4></div>
       <div class="lg-credits">
         <div class="lg-credit"><div class="lg-fact-k">ফ্যাসিলিটেটর</div><div class="lg-credit-v">মোহাম্মদ আব্দুল হাদী ভূঁইয়া</div><a href="https://mahadib.futuremind.ltd" target="_blank" rel="noopener">mahadib.futuremind.ltd ↗</a></div>
         <div class="lg-credit"><div class="lg-fact-k">AI-Augmented Training Content Provider</div><div class="lg-credit-v">EasyFlow · FutureMind AI</div><a href="https://flow.easydo.ai" target="_blank" rel="noopener">flow.easydo.ai ↗</a></div>
@@ -5249,6 +5272,37 @@ function pageLGED(){
         <a href="${LGED_DOC}" download class="btn-dark">Download curriculum ⬇</a>
       </div>
     </div>`;
+}
+
+// Government Officials AIPA — one deck, one slide per government cohort
+const GOV_EDGE = "World Bank–supported EDGE Project, ICT Division";
+function govSlide({id,n,code,title,sub,facts,body}){
+  return `
+  <section class="ga-slide" id="ga-${id}">
+    <div class="ga-slide-top"><span class="ga-num">${n}</span><span class="ga-code">${code}</span></div>
+    ${body || `
+      <h3 class="ga-slide-title">${title}</h3>
+      <p class="ga-slide-sub">${sub}</p>
+      <div class="lg-facts">${facts.map(([k,v])=>`<div class="lg-fact"><div class="lg-fact-k">${k}</div><div class="lg-fact-v">${v}</div></div>`).join('')}</div>`}
+  </section>`;
+}
+function pageGovAIPA(){
+  const slides = [
+    {id:"lged",n:"01",code:"LGED",body:lgedSlide()},
+    {id:"nbr",n:"02",code:"NBR",title:"National Board of Revenue",sub:"AI Proficiency Accelerator (AIPA) cohort for NBR officials",
+      facts:[["Organisation","National Board of Revenue (NBR)"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]},
+    {id:"dghs",n:"03",code:"DG HEALTH",title:"Directorate General of Health Services",sub:"AI Proficiency Accelerator (AIPA) cohort for DGHS officials",
+      facts:[["Organisation","Directorate General of Health Services (DGHS)"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]},
+    {id:"pmo",n:"04",code:"PMO",title:"Prime Minister's Office",sub:"Strategic Use of AI Tools &amp; Cyber Security for PMO Officials",
+      facts:[["Date","September 1, 2026 · 4-hour AI briefing"],["Organised by","Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC"],["Venue","Prime Minister's Office, Old Sangsad Bhaban, Dhaka"],["Covered","Strategic use of AI tools in government work, alongside essential cyber security practices"]]},
+    {id:"journalists",n:"05",code:"EDGE · JOURNALISTS",title:"EDGE Environment Journalists",sub:"AI Proficiency Accelerator (AIPA) cohort for environment journalists",
+      facts:[["Participants","Environment journalists"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]}
+  ];
+  return `
+    <h2 class="section-title">Government Officials AIPA</h2>
+    <p class="section-sub">AI Proficiency Accelerator for government officials, under the ${GOV_EDGE}.</p>
+    <nav class="ga-jump" aria-label="Government cohorts">${slides.map(x=>`<a href="#ga-${x.id}" onclick="document.getElementById('ga-${x.id}').scrollIntoView({behavior:'smooth',block:'start'});return false"><span>${x.n}</span>${x.code}</a>`).join('')}</nav>
+    <div class="ga-deck">${slides.map(govSlide).join('')}</div>`;
 }
 
 function pageAIBS(){
@@ -6427,7 +6481,8 @@ const PAGES = {
   'aipa-session-plan': pageAIPASessionPlan,
   'management-aisa': pageManagementAISA,
   'ai-inference': pageAIInference,
-  'lged-ai-accelerator': pageLGED,
+  'gov-aipa': pageGovAIPA,
+  'lged-ai-accelerator': pageGovAIPA,
   easyflow: pageEasyFlow,
   events: pageEvents,
   'consulting-research': pageConsulting,
@@ -6476,6 +6531,7 @@ PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | 
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2020."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 318+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
+PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.blog = {t:"Blog — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
@@ -6497,6 +6553,7 @@ function applyPageMeta(id){
 }
 
 function showPage(id, updateHistory = true){
+  if(id === 'lged-ai-accelerator') id = 'gov-aipa';
   // Consulting and Research are separate tabs now — send the old combined link to Consulting.
   if(id === 'consulting-research') id = 'consulting';
   currentPage = id;
@@ -6562,6 +6619,7 @@ document.addEventListener('keydown', (e)=>{
 
 // Sub-tabs: a nav item with `subtabs` gets a tab row under the nav instead of a dropdown.
 function subtabParent(id){
+  if(id === 'lged-ai-accelerator') id = 'gov-aipa';
   return NAV.find(n=>n.subtabs && (n.id === id || n.subtabs.some(t=>t.id === id)));
 }
 function subtabsHTML(id){
