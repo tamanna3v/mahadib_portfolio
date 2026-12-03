@@ -1,12 +1,13 @@
-// Generates a static share page (/<post-id>.html) and a 1200x630 share image
-// (/assets/og/<post-id>.png) for every post in BLOG_POSTS inside index.html.
+// Generates a static share page (/thoughts/<slug>.html, where the post id is
+// "blog-<slug>") and a 1200x630 share image (/assets/og/<post-id>.png) for every
+// post in BLOG_POSTS inside index.html. Old /blog-<slug>.html links are kept as
+// stubs that forward to the new /thoughts/<slug> address.
 // Link-preview bots (Facebook, WhatsApp, LinkedIn, X) don't run JavaScript, so
 // each post needs real <meta> tags at its own URL. Run after adding/editing a post:
-//   node tools/build-blog-share.js
+//   node tools/build-blog-share.js            (pages + images)
+//   node tools/build-blog-share.js --pages-only (skip the share images)
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
-
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://mahadib.futuremind.ltd';
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -17,8 +18,11 @@ const posts = new Function(html.slice(start, end + 3) + '\nreturn BLOG_POSTS;')(
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const isoDate = d => { const t = new Date(d + ' UTC'); return isNaN(t) ? '' : t.toISOString().slice(0, 10); };
 
+const slug = b => b.id.replace(/^blog-/, '');
+const postPath = b => `/thoughts/${slug(b)}`;
+
 function sharePage(b) {
-  const url = `${SITE}/${b.id}`;
+  const url = `${SITE}${postPath(b)}`;
   const img = `${SITE}/assets/og/${b.id}.png`;
   const date = isoDate(b.date);
   const locale = b.lang === 'bn' ? 'bn_BD' : 'en_US';
@@ -48,18 +52,35 @@ ${date ? `<meta property="article:published_time" content="${date}"/>\n` : ''}${
 <meta name="twitter:image" content="${img}"/>
 <script>
   // Real visitors: hand the path to the single-page site, which opens this post.
-  sessionStorage.setItem('redirectPath', '/${b.id}');
+  sessionStorage.setItem('redirectPath', '${postPath(b)}');
   window.location.replace('/');
 </script>
 </head>
 <body>
+  <p><a href="/">Hadi Bhuiyan</a> / <a href="/thoughts">Thoughts</a></p>
   <h1>${esc(b.title)}</h1>
   <p>${esc(b.dek)}</p>
-  <p><a href="/">Hadi Bhuiyan</a></p>
 </body>
 </html>
 `;
 }
+
+// /thoughts itself: GitHub Pages sends /thoughts to this folder's index.
+const thoughtsIndex = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Thoughts — Hadi Bhuiyan</title>
+<link rel="canonical" href="${SITE}/thoughts"/>
+<script>
+  sessionStorage.setItem('redirectPath', '/thoughts');
+  window.location.replace('/');
+</script>
+</head>
+<body><p><a href="/">Hadi Bhuiyan</a> / Thoughts</p></body>
+</html>
+`;
 
 function imageHtml(b) {
   return `<!DOCTYPE html><html lang="${b.lang}"><head><meta charset="UTF-8"/>
@@ -81,11 +102,21 @@ h1{font-size:${b.title.length > 70 ? 54 : 62}px;line-height:1.28;font-weight:700
 }
 
 (async () => {
+  const pagesOnly = process.argv.includes('--pages-only');
+  fs.mkdirSync(path.join(ROOT, 'thoughts'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'thoughts/index.html'), thoughtsIndex);
+  for (const b of posts) {
+    fs.writeFileSync(path.join(ROOT, `thoughts/${slug(b)}.html`), sharePage(b));
+    // Old address (/blog-<slug>): same preview tags, forwards to /thoughts/<slug>.
+    fs.writeFileSync(path.join(ROOT, `${b.id}.html`), sharePage(b));
+    console.log('page', postPath(b));
+  }
+  if (pagesOnly) return;
   fs.mkdirSync(path.join(ROOT, 'assets/og'), { recursive: true });
+  const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const b of posts) {
-    fs.writeFileSync(path.join(ROOT, `${b.id}.html`), sharePage(b));
     await page.setContent(imageHtml(b), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: path.join(ROOT, `assets/og/${b.id}.png`) });

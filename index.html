@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<base href="/"/>
 <meta name="description" content="Hadi Bhuiyan — Digital, AI, Enterprise & SaaS leader in Bangladesh. Co-Founder of CommEngine, EasyDO.ai, FutureMind & BuildNation. 20+ years in Telco, AI training (AIPA), and digital transformation."/>
 <meta name="keywords" content="Hadi Bhuiyan, AI Bangladesh, AI Proficiency Accelerator, AIPA, BuildNation, CommEngine, FutureMind, EasyDO, AI training Bangladesh, digital transformation, enterprise AI, AI inference, SaaS Bangladesh, corporate AI training"/>
 <meta name="author" content="Hadi Bhuiyan"/>
@@ -874,6 +875,11 @@ nav{
 .blog-card-sum{font-size:14px;color:var(--ink-2);line-height:1.55;padding-top:12px;border-top:1px solid var(--line-soft)}
 .blog-card-cta{font-size:13px;color:var(--accent);font-weight:600;margin-top:auto}
 .blog-back{background:var(--paper-2);border:none;color:var(--accent);font-size:13px;font-weight:600;padding:8px 14px;margin-bottom:28px}
+.blog-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-bottom:28px;max-width:720px}
+.blog-crumb a{color:var(--accent);text-decoration:none;text-transform:uppercase}
+.blog-crumb a:hover{text-decoration:underline}
+.blog-crumb .sep{color:var(--line-soft,#ccc)}
+.blog-crumb .cur{font-family:"Hind Siliguri",var(--sans);font-weight:500;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .blog-article{max-width:720px;font-family:"Noto Serif Bengali","Hind Siliguri",Georgia,serif;color:var(--ink);font-size:18px;line-height:1.85}
 .blog-article .blog-h1{font-family:"Hind Siliguri",var(--sans);font-size:42px;font-weight:600;line-height:1.3;margin:0 0 12px;letter-spacing:-0.01em}
 .blog-article .blog-dek{font-family:"Hind Siliguri",var(--sans);font-size:19px;color:var(--muted);line-height:1.55;margin:0 0 18px}
@@ -2817,11 +2823,18 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .nav-blob{position:absolute;top:0;left:0;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:5;transform:translate3d(-200px,-200px,0) scale(0);transition:opacity .25s ease;will-change:transform}
 nav.has-blob .nav-btn:hover{background:transparent!important}
 /* Blog post: full-width yellow card */
-.blog-article{max-width:none;background:var(--ev-yellow);border:2.5px solid var(--ev-navy);border-radius:32px;padding:clamp(28px,4.5vw,64px) clamp(22px,5vw,72px);color:var(--ev-navy)}
+.blog-article{max-width:none;background:#fff;border:2.5px solid var(--ev-navy);border-radius:32px;padding:0;overflow:hidden;color:var(--ev-navy)}
+/* Only the header (title, dek, byline) is yellow; the article body is white. */
+.blog-article .blog-head{background:var(--ev-yellow);border-bottom:2.5px solid var(--ev-navy);padding:clamp(28px,4.5vw,64px) clamp(22px,5vw,72px) clamp(22px,3vw,36px)}
+.blog-article .blog-head .blog-byline{padding-bottom:0;margin-bottom:0;border-bottom:none}
+.blog-article .blog-body{padding:clamp(26px,4vw,52px) clamp(22px,5vw,72px) clamp(28px,4.5vw,64px)}
+.blog-article .blog-stat{background:var(--paper-2)}
+.blog-crumb{padding-top:32px;flex-wrap:nowrap}
+.blog-crumb .cur{min-width:0}
 .blog-article .blog-dek,.blog-article .blog-byline{color:var(--ink-2)}
 .blog-article .blog-byline,.blog-article .blog-hashtags{border-color:rgba(15,42,58,.22)}
 .blog-article .blog-hashtags{color:var(--ev-navy)}
-.blog-article .blog-stat{background:rgba(255,255,255,.55);border-radius:16px}
+.blog-article .blog-stat{border-radius:16px}
 .blog-author{display:flex;align-items:center;gap:16px;margin:8px 0 24px;padding:18px 20px;background:rgba(255,255,255,.55);border:2px solid var(--ev-navy);border-radius:20px;font-family:"Hind Siliguri",var(--sans)}
 .blog-author-av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ev-navy);color:var(--ev-yellow);display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:.02em}
 .blog-author-name{font-weight:700;font-size:19px;line-height:1.3;color:var(--ev-navy)}
@@ -6669,11 +6682,18 @@ function pageBlogPost(b){
     ? `<a href="${r.href}" target="_blank" rel="noopener" class="cons-doc-link">${r.label}</a>`
     : `<button type="button" class="cons-doc-link" style="border:none;font-family:var(--sans)" onclick="showPage('${r.page}')">${r.label}</button>`).join('');
   return `
-    <button type="button" class="blog-back" onclick="showPage('thoughts')">← All thoughts</button>
+    <div class="blog-crumb" role="navigation" aria-label="Breadcrumb">
+      <a href="/" onclick="showPage('about');return false">Home</a><span class="sep">/</span>
+      <a href="/thoughts" onclick="showPage('thoughts');return false">Thoughts</a><span class="sep">/</span>
+      <span class="cur" lang="${b.lang}" aria-current="page">${b.title}</span>
+    </div>
     <article class="blog-article" lang="${b.lang}">
-      <h1 class="blog-h1">${b.title}</h1>
-      <p class="blog-dek">${b.dek}</p>
-      <div class="blog-byline">Hadi Bhuiyan · ${b.date} · পড়তে লাগবে ${b.readTime}</div>
+      <header class="blog-head">
+        <h1 class="blog-h1">${b.title}</h1>
+        <p class="blog-dek">${b.dek}</p>
+        <div class="blog-byline">Hadi Bhuiyan · ${b.date} · পড়তে লাগবে ${b.readTime}</div>
+      </header>
+      <div class="blog-body">
       ${b.body}
       ${b.hashtags ? `<div class="blog-hashtags">${b.hashtags.slice(0,3).map(h=>`<span>${h}</span>`).join('')}</div>` : ''}
       <div class="blog-author">
@@ -6684,7 +6704,9 @@ function pageBlogPost(b){
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${related}</div>
-    </article>`;
+      </div>
+    </article>
+    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('thoughts')">← All thoughts</button>`;
 }
 
 function pageAI4SG(){
@@ -6962,6 +6984,19 @@ BLOG_POSTS.forEach(b=>{ PAGES[b.id] = ()=>pageBlogPost(b); });
 
 let currentPage = 'about';
 
+// Blog posts live under /thoughts/<slug>; the internal page id stays "blog-<slug>".
+function pagePath(id){
+  if(id === 'about') return '/';
+  if(id.startsWith('blog-') && BLOG_POSTS.some(b=>b.id === id)) return '/thoughts/' + id.slice(5);
+  return '/' + id;
+}
+function pageFromPath(path){
+  const parts = String(path||'').toLowerCase().split('/').filter(Boolean);
+  if(!parts.length) return 'about';
+  if(parts[0] === 'thoughts' && parts[1]) return 'blog-' + parts[1];
+  return parts.join('');
+}
+
 const PAGE_META = {
   about:{t:"Hadi Bhuiyan — Digital · AI · SaaS",d:"Digital, AI, Enterprise & SaaS leader in Bangladesh. Co-Founder of CommEngine, EasyDO.ai, FutureMind & BuildNation. 20+ years experience."},
   products:{t:"Products — Hadi Bhuiyan",d:"SaaS & AI products built by Hadi Bhuiyan: CommEngine SocialCRM, EasyDO.ai, EasyFlow, Madevo and more."},
@@ -7007,7 +7042,7 @@ function applyPageMeta(id){
   if(ogT) ogT.setAttribute('content', m.t);
   const ogD = document.querySelector('meta[property="og:description"]');
   if(ogD) ogD.setAttribute('content', m.d);
-  const url = 'https://mahadib.futuremind.ltd' + (id === 'about' ? '/' : '/' + id);
+  const url = 'https://mahadib.futuremind.ltd' + pagePath(id);
   const ogU = document.querySelector('meta[property="og:url"]');
   if(ogU) ogU.setAttribute('content', url);
   let canon = document.querySelector('link[rel="canonical"]');
@@ -7047,8 +7082,7 @@ function showPage(id, updateHistory = true){
   window.scrollTo(0,0);
   // update URL
   if(updateHistory){
-    const path = id === 'about' ? '/' : `/${id}`;
-    window.history.pushState({ page: id }, '', path);
+    window.history.pushState({ page: id }, '', pagePath(id));
   }
 }
 
@@ -7103,9 +7137,7 @@ window.addEventListener('resize', syncNavHeight);
 window.addEventListener('load', syncNavHeight);
 
 function getPageFromURL(){
-  const path = window.location.pathname;
-  if(path === '/' || path === '') return 'about';
-  return path.replace(/\//g, '').toLowerCase();
+  return pageFromPath(window.location.pathname);
 }
 
 window.addEventListener('popstate', (e)=>{
@@ -7231,13 +7263,18 @@ function switchAIPAContent(program){
   const redirectPath = sessionStorage.getItem('redirectPath');
   if(redirectPath){
     sessionStorage.removeItem('redirectPath');
-    const redirectPage = redirectPath.replace(/\//g, '').toLowerCase() || 'about';
-    if(PAGES[redirectPage]){
-      pageFromURL = redirectPage;
-      window.history.replaceState({ page: redirectPage }, '', redirectPath);
-    }
+    const redirectPage = pageFromPath(redirectPath);
+    if(PAGES[redirectPage]) pageFromURL = redirectPage;
   }
   const initialPage = PAGES[pageFromURL] ? pageFromURL : 'about';
+  // A post opened straight from a link: put the Thoughts list behind it in history,
+  // so Back lands on /thoughts instead of leaving the site. Old /blog-* links move to /thoughts/*.
+  if(initialPage.startsWith('blog-') && BLOG_POSTS.some(b=>b.id === initialPage)){
+    window.history.replaceState({ page: 'thoughts' }, '', '/thoughts');
+    window.history.pushState({ page: initialPage }, '', pagePath(initialPage));
+  } else if(PAGES[initialPage]){
+    window.history.replaceState({ page: initialPage }, '', pagePath(initialPage));
+  }
   showPage(initialPage, false);
 })();
 
