@@ -2078,7 +2078,7 @@ body.deck-mode footer{display:none}
 .prod-card-cap{font-size:14px;opacity:.82}
 .prod-card-cta{margin-top:18px;padding-top:12px;border-top:1px solid currentColor;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
 /* ── PROFILE PAGE · pane-by-pane deck (AI Transformation Proposal 2026) ── */
-#pg-profile{--pf-green:#1b7a4a;--pf-green-d:#135c37}
+.pf-wrap{--pf-green:#1b7a4a;--pf-green-d:#135c37}
 .pf-topbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding:40px 0 24px;border-bottom:1px solid var(--ink);margin-bottom:24px}
 .pf-topbar-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pf-topbar-t{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.05;color:var(--ink);margin-top:6px}
@@ -2198,7 +2198,7 @@ body:has(#pfDeck) #wa-chat-bar{bottom:104px}
 .pf-dot{width:26px;height:6px;border:none;padding:0;background:#d0d0d0;cursor:pointer}
 .pf-dot:hover{background:#888}
 .pf-dot.active{background:var(--amber);width:40px}
-#pg-profile ~ footer, body:has(#pg-profile) footer{margin-top:0}
+.pf-wrap ~ footer, body:has(.pf-wrap) footer{margin-top:0}
 
 @media(max-width:1100px){
   .pf-grid-3{grid-template-columns:minmax(0,1fr)}
@@ -2430,22 +2430,22 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .pf-stat b,.pf-recog-y{font-size:clamp(36px,3.4vw,48px)}
 .pf-cover-stats b{font-size:clamp(40px,4.6vw,64px)}
 /* Profile: small deep-green headlines; dark panes turn pale green so the green reads */
-#pg-profile{--pf-head:#14532d}
-#pg-profile .pf-h,#pg-profile .pf-topbar-t{color:var(--pf-head)!important;font-size:clamp(26px,2.6vw,36px)!important;line-height:1.15!important;max-width:30ch}
-#pg-profile .pf-h-name{max-width:none}
-#pg-profile .pf-pane{gap:16px;min-height:min(62vh,640px)}
-#pg-profile .pf-tone-dark{background:#eef5f0!important;color:var(--ink)!important;border-color:#cfe1d5!important}
-#pg-profile .pf-tone-dark .pf-eyebrow{color:var(--pf-head)}
-#pg-profile .pf-tone-dark .pf-lede,#pg-profile .pf-tone-dark .pf-profile-body p,#pg-profile .pf-cv-sum{color:var(--ink-2)!important}
-#pg-profile .pf-cv-contact{color:var(--muted)}
-#pg-profile .pf-profile-body{border-top-color:#cfe1d5}
-#pg-profile .pf-profile-ex{color:#8a6a00}
-#pg-profile .pf-contact span{color:var(--pf-head)}
-#pg-profile .pf-contact a{color:var(--ink)}
-#pg-profile .pf-cover-stats b{color:var(--pf-head);border-bottom-color:#a7c9b2;font-size:clamp(34px,3.4vw,48px)!important}
-#pg-profile .pf-cover-stats span{color:var(--ink-2)}
-#pg-profile .pf-orgs-dark span{color:var(--ink);border-color:#a7c9b2;background:#fff}
-#pg-profile .pf-tone-dark .pf-pane-num{color:var(--pf-head)}
+.pf-wrap{--pf-head:#14532d}
+.pf-wrap .pf-h,.pf-wrap .pf-topbar-t{color:var(--pf-head)!important;font-size:clamp(26px,2.6vw,36px)!important;line-height:1.15!important;max-width:30ch}
+.pf-wrap .pf-h-name{max-width:none}
+.pf-wrap .pf-pane{gap:16px;min-height:min(62vh,640px)}
+.pf-wrap .pf-tone-dark{background:#eef5f0!important;color:var(--ink)!important;border-color:#cfe1d5!important}
+.pf-wrap .pf-tone-dark .pf-eyebrow{color:var(--pf-head)}
+.pf-wrap .pf-tone-dark .pf-lede,.pf-wrap .pf-tone-dark .pf-profile-body p,.pf-wrap .pf-cv-sum{color:var(--ink-2)!important}
+.pf-wrap .pf-cv-contact{color:var(--muted)}
+.pf-wrap .pf-profile-body{border-top-color:#cfe1d5}
+.pf-wrap .pf-profile-ex{color:#8a6a00}
+.pf-wrap .pf-contact span{color:var(--pf-head)}
+.pf-wrap .pf-contact a{color:var(--ink)}
+.pf-wrap .pf-cover-stats b{color:var(--pf-head);border-bottom-color:#a7c9b2;font-size:clamp(34px,3.4vw,48px)!important}
+.pf-wrap .pf-cover-stats span{color:var(--ink-2)}
+.pf-wrap .pf-orgs-dark span{color:var(--ink);border-color:#a7c9b2;background:#fff}
+.pf-wrap .pf-tone-dark .pf-pane-num{color:var(--pf-head)}
 /* LGED Government Engineers AI Accelerator */
 .lg{font-family:"Hind Siliguri",var(--sans);padding-top:56px}
 .lg > .section-title::before{content:"HADI BHUIYAN / AI ACCELERATOR";display:block;font-family:var(--label);font-size:14px;letter-spacing:.2em;color:var(--accent);margin-bottom:22px}
@@ -2631,7 +2631,7 @@ nav .lang-switch-btn{border:2px solid var(--ev-navy)!important;color:var(--ev-na
 }
 .hero-name{font-size:clamp(40px,5vw,64px)!important}
 .hero-tagline{font-family:var(--sans)!important;font-style:normal;color:var(--ev-teal)}
-.pf-h,#pg-profile .pf-h,#pg-profile .pf-topbar-t{color:var(--ev-navy)!important}
+.pf-h,.pf-wrap .pf-h,.pf-wrap .pf-topbar-t{color:var(--ev-navy)!important}
 
 /* cards: rounded navy-outlined, gentle alternating tilt */
 .card,.product-card,.research-card,.writing-card,.feat-card,.cert-card,.contact-card,.news-card,.li-post-card,.cons-card,.pf-card,.pf-glance,
@@ -2664,7 +2664,7 @@ nav .lang-switch-btn{border:2px solid var(--ev-navy)!important;color:var(--ev-na
 .prod-card{border-radius:26px!important;border:2.5px solid var(--ev-navy)!important}
 .prod-card:hover{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;color:var(--ev-navy)!important}
 .pf-tone-amber,.tl-item.tl-new{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important}
-#pg-profile .pf-tone-dark{background:var(--ev-green-soft)!important;border-color:var(--ev-navy)!important}
+.pf-wrap .pf-tone-dark{background:var(--ev-green-soft)!important;border-color:var(--ev-navy)!important}
 .pf-pane{border-radius:28px 28px 0 0!important}
 .pf-controls{border:2.5px solid var(--ev-navy)!important;border-top:none!important;border-radius:0 0 28px 28px!important}
 
@@ -2761,6 +2761,9 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 @media(max-width:900px){.rs-cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.rs-courses{grid-template-columns:minmax(0,1fr)}.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 @media(prefers-reduced-motion:reduce){.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
+/* Profile deck inside the About page */
+.about-profile{margin-top:72px}
+.about-profile .pf-topbar{padding-top:0}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -2781,13 +2784,18 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
     <span class="sp-icon">👤</span>
     <span class="sp-info"><span class="sp-title">Intro</span><span class="sp-sub">Hadi Bhuiyan · AI · SaaS</span></span>
   </button>
-  <button class="sp-card" data-sec="awards" onclick="scrollToSection('awards',this)">
+  <button class="sp-card" data-sec="profile" onclick="scrollToSection('profile',this)">
     <span class="sp-num">2</span>
+    <span class="sp-icon">📄</span>
+    <span class="sp-info"><span class="sp-title">Profile</span><span class="sp-sub">AI Transformation Proposal</span></span>
+  </button>
+  <button class="sp-card" data-sec="awards" onclick="scrollToSection('awards',this)">
+    <span class="sp-num">3</span>
     <span class="sp-icon">🏆</span>
     <span class="sp-info"><span class="sp-title">Awards</span><span class="sp-sub">Award &amp; Contribution</span></span>
   </button>
   <button class="sp-card" data-sec="experience" onclick="scrollToSection('experience',this)">
-    <span class="sp-num">3</span>
+    <span class="sp-num">4</span>
     <span class="sp-icon">💼</span>
     <span class="sp-info"><span class="sp-title">Experience</span><span class="sp-sub">Work Experience &amp; Skills</span></span>
   </button>
@@ -2806,7 +2814,6 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 // ── DATA ────────────────────────────────────────────────
 const NAV = [
   {text:"Hadi Bhuiyan",id:"about"},
-  {text:"Profile",id:"profile"},
   {text:"Products",id:"products",subtabs:[
     {text:"All Products",id:"products"},
     {text:"EasyFlow",id:"easyflow"},
@@ -3439,7 +3446,7 @@ function pageProfile(){
 
   const total = panes.length;
   const pad = n=>String(n).padStart(2,'0');
-  return `
+  return `<div class="pf-wrap">
     <div class="pf-topbar">
       <div>
         <div class="pf-topbar-k">Profile · AI Transformation Proposal 2026</div>
@@ -3461,7 +3468,7 @@ function pageProfile(){
         </div>
         <button type="button" class="pf-arrow pf-arrow-next" id="pfNext" onclick="pfGo(1)" aria-label="Next pane">Next →</button>
       </div>
-    </div>`;
+    </div></div>`;
 }
 
 function pfShow(i){
@@ -3600,6 +3607,8 @@ function pageAbout(){
         <a href="mailto:mahadib@CommEngine.xyz" class="link-btn" style="white-space:nowrap">✉️ mahadib@CommEngine.xyz</a>
       </div>
     </header>
+    <div id="sec-profile" style="scroll-margin-top:68px"></div>
+    <div class="about-profile">${pageProfile()}</div>
     <div id="sec-awards" style="scroll-margin-top:68px"></div>
     <div class="sub-label"><h3>Award &amp; Contribution</h3><div class="sub-label-line"></div></div>
     ${awardsTimeline()}
@@ -5094,7 +5103,7 @@ function updateSectionsPanelVisibility(pageId){
 }
 
 (function initScrollSpy(){
-  const SECS = ['intro','awards','experience'];
+  const SECS = ['intro','profile','awards','experience'];
   let ticking = false;
   window.addEventListener('scroll', ()=>{
     if(ticking) return;
@@ -6870,6 +6879,7 @@ function applyPageMeta(id){
 }
 
 function showPage(id, updateHistory = true){
+  if(id === 'profile'){ showPage('about', updateHistory); setTimeout(()=>{ const el=document.getElementById('sec-profile'); if(el) el.scrollIntoView({block:'start'}); }, 60); return; }
   if(id === 'lged-ai-accelerator') id = 'gov-aipa';
   // Consulting and Research are separate tabs now — send the old combined link to Consulting.
   if(id === 'consulting-research') id = 'consulting';
