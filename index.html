@@ -2877,7 +2877,7 @@ const NAV = [
   {text:"Research",id:"research"},
   {text:"Social Good",id:"social-good"},
   {text:"Events and News",id:"events"},
-  {text:"Blog",id:"blog"},
+  {text:"Thoughts",id:"thoughts"},
   {text:"Resources",id:"resources"},
   {text:"Contact",id:"contact",dropdown:[
     {text:"Partner / Build Together",id:"contact-partner"},
@@ -3876,10 +3876,10 @@ function researchSection(){
     </div>`).join('');
 
   return `
-    <div class="sub-label"><h3>Research blog</h3><div class="sub-label-line"></div></div>
+    <div class="sub-label"><h3>Research thoughts</h3><div class="sub-label-line"></div></div>
     <div class="research-grid rs-blog-grid">${BLOG_POSTS.filter(b=>b.tags.includes('Research')).map(b=>`
       <button type="button" class="research-card rs-blog-card" onclick="showPage('${b.id}')">
-        <div class="chip-row"><span class="chip">Blog · বাংলা</span><span class="chip">📅 ${b.date}</span></div>
+        <div class="chip-row"><span class="chip">Thoughts · বাংলা</span><span class="chip">📅 ${b.date}</span></div>
         <div class="research-title" lang="bn">${b.title}</div>
         <p class="research-abs" lang="bn">${b.dek}</p>
         <span class="ieee-btn">Read article →</span>
@@ -6336,7 +6336,7 @@ const BLOG_POSTS = [
 `,
     related:[
       {label:"Research & Writings →",page:"research"},
-      {label:"All posts →",page:"blog"}
+      {label:"All thoughts →",page:"thoughts"}
     ]
   },
   {
@@ -6375,7 +6375,7 @@ const BLOG_POSTS = [
 `,
     related:[
       {label:"Read: The dark side of AI →",page:"blog-ai-dark-side-distillation"},
-      {label:"All posts →",page:"blog"}
+      {label:"All thoughts →",page:"thoughts"}
     ]
   },
   {
@@ -6616,7 +6616,7 @@ function pageBlog(){
       <div class="blog-card-cta">Read article →</div>
     </button>`).join('');
   return `
-    <h2 class="section-title">Blog</h2>
+    <h2 class="section-title">Thoughts</h2>
     <p class="section-sub">Field notes and reflections from consulting, innovation design and AI work.</p>
     <div class="blog-list">${cards}</div>`;
 }
@@ -6626,7 +6626,7 @@ function pageBlogPost(b){
     ? `<a href="${r.href}" target="_blank" rel="noopener" class="cons-doc-link">${r.label}</a>`
     : `<button type="button" class="cons-doc-link" style="border:none;font-family:var(--sans)" onclick="showPage('${r.page}')">${r.label}</button>`).join('');
   return `
-    <button type="button" class="blog-back" onclick="showPage('blog')">← All posts</button>
+    <button type="button" class="blog-back" onclick="showPage('thoughts')">← All thoughts</button>
     <article class="blog-article" lang="${b.lang}">
       <h1 class="blog-h1">${b.title}</h1>
       <p class="blog-dek">${b.dek}</p>
@@ -6905,7 +6905,7 @@ const PAGES = {
   'contact-affiliation': pageAffiliation,
   futuremind: pageFutureMind,
   news: pageEvents,
-  blog: pageBlog,
+  thoughts: pageBlog,
   resources: pageResources
 };
 BLOG_POSTS.forEach(b=>{ PAGES[b.id] = ()=>pageBlogPost(b); });
@@ -6945,7 +6945,7 @@ PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiy
 PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
-PAGE_META.blog = {t:"Blog — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
+PAGE_META.thoughts = {t:"Thoughts — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
 function applyPageMeta(id){
@@ -6965,6 +6965,7 @@ function applyPageMeta(id){
 }
 
 function showPage(id, updateHistory = true){
+  if(id === 'blog') id = 'thoughts';
   if(id === 'ai4sg') id = 'social-good';
   if(id === 'profile'){ showPage('about', updateHistory); setTimeout(()=>{ const el=document.getElementById('sec-profile'); if(el) el.scrollIntoView({block:'start'}); }, 60); return; }
   if(id === 'lged-ai-accelerator') id = 'gov-aipa';
