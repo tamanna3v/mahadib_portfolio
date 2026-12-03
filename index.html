@@ -2817,6 +2817,19 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .page > .section-title:first-child{padding-top:48px!important}
 #pg-events > .ev-title{padding-top:48px!important}
 .page > .hero{padding-top:48px!important}
+/* Products: programmes */
+.prod-card .prod-card-name{color:#fff!important}
+.prod-card:hover .prod-card-name{color:var(--ev-navy)!important}
+.prog-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prog-card{background:#fff;border:2.5px solid var(--ev-navy);border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transform:rotate(-.6deg);transition:transform .2s ease}
+.prog-card:nth-child(even){transform:rotate(.6deg)}
+.prog-card:hover{transform:rotate(0) translateY(-3px)}
+.prog-card-n{background:var(--ev-navy);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.prog-card-title{font-family:var(--sans);font-weight:700;font-size:22px;line-height:1.25;color:var(--ev-navy);margin:6px 0 0}
+.prog-card-cap{font-weight:700;font-size:14px;color:var(--ev-green-d)}
+.prog-card-desc{margin:0 0 8px;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.prog-card .link-btn{margin-top:auto}
+@media(max-width:900px){.prog-cards{grid-template-columns:minmax(0,1fr)}.prog-card,.prog-card:nth-child(even){transform:none}}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -3779,25 +3792,25 @@ function pageProducts(){
       <span class="prod-card-cta">Explore ${p.name} →</span>
     </a>`).join('');
 
-  const productLinks = [
-    {icon:"🌐",label:"AI Accelerator Program",val:"buildnation.com.bd",href:"https://buildnation.com.bd/aipa/"},
-    {icon:"🏢",label:"SocialCRM & AI Profiling",val:"commengine.xyz",href:"http://www.commengine.xyz"},
-    {icon:"🤖",label:"Private AI Workspace",val:"easydo.ai",href:"https://easydo.ai"},
-    {icon:"🔐",label:"Product Authentication",val:"zachai.xyz",href:"https://www.zachai.xyz"},
-    {icon:"🌊",label:"AI Audience Engagement",val:"flow.easydo.ai",href:"https://flow.easydo.ai"},
-    {icon:"🧼",label:"Swachho — Covid-19 Response",val:"Retail Digital Innovation Award 2020",href:"http://bd.linkedin.com/in/mahadib/"}
-  ].map(c=>`
-    <a href="${c.href}" target="_blank" class="contact-card">
-      <span class="contact-icon">${c.icon}</span>
-      <div><div class="contact-lbl">${c.label}</div><div class="contact-val">${c.val}</div></div>
-    </a>`).join('');
+  const programs = [
+    {n:"01",title:"Nationwide Blended Education",cap:"Pilot with the ICT Ministry",desc:"Nationwide blended-education piloting with the ICT Ministry: technology roadmap and vendor selection.",cta:"",page:""},
+    {n:"02",title:"AI For Teachers",cap:"Social Good · FutureMind AI",desc:"Pro bono programme that scales teacher skilling with EasyFlow: Live Flow scales the learning experience, Course Flow makes the skill persistent.",cta:"Explore the programme →",page:"social-good"},
+    {n:"03",title:"Call For Nation COVID-19",cap:"Swachho relief distribution",desc:"Swachho, a nationwide food and relief distribution tracking system built pro bono during COVID-19; Retail Digital Innovation Award 2020 and ICT Ministry recognition.",cta:"See Swachho →",page:"product-swaccho"}
+  ].map(x=>`
+    <article class="prog-card">
+      <span class="prog-card-n">${x.n}</span>
+      <h3 class="prog-card-title">${x.title}</h3>
+      <div class="prog-card-cap">${x.cap}</div>
+      <p class="prog-card-desc">${x.desc}</p>
+      ${x.page?`<a href="/${x.page}" onclick="showPage('${x.page}');return false" class="link-btn">${x.cta}</a>`:''}
+    </article>`).join('');
 
   return `
     <h2 class="section-title">Products</h2>
     <p class="section-sub">AI-powered platforms built to transform how teams work and engage</p>
     <div class="prod-cards">${cards}</div>
-    <div class="sub-label"><h3>Visit the product sites</h3><div class="sub-label-line"></div></div>
-    <div class="contact-grid">${productLinks}</div>`;
+    <div class="sub-label"><h3>Programs</h3><div class="sub-label-line"></div></div>
+    <div class="prog-cards">${programs}</div>`;
 }
 function pageEvents(activeFilter){
   activeFilter = activeFilter || 'All';
