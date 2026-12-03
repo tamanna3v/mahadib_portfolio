@@ -2764,6 +2764,50 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 /* Profile deck inside the About page */
 .about-profile{margin-top:72px}
 .about-profile .pf-topbar{padding-top:0}
+/* Consulting: AI strategy engagement spans the full width */
+.cons-grid .cons-featured{grid-column:1/-1;padding:clamp(24px,3.5vw,40px)!important;transform:rotate(-.3deg)!important}
+.cons-grid .cons-featured:hover{transform:rotate(0) translateY(-3px)!important}
+.cons-featured .cons-title{font-size:clamp(28px,3vw,40px)!important}
+.cons-featured .cons-abs{font-size:18px;max-width:80ch}
+.cons-featured .cons-clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cons-featured .cons-cl-row{background:#fff!important;border:2px solid var(--ev-navy)!important}
+.cons-featured .cons-cl-row.cons-cl-link{grid-column:1/-1}
+.cons-grid > .cons-card:not(.cons-featured):nth-child(even){transform:rotate(-.6deg)}
+.cons-grid > .cons-card:not(.cons-featured):nth-child(odd){transform:rotate(.6deg)}
+@media(max-width:700px){.cons-featured .cons-clients{grid-template-columns:minmax(0,1fr)}.cons-grid .cons-featured,.cons-grid > .cons-card{transform:none!important}}
+
+/* AI Accelerator pages (AIBS · AIPA · AISA · Session Plan) in the poster theme */
+.bnx [style*="border:1px solid rgba(28,32,43,.12)"]{border:2.5px solid var(--ev-navy)!important;border-radius:24px!important}
+.bnx section[style*="background:var(--green-tint)"]{background:var(--amber-soft)!important;border:2.5px solid var(--ev-navy)!important;border-radius:36px!important;margin:24px auto;width:min(1240px,calc(100% - 32px))}
+.bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"]:nth-child(odd){transform:rotate(-.5deg)}
+.bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"]:nth-child(even){transform:rotate(.5deg)}
+.bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"]{transition:transform .2s ease}
+.bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"]:hover{transform:rotate(0) translateY(-3px)}
+.bnx [style*="letter-spacing:.18em"],.bnx [style*="letter-spacing:.13em"][style*="color:var(--green)"]{color:var(--ev-green-d)!important;letter-spacing:.04em!important;text-transform:none!important;font-weight:700!important;font-size:14px!important}
+.bnx [style*="border-left:3px solid"]{background:var(--ev-green)!important;border:none!important;border-radius:16px!important;color:var(--ev-navy)!important}
+.bnx [style*="border-left:3px solid"] *{color:var(--ev-navy)!important}
+.bnx [style*="border-radius:999px"][style*="border:1px solid rgba(28,32,43,.12)"]{background:var(--ev-green-soft)!important;border:none!important;color:var(--ev-green-d)!important;transform:none!important}
+.bnx [style*="background:var(--green-soft)"][style*="border-radius:12px"],.bnx [style*="background:var(--green-soft)"]{border-radius:16px}
+.bnx details{transform:none!important}
+.aipa-slide.aipa-ink{background:var(--ev-navy)!important;border-radius:32px!important;overflow:hidden}
+.aipa-step{background:#fff!important;border:2.5px solid var(--ev-navy)!important;border-radius:26px!important;transition:transform .2s ease}
+.aipa-step:nth-child(odd){transform:rotate(-.5deg)}
+.aipa-step:nth-child(even){transform:rotate(.5deg)}
+.aipa-step:hover{transform:rotate(0) translateY(-3px)}
+.aipa-step-num{color:rgba(15,42,58,.08)!important}
+.aipa-step-badge{background:var(--ev-green-soft)!important;color:var(--ev-green-d)!important;border-radius:999px!important}
+#pg-aipa-session-plan [style*="background:var(--green-deep)"]{border-radius:18px!important}
+#pg-aipa-session-plan [style*="background:var(--accent)"],#pg-aipa-session-plan [style*="background:var(--accent-soft)"],#pg-aipa-session-plan [style*="background:var(--paper-2)"],#pg-aipa-session-plan [style*="background:var(--paper)"]{border-radius:999px!important}
+#pg-aipa-session-plan [style*="background:rgba(255,255,255,0.08)"]{border-radius:18px!important}
+#pg-aipa-session-plan [style*="border:1px dashed"]{border-radius:18px!important}
+@media(max-width:640px),(prefers-reduced-motion:reduce){
+  .bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"],.aipa-step{transform:none!important}
+}
+.rs-blog-grid{grid-template-columns:minmax(0,1fr)!important}
+.rs-blog-card{text-align:left;cursor:pointer;font:inherit;background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;width:100%}
+.rs-blog-card .research-title{font-family:"Hind Siliguri",var(--sans)!important;font-size:clamp(22px,2.4vw,30px)!important}
+.rs-blog-card .research-abs{font-family:"Hind Siliguri",var(--sans);font-size:17px;color:var(--ev-navy)}
+.blog-article h3{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;color:var(--ev-navy);margin:30px 0 8px}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -3832,6 +3876,14 @@ function researchSection(){
     </div>`).join('');
 
   return `
+    <div class="sub-label"><h3>Research blog</h3><div class="sub-label-line"></div></div>
+    <div class="research-grid rs-blog-grid">${BLOG_POSTS.filter(b=>b.tags.includes('Research')).map(b=>`
+      <button type="button" class="research-card rs-blog-card" onclick="showPage('${b.id}')">
+        <div class="chip-row"><span class="chip">Blog · বাংলা</span><span class="chip">📅 ${b.date}</span></div>
+        <div class="research-title" lang="bn">${b.title}</div>
+        <p class="research-abs" lang="bn">${b.dek}</p>
+        <span class="ieee-btn">Read article →</span>
+      </button>`).join('')}</div>
     <div class="sub-label"><h3>📄 IEEE Publications</h3><div class="sub-label-line"></div></div>
     <div class="research-grid">${papers}</div>
     <div class="sub-label"><h3>✍️ Policy Contributions & Academic Reviews</h3><div class="sub-label-line"></div></div>
@@ -6253,6 +6305,40 @@ function pageEasyFlow(){
 
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
+  {
+    id:"blog-cellgemma-local-ai",
+    lang:"bn",
+    title:"CellGemma আর ‘লোকাল এআই বক্স’: বায়ো-এআই গবেষণায় বাংলাদেশের সুযোগ",
+    dek:"গুগল ডিপমাইন্ডের ওপেন মডেল CellGemma মানুষের কোষের ভাষা বোঝে। দেশের ফার্মা আর বিশ্ববিদ্যালয়ের গবেষকেরা কীভাবে কম খরচে নিজস্ব এআই অবকাঠামোয় এর সুফল নিতে পারেন।",
+    date:"3 December 2026",
+    readTime:"৫ মিনিট",
+    tags:["Bio-AI","Open Models","Local AI","Pharma","Research"],
+    hashtags:["#CellGemma","#GoogleDeepMind","#BioAI","#OpenModel","#DrugDiscovery","#CancerResearch","#LocalAI","#OnPremAI","#vLLM","#Bioinformatics","#Pharma","#Bangladesh","#বায়ো_এআই","#লোকাল_এআই"],
+    metaTitle:"CellGemma and the Local AI Box: Bio-AI Research Opportunities for Bangladesh | Hadi Bhuiyan",
+    metaDesc:"Google DeepMind's open CellGemma model predicts how human cells respond to treatments. What it means for Bangladesh's pharma R&D and universities, and how a modest local AI workstation can serve a whole research team. (Bangla)",
+    summary:"Google DeepMind's open CellGemma model predicts how human cells respond to candidate treatments. What it means for Bangladesh's pharma R&D and bioinformatics students, and how a modest on-prem AI workstation can serve a whole research team privately.",
+    body:`
+<p>এক কাপ চা নিয়ে বসলে আজকাল প্রযুক্তির গল্পগুলো কেমন যেন সায়েন্স ফিকশনের মতো শোনায়। এই তো সেদিন, ১ ডিসেম্বর ২০২৬-এ গুগল ডিপমাইন্ড (Google DeepMind) এক দারুণ ঘোষণা দিল—তাদের নতুন মডেল CellGemma।</p>
+<h3>ব্যাপারটা কী?</h3>
+<p>সহজ ভাষায় বললে, আমরা এতদিন দেখেছি এআই কবিতা লিখছে, কোড করছে, ছবি আঁকছে। কিন্তু সেলজেমা মানুষের কোষের (human cells) ভাষা বোঝে। কোনো একটা সম্ভাব্য ওষুধ দিলে ক্যানসার আক্রান্ত কোষ কীভাবে রিঅ্যাক্ট করবে, বা যেসব টিউমার কোষ এতদিন চিকিৎসায় সাড়া দিত না (যেমন CAR T ইমিউনোথেরাপিতে), সেগুলোকে কীভাবে আবার ওষুধের প্রতি সংবেদনশীল করে তোলা যায়—এই মডেলটা ঠিক সেটাই প্রেডিক্ট করতে পারে। আর সবচেয়ে বড় চমক? এটি একটি ওপেন মডেল (Open Model)। মানে, এর দরজা সবার জন্য খোলা।</p>
+<h3>আমাদের কী লাভ?</h3>
+<p>এখন প্রশ্ন হলো—ক্যালিফোর্নিয়া বা লন্ডনের হাই-টেক ল্যাবে কী হচ্ছে, তাতে আমাদের কী লাভ? আসলে লাভটা বিশাল, যদি আমরা একটু অন্যভাবে ভাবি।</p>
+<p>আমাদের দেশের ফার্মাসিউটিক্যাল ইন্ডাস্ট্রি বিশ্বমানের, কিন্তু আমাদের মূল শক্তি জেনেরিক ওষুধে। নতুন ওষুধ আবিষ্কার বা ক্যানসার রিসার্চের মতো জায়গায় কোটি কোটি ডলারের 'ওয়েট ল্যাব' (wet lab) তৈরি করা আমাদের জন্য বেশ কঠিন। ঠিক এখানেই সেলজেমার মতো ওপেন বায়ো-এআই মডেলগুলো আশীর্বাদ হয়ে আসে।</p>
+<p>আমাদের বিশ্ববিদ্যালয়ের বায়োইনফরমেটিক্সের ছাত্রছাত্রীরা কিংবা দেশীয় ফার্মা কোম্পানিগুলোর R&amp;D টিম এখন ল্যাবে যাওয়ার আগেই কম্পিউটারে বসে হাজার হাজার সম্ভাব্য কম্বিনেশন টেস্ট করে দেখতে পারবে। খরচ আর সময়—দুটোই কমবে নাটকীয়ভাবে। আর যেহেতু মডেলটা ওপেন, তাই বিদেশি ল্যাবের সাথে যৌথ গবেষণায় আমাদের গবেষকদের অংশ নেওয়া এখন অনেক সহজ।</p>
+<h3>কোটি টাকার সার্ভার লাগে না</h3>
+<p>এখানেই আরেকটা মজার মোড়! আমরা অনেকেই ভাবি, এআই নিয়ে কাজ করা মানেই কোটি টাকার সার্ভার আর ক্লাউড বিল। কিন্তু বাস্তবতা বদলে গেছে।</p>
+<p>ধরুন, আপনার হাতে ২০ লাখ টাকার নিচে একটা বাজেট আছে। এই বাজেটেই এখন এমন এক লোকাল ওয়ার্কস্টেশন বানানো সম্ভব, যা দিয়ে শুধু সেলজেমা বা বায়ো-রিসার্চই নয়, বরং একটা পুরো অফিস বা রিসার্চ টিমের জন্য নিজস্ব এআই অবকাঠামো দাঁড় করানো যায়।</p>
+<p>কীরকম হতে পারে সেই হার্ডওয়্যার? ধরুন, একটা AMD Ryzen 9 7950X (16-Core) প্রসেসর, সাথে 128 GB DDR5 RAM, আর গ্রাফিক্স কার্ড হিসেবে একটি সত্যিকারের 24 GB VRAM-এর GPU (যেমন RTX 3090 বা 4090)।</p>
+<p>এই সেটআপটার ক্ষমতা কতটুকু জানেন? আপনি যদি এতে Gemma 4B-এর মতো হালকা কোনো মডেল চালান, তবে সেটা চোখের পলকে (সেকেন্ডে ৬০-১০০+ টোকেন গতিতে) রেসপন্স দেবে। এমনকি আপনি যদি Llama-3-8B-Instruct-এর মতো শক্তিশালী মডেলও ইনস্টল করেন এবং সেটিকে vLLM-এর মতো প্রোডাকশন ইঞ্জিনে চালান, তবে আপনার এই ১০ লাখের নিচের মেশিনটাই একসাথে ১৫ থেকে ২৫টি কনকারেন্ট রিকোয়েস্ট সামলাতে পারবে! অর্থাৎ, একটা প্রতিষ্ঠানের ৩০-৫০ জন কর্মী বা গবেষক কোনো ইন্টারনেট বা ক্লাউড খরচ ছাড়াই, ডেটা বাইরে না পাঠিয়ে, সম্পূর্ণ নিজেদের সার্ভারে বসে এআই ব্যবহার করতে পারবেন।</p>
+<h3>এখন কী করা দরকার</h3>
+<p>আমাদের দেশের কম্পিউটার সায়েন্সের প্রোগ্রামার আর ফার্মেসি বা বায়োলজির গবেষকদের এক টেবিলে বসতে হবে। সবকিছুর জন্য বিদেশি API-এর ওপর নির্ভর না করে, ১০-১৫ লাখ টাকা বাজেটের মধ্যে প্রতিষ্ঠানগুলোতে নিজস্ব 'লোকাল এআই বক্স' বা মিনি-সার্ভার সেটআপ করা। এতে ডেটা প্রাইভেসি যেমন থাকবে, তেমনি দীর্ঘমেয়াদে খরচও বাঁচবে।</p>
+<p>বায়ো-এআই ক্ষেত্রে মনে রাখতে হবে—চূড়ান্ত সিদ্ধান্তের জন্য ল্যাব ভ্যালিডেশন ও রেগুলেটরি গাইডলাইন মেনে চলতেই হবে।</p>
+`,
+    related:[
+      {label:"Research & Writings →",page:"research"},
+      {label:"All posts →",page:"blog"}
+    ]
+  },
   {
     id:"blog-responsibilization-four-examples",
     lang:"bn",
