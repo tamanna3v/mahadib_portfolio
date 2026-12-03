@@ -2726,6 +2726,29 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
   .research-card,.cert-card,.cons-card,.contact-card,.writing-card,.pf-glance,.lg-session,.prod-card,
   .research-card:nth-child(even),.cert-card:nth-child(even),.cons-card:nth-child(even),.contact-card:nth-child(even),.writing-card:nth-child(even),.pf-glance:nth-child(even),.lg-session:nth-child(even),.prod-card:nth-child(even){transform:none!important}
 }
+/* Resources page */
+.rs-concept{background:var(--ev-yellow);border:2.5px solid var(--ev-yellow);border-radius:28px;padding:clamp(24px,4vw,44px);transform:rotate(-.4deg)}
+.rs-concept-title{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.25;color:var(--ev-navy);margin:14px 0 22px}
+.rs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rs-cols > div{border-left:3px solid rgba(15,42,58,.35);padding-left:18px;min-width:0}
+.rs-cols p{margin:0 0 16px;font-size:16.5px;line-height:1.85;color:var(--ev-navy)}
+.rs-hl{color:#0b6e40;font-weight:700}
+.rs-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.rs-course{background:#fff;border:2.5px solid var(--ev-navy);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transform:rotate(-.6deg);transition:transform .2s ease}
+.rs-course:nth-child(even){transform:rotate(.6deg)}
+.rs-course:hover{transform:rotate(0) translateY(-3px)}
+.rs-course-thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/7;background:var(--ev-navy);text-decoration:none}
+.rs-course:nth-child(even) .rs-course-thumb{background:var(--ev-teal)}
+.rs-play{width:68px;height:48px;border-radius:14px;background:#e62117;position:relative}
+.rs-play::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.rs-course-n{position:absolute;left:18px;top:16px;background:var(--ev-yellow);color:var(--ev-navy);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.rs-course-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1}
+.rs-course-title{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;line-height:1.25;color:var(--ev-navy);margin:4px 0 0}
+.rs-course-meta{color:var(--ev-teal);font-size:15px}
+.rs-course .event-btn{margin-top:auto}
+@media(max-width:900px){.rs-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.rs-courses{grid-template-columns:minmax(0,1fr)}.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
+@media(prefers-reduced-motion:reduce){.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -2792,6 +2815,7 @@ const NAV = [
   {text:"AI4SG",id:"ai4sg"},
   {text:"Events and News",id:"events"},
   {text:"Blog",id:"blog"},
+  {text:"Resources",id:"resources"},
   {text:"Contact",id:"contact",dropdown:[
     {text:"Partner / Build Together",id:"contact-partner"},
     {text:"Affiliation",id:"contact-affiliation"},
@@ -3485,6 +3509,55 @@ function awardsTimeline(){
           <p class="aw-tl-detail">${a.detail}</p>
         </article>`).join('')}</div>
     </li>`).join('')}</ol>`;
+}
+
+
+// ── RESOURCES: concept notes + curated courses ──
+const COURSES = [
+  {title:"Python for Beginners (Full Course)",by:"YouTube playlist",topic:"Programming · Python",url:"https://www.youtube.com/playlist?list=PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3"},
+  {title:"Azure Zero to Hero",by:"Abhishek Veeramalla · YouTube playlist",topic:"Cloud · Microsoft Azure",url:"https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR"}
+];
+function pageResources(){
+  const hl = t=>`<b class="rs-hl">${t}</b>`;
+  const courses = COURSES.map((c,i)=>`
+    <article class="rs-course">
+      <a class="rs-course-thumb" href="${c.url}" target="_blank" rel="noopener" aria-label="Open ${c.title} on YouTube">
+        <span class="rs-play" aria-hidden="true"></span><span class="rs-course-n">Course ${String(i+1).padStart(2,'0')}</span>
+      </a>
+      <div class="rs-course-body">
+        <span class="event-type">Free course</span>
+        <h3 class="rs-course-title">${c.title}</h3>
+        <div class="rs-course-meta">${c.by} · ${c.topic}</div>
+        <a class="event-btn" href="${c.url}" target="_blank" rel="noopener">Watch playlist →</a>
+      </div>
+    </article>`).join('');
+  return `
+    <h2 class="section-title">Resources</h2>
+    <p class="section-sub">Concept notes and curated free courses for self-paced learning</p>
+
+    <div class="sub-label"><h3>Concept note</h3><div class="sub-label-line"></div></div>
+    <article class="rs-concept">
+      <span class="event-type">Concept</span>
+      <h3 class="rs-concept-title">মাইন্ড সিকোয়েন্স: কনসেপ্টটা কী</h3>
+      <div class="rs-cols">
+        <div>
+          <p>এখনকার দিনে লার্নিংয়ের জন্য কন্টেন্টের অভাব নেই, বরং ${hl('মোর অফ ইনফরমেশন')} একটা বড় প্রবলেম হয়ে দাঁড়িয়েছে। আগেকার দিনে ছিল ল্যাক অফ ইনফরমেশন, এখন হয়েছে মোর অফ ইনফরমেশন। এর ফলে আগেরটা পরে, পরেরটা আগে হচ্ছে। লার্নার বা কনজিউমাররা সব কিছু ট্রাই করে এলোমেলো হয়ে যাচ্ছেন।</p>
+          <p>তাই এখন ট্রেনার বা ফ্যাসিলিটেটরদের অন্যতম কাজ হচ্ছে প্রপারলি ${hl('কিউরেশন')} করা — স্টেপ বাই স্টেপ কোনটা আগে, কোনটা পরে করবেন সেভাবে সাজিয়ে দেওয়া, এবং ${hl('চেক গেট')} তৈরি করা, যাতে লার্নাররা বুঝতে পেরেছেন কি না সেটা চেক করা যায়।</p>
+        </div>
+        <div>
+          <p>কন্টেন্টের দিক থেকে চিন্তা করলে, ইউটিউব এবং নোটবুকএলএম ইউজ করে পৃথিবীর যেকোনো জিনিস শেখা এখন সম্ভব। কিন্তু এর জন্য যে গাইডেন্স দরকার, তার অন্যতম পার্ট হচ্ছে এটা। এটুকু করে দিলেই মোটামুটি ${hl('৬০–৭০%')} লার্নাররা নিজেরাই শিখে নিতে পারেন; বাকি অংশের জন্য কিছু এক্সপ্লানেশন ও গাইডেন্স লাগতে পারে।</p>
+          <p>পুরো কনসেপ্টটা হচ্ছে — উই বিল্ড আ টেকনোলজি, যেটা যেকোনো টপিকে লার্নারকে স্টেপ বাই স্টেপ কার্ড ওয়াইজ সাজিয়ে দেবে, প্রতিটা জায়গায় চেক গেট তৈরি করবে এবং কিছু ${hl('রেস্ট্রিকশন')}ও তৈরি করবে। যেমন, কোনো টপিক প্রপারলি না বুঝে সে পরের ধাপে এগোতেই পারবে না।</p>
+        </div>
+        <div>
+          <p>প্রতিটা স্টেপে তাকে সাবজেক্টিভ, অবজেক্টিভ, ভয়েস — নানা ধরনের ইন্টারভিউ ও অ্যাসেসমেন্ট প্রসেসের মধ্য দিয়ে যেতে হবে। মাইন্ডফুলি সে শুধু এটাই কন্টিনিউ করলে পুরো টপিকটা তার হৃদয়ঙ্গম হয়ে যাবে।</p>
+          <p>কর্পোরেট এইচআর, এলঅ্যান্ডডি বা ইন্ডিভিজুয়াল ট্রেনারদের সবচেয়ে বড় চ্যালেঞ্জ হচ্ছে ফলো-আপ ও ম্যানেজ করা। এখানকার ${hl('এআই এজেন্ট')} প্রতিটি লার্নারের স্টেপ ও বিহেভিয়ার কাভার করে, স্কোরিং করে প্রয়োজনীয় আপডেট প্রিপেয়ার করে রাখে।</p>
+          <p>তাই লার্নার এবং ট্রেনার বা এইচআর-এলঅ্যান্ডডি — দুই দিক থেকেই এটা ${hl('মাইন্ডফুল সিকোয়েন্সিং')}। ওয়েব ও অ্যাপ, দুই ভার্সনই আমরা ভাবছি।</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="sub-label"><h3>Courses</h3><div class="sub-label-line"></div></div>
+    <div class="rs-courses">${courses}</div>`;
 }
 
 function pageAbout(){
@@ -6712,7 +6785,8 @@ const PAGES = {
   'contact-affiliation': pageAffiliation,
   futuremind: pageFutureMind,
   news: pageEvents,
-  blog: pageBlog
+  blog: pageBlog,
+  resources: pageResources
 };
 BLOG_POSTS.forEach(b=>{ PAGES[b.id] = ()=>pageBlogPost(b); });
 
@@ -6750,6 +6824,7 @@ PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Ha
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 318+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
 PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
+PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
 PAGE_META.blog = {t:"Blog — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
