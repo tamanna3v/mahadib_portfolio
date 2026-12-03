@@ -763,7 +763,7 @@ nav{
   .cons-featured{grid-column:1;grid-row:span 3}
 }
 /* BLOG */
-/* ── AI4SG (AI for Teachers) ─────────────────────────── */
+/* ── Social Good (AI for Teachers) ─────────────────────────── */
 .sg{max-width:1180px;margin:0 auto;color:var(--ink)}
 .sg-eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .sg-section-l{font-family:"Hind Siliguri",var(--sans);font-size:15px;font-weight:600;color:var(--accent)}
@@ -2762,7 +2762,11 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 @media(max-width:640px){.rs-courses{grid-template-columns:minmax(0,1fr)}.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 @media(prefers-reduced-motion:reduce){.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 /* Profile deck inside the About page */
-.about-profile{margin-top:72px}
+.about-profile{margin-top:32px}
+.about-profile .pf-topbar-t{display:none}
+.about-profile .pf-topbar{align-items:center;padding-bottom:16px}
+.about-profile .pf-topbar-k{font-size:15px!important;color:var(--ev-navy)!important}
+.page > .hero{padding-bottom:8px!important}
 .about-profile .pf-topbar{padding-top:0}
 /* Consulting: AI strategy engagement spans the full width */
 .cons-grid .cons-featured{grid-column:1/-1;padding:clamp(24px,3.5vw,40px)!important;transform:rotate(-.3deg)!important}
@@ -2808,6 +2812,11 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .rs-blog-card .research-title{font-family:"Hind Siliguri",var(--sans)!important;font-size:clamp(22px,2.4vw,30px)!important}
 .rs-blog-card .research-abs{font-family:"Hind Siliguri",var(--sans);font-size:17px;color:var(--ev-navy)}
 .blog-article h3{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;color:var(--ev-navy);margin:30px 0 8px}
+/* Minimal page headers: no breadcrumb/eyebrow pill above titles */
+.page > .section-title:first-child::before,.lg > .section-title::before{content:none!important;display:none!important}
+.page > .section-title:first-child{padding-top:48px!important}
+#pg-events > .ev-title{padding-top:48px!important}
+.page > .hero{padding-top:48px!important}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -2875,9 +2884,9 @@ const NAV = [
   ]},
   {text:"Consulting",id:"consulting"},
   {text:"Research",id:"research"},
-  {text:"AI4SG",id:"ai4sg"},
+  {text:"Social Good",id:"social-good"},
   {text:"Events and News",id:"events"},
-  {text:"Blog",id:"blog"},
+  {text:"Thoughts",id:"thoughts"},
   {text:"Resources",id:"resources"},
   {text:"Contact",id:"contact",dropdown:[
     {text:"Partner / Build Together",id:"contact-partner"},
@@ -3640,7 +3649,6 @@ function pageAbout(){
   return `
     <div id="sec-intro" style="scroll-margin-top:68px"></div>
     <header class="hero">
-      <div class="hero-eyebrow">Dhaka, Bangladesh · Digital · AI · SaaS</div>
       <h1 class="section-title hero-name">Hadi Bhuiyan</h1>
       <p class="hero-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, 'Retired' Trekker</p>
       <div class="hero-links">
@@ -3829,7 +3837,6 @@ function pageEvents(activeFilter){
       </div>
     </div>`}).join('');
   return `
-    <div class="ev-eyebrow-pill">Hadi Bhuiyan · Events, Webinars &amp; News</div>
     <h2 class="section-title ev-title"><span>Events</span> and News</h2>
     <p class="section-sub">Key appearances, launches, milestones &amp; press coverage</p>
     <div class="event-filter-bar">${filterBtns}</div>
@@ -3876,10 +3883,10 @@ function researchSection(){
     </div>`).join('');
 
   return `
-    <div class="sub-label"><h3>Research blog</h3><div class="sub-label-line"></div></div>
+    <div class="sub-label"><h3>Research thoughts</h3><div class="sub-label-line"></div></div>
     <div class="research-grid rs-blog-grid">${BLOG_POSTS.filter(b=>b.tags.includes('Research')).map(b=>`
       <button type="button" class="research-card rs-blog-card" onclick="showPage('${b.id}')">
-        <div class="chip-row"><span class="chip">Blog · বাংলা</span><span class="chip">📅 ${b.date}</span></div>
+        <div class="chip-row"><span class="chip">Thoughts · বাংলা</span><span class="chip">📅 ${b.date}</span></div>
         <div class="research-title" lang="bn">${b.title}</div>
         <p class="research-abs" lang="bn">${b.dek}</p>
         <span class="ieee-btn">Read article →</span>
@@ -6329,14 +6336,14 @@ const BLOG_POSTS = [
 <p>এখানেই আরেকটা মজার মোড়! আমরা অনেকেই ভাবি, এআই নিয়ে কাজ করা মানেই কোটি টাকার সার্ভার আর ক্লাউড বিল। কিন্তু বাস্তবতা বদলে গেছে।</p>
 <p>ধরুন, আপনার হাতে ২০ লাখ টাকার নিচে একটা বাজেট আছে। এই বাজেটেই এখন এমন এক লোকাল ওয়ার্কস্টেশন বানানো সম্ভব, যা দিয়ে শুধু সেলজেমা বা বায়ো-রিসার্চই নয়, বরং একটা পুরো অফিস বা রিসার্চ টিমের জন্য নিজস্ব এআই অবকাঠামো দাঁড় করানো যায়।</p>
 <p>কীরকম হতে পারে সেই হার্ডওয়্যার? ধরুন, একটা AMD Ryzen 9 7950X (16-Core) প্রসেসর, সাথে 128 GB DDR5 RAM, আর গ্রাফিক্স কার্ড হিসেবে একটি সত্যিকারের 24 GB VRAM-এর GPU (যেমন RTX 3090 বা 4090)।</p>
-<p>এই সেটআপটার ক্ষমতা কতটুকু জানেন? আপনি যদি এতে Gemma 4B-এর মতো হালকা কোনো মডেল চালান, তবে সেটা চোখের পলকে (সেকেন্ডে ৬০-১০০+ টোকেন গতিতে) রেসপন্স দেবে। এমনকি আপনি যদি Llama-3-8B-Instruct-এর মতো শক্তিশালী মডেলও ইনস্টল করেন এবং সেটিকে vLLM-এর মতো প্রোডাকশন ইঞ্জিনে চালান, তবে আপনার এই ১০ লাখের নিচের মেশিনটাই একসাথে ১৫ থেকে ২৫টি কনকারেন্ট রিকোয়েস্ট সামলাতে পারবে! অর্থাৎ, একটা প্রতিষ্ঠানের ৩০-৫০ জন কর্মী বা গবেষক কোনো ইন্টারনেট বা ক্লাউড খরচ ছাড়াই, ডেটা বাইরে না পাঠিয়ে, সম্পূর্ণ নিজেদের সার্ভারে বসে এআই ব্যবহার করতে পারবেন।</p>
+<p>এই সেটআপটার ক্ষমতা কতটুকু জানেন? আপনি যদি এতে Gemma 4B-এর মতো হালকা কোনো মডেল চালান, তবে সেটা চোখের পলকে (সেকেন্ডে ৬০-১০০+ টোকেন গতিতে) রেসপন্স দেবে। এমনকি আপনি যদি Llama-3-8B-Instruct-এর মতো শক্তিশালী মডেলও ইনস্টল করেন এবং সেটিকে vLLM-এর মতো প্রোডাকশন ইঞ্জিনে চালান, তবে আপনার এই ২০ লাখের নিচের মেশিনটাই একসাথে ১৫ থেকে ২৫টি কনকারেন্ট রিকোয়েস্ট সামলাতে পারবে! অর্থাৎ, একটা প্রতিষ্ঠানের ৩০-৫০ জন কর্মী বা গবেষক কোনো ইন্টারনেট বা ক্লাউড খরচ ছাড়াই, ডেটা বাইরে না পাঠিয়ে, সম্পূর্ণ নিজেদের সার্ভারে বসে এআই ব্যবহার করতে পারবেন।</p>
 <h3>এখন কী করা দরকার</h3>
-<p>আমাদের দেশের কম্পিউটার সায়েন্সের প্রোগ্রামার আর ফার্মেসি বা বায়োলজির গবেষকদের এক টেবিলে বসতে হবে। সবকিছুর জন্য বিদেশি API-এর ওপর নির্ভর না করে, ১০-১৫ লাখ টাকা বাজেটের মধ্যে প্রতিষ্ঠানগুলোতে নিজস্ব 'লোকাল এআই বক্স' বা মিনি-সার্ভার সেটআপ করা। এতে ডেটা প্রাইভেসি যেমন থাকবে, তেমনি দীর্ঘমেয়াদে খরচও বাঁচবে।</p>
+<p>আমাদের দেশের কম্পিউটার সায়েন্সের প্রোগ্রামার আর ফার্মেসি বা বায়োলজির গবেষকদের এক টেবিলে বসতে হবে। সবকিছুর জন্য বিদেশি API-এর ওপর নির্ভর না করে, ২০ লাখ টাকার নিচের বাজেটে প্রতিষ্ঠানগুলোতে নিজস্ব 'লোকাল এআই বক্স' বা মিনি-সার্ভার সেটআপ করা। এতে ডেটা প্রাইভেসি যেমন থাকবে, তেমনি দীর্ঘমেয়াদে খরচও বাঁচবে।</p>
 <p>বায়ো-এআই ক্ষেত্রে মনে রাখতে হবে—চূড়ান্ত সিদ্ধান্তের জন্য ল্যাব ভ্যালিডেশন ও রেগুলেটরি গাইডলাইন মেনে চলতেই হবে।</p>
 `,
     related:[
       {label:"Research & Writings →",page:"research"},
-      {label:"All posts →",page:"blog"}
+      {label:"All thoughts →",page:"thoughts"}
     ]
   },
   {
@@ -6375,7 +6382,7 @@ const BLOG_POSTS = [
 `,
     related:[
       {label:"Read: The dark side of AI →",page:"blog-ai-dark-side-distillation"},
-      {label:"All posts →",page:"blog"}
+      {label:"All thoughts →",page:"thoughts"}
     ]
   },
   {
@@ -6616,7 +6623,7 @@ function pageBlog(){
       <div class="blog-card-cta">Read article →</div>
     </button>`).join('');
   return `
-    <h2 class="section-title">Blog</h2>
+    <h2 class="section-title">Thoughts</h2>
     <p class="section-sub">Field notes and reflections from consulting, innovation design and AI work.</p>
     <div class="blog-list">${cards}</div>`;
 }
@@ -6626,7 +6633,7 @@ function pageBlogPost(b){
     ? `<a href="${r.href}" target="_blank" rel="noopener" class="cons-doc-link">${r.label}</a>`
     : `<button type="button" class="cons-doc-link" style="border:none;font-family:var(--sans)" onclick="showPage('${r.page}')">${r.label}</button>`).join('');
   return `
-    <button type="button" class="blog-back" onclick="showPage('blog')">← All posts</button>
+    <button type="button" class="blog-back" onclick="showPage('thoughts')">← All thoughts</button>
     <article class="blog-article" lang="${b.lang}">
       <h1 class="blog-h1">${b.title}</h1>
       <p class="blog-dek">${b.dek}</p>
@@ -6641,7 +6648,7 @@ function pageAI4SG(){
   return `
     <div class="sg" lang="bn">
       <header class="sg-hero">
-        <div class="sg-eyebrow">AI for Social Good · FutureMind AI Group</div>
+        <div class="sg-eyebrow">Social Good · FutureMind AI Group</div>
         <h1 class="sg-h1">এআই ফর টিচার্স <span class="sg-h1-sub">/ কমিউনিটি কন্ট্রিবিউশান প্রোগ্রাম</span></h1>
         <p class="sg-tagline">স্কেলিং দ্য স্কিল</p>
         <p class="sg-lede">একজন শিক্ষকের স্কিলকে আরও বেশি মানুষের কাছে পৌঁছে দেওয়া, আর সেশন শেষ হওয়ার পরও সেই স্কিলকে টিকিয়ে রাখা।</p>
@@ -6699,9 +6706,9 @@ function pageAI4SG(){
           <p>কীভাবে একজন মানুষের স্কিলকে আরও বেশি মানুষের কাছে পৌঁছে দেওয়া যায়? আর একই সঙ্গে কীভাবে সেই স্কিলকে আরও দীর্ঘস্থায়ী করা যায়?</p>
           <p>আমাদের উত্তর এখন তিন শব্দে, স্কেলিং দ্য স্কিল। লাইভ ফ্লো স্কেলস দ্য স্কিল, কোর্স ফ্লো মেকস দ্য স্কিল পারসিস্টেন্ট।</p>
           <p>আর এই দুইয়ের সমন্বয়েই আমাদের এআই ফর টিচার্স প্রোগ্রাম। এটা কোনো কমার্শিয়াল প্রোডাক্ট নয়, বরং একটি চলমান সোশ্যাল-গুড কন্ট্রিবিউশন।</p>
-          <section class="sg-video" id="sg-video" aria-label="AI4SG quick overview video">
+          <section class="sg-video" id="sg-video" aria-label="Social Good quick overview video">
             <div class="sg-video-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/toWmnBuP9qY?rel=0&amp;playsinline=1" title="AI4SG — 2 min quick overview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe src="https://www.youtube-nocookie.com/embed/toWmnBuP9qY?rel=0&amp;playsinline=1" title="Social Good — 2 min quick overview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <div class="sg-video-text">
               <div class="sg-section-l">২ মিনিটের কুইক ওভারভিউ</div>
@@ -6858,7 +6865,7 @@ function ai4sgGo(id){
   if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// Highlight the story section currently on screen in the AI4SG index.
+// Highlight the story section currently on screen in the Social Good index.
 window.addEventListener('scroll', ()=>{
   const toc = document.querySelector('.sg-toc');
   if(!toc) return;
@@ -6876,7 +6883,7 @@ function ai4sgTab(k){
 }
 
 const PAGES = {
-  ai4sg: pageAI4SG,
+  'social-good': pageAI4SG,
   about: pageAbout,
   profile: pageProfile,
   experience: pageExperience,
@@ -6905,7 +6912,7 @@ const PAGES = {
   'contact-affiliation': pageAffiliation,
   futuremind: pageFutureMind,
   news: pageEvents,
-  blog: pageBlog,
+  thoughts: pageBlog,
   resources: pageResources
 };
 BLOG_POSTS.forEach(b=>{ PAGES[b.id] = ()=>pageBlogPost(b); });
@@ -6936,7 +6943,7 @@ const PAGE_META = {
   futuremind:{t:"FutureMind.Ltd — AI Solution & Product Company",d:"FutureMind builds AI two ways: SaaS products (EasyFlow, Madevo) from $29/mo and custom private solutions (AI Inference, EasyDO Launchpad)."}
 };
 
-PAGE_META.ai4sg = {t:"AI for Teachers (AI4SG) — Scaling the Skill | Hadi Bhuiyan",d:"AI for Teachers: a pro bono social-good initiative that scales teacher skilling with EasyFlow — Live Flow scales the learning experience, Course Flow makes the skill persistent."};
+PAGE_META['social-good'] = {t:"Social Good — AI for Teachers, Scaling the Skill | Hadi Bhuiyan",d:"AI for Teachers: a pro bono social-good initiative that scales teacher skilling with EasyFlow — Live Flow scales the learning experience, Course Flow makes the skill persistent."};
 PAGE_META['product-easydo'] = {t:"EasyDo — Private AI Workspace | Hadi Bhuiyan",d:"EasyDo: a private AI workspace. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | Hadi Bhuiyan",d:"CommEngine: SocialCRM and AI customer profiling serving 120+ brands. Live preview."};
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
@@ -6945,7 +6952,7 @@ PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiy
 PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
-PAGE_META.blog = {t:"Blog — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
+PAGE_META.thoughts = {t:"Thoughts — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
 function applyPageMeta(id){
@@ -6965,6 +6972,8 @@ function applyPageMeta(id){
 }
 
 function showPage(id, updateHistory = true){
+  if(id === 'blog') id = 'thoughts';
+  if(id === 'ai4sg') id = 'social-good';
   if(id === 'profile'){ showPage('about', updateHistory); setTimeout(()=>{ const el=document.getElementById('sec-profile'); if(el) el.scrollIntoView({block:'start'}); }, 60); return; }
   if(id === 'lged-ai-accelerator') id = 'gov-aipa';
   // Consulting and Research are separate tabs now — send the old combined link to Consulting.
