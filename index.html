@@ -2727,6 +2727,18 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
   .research-card:nth-child(even),.cert-card:nth-child(even),.cons-card:nth-child(even),.contact-card:nth-child(even),.writing-card:nth-child(even),.pf-glance:nth-child(even),.lg-session:nth-child(even),.prod-card:nth-child(even){transform:none!important}
 }
 /* Resources page */
+.rs-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rs-rule{background:#fff;border:2.5px solid var(--ev-navy);border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transform:rotate(-.6deg);transition:transform .2s ease}
+.rs-rule:nth-child(even){transform:rotate(.6deg)}
+.rs-rule:nth-child(1){background:var(--ev-yellow);border-color:var(--ev-yellow)}
+.rs-rule:hover{transform:rotate(0) translateY(-3px)}
+.rs-rule-n{align-self:flex-start;background:var(--ev-navy);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.rs-rule h4{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:20px;line-height:1.3;color:var(--ev-navy);margin:0}
+.rs-rule p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.rs-courtesy{margin:18px 0 0;font-size:14.5px;color:var(--ev-teal)}
+.rs-courtesy a{color:var(--ev-navy);font-weight:700;border-bottom:2px solid var(--ev-green);text-decoration:none}
+@media(max-width:1000px){.rs-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rs-rules{grid-template-columns:minmax(0,1fr)}.rs-rule,.rs-rule:nth-child(even){transform:none}}
 .rs-concept{background:var(--ev-yellow);border:2.5px solid var(--ev-yellow);border-radius:28px;padding:clamp(24px,4vw,44px);transform:rotate(-.4deg)}
 .rs-concept-title{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.25;color:var(--ev-navy);margin:14px 0 22px}
 .rs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -3517,6 +3529,14 @@ const COURSES = [
   {title:"Python for Beginners (Full Course)",by:"YouTube playlist",topic:"Programming · Python",url:"https://www.youtube.com/playlist?list=PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3"},
   {title:"Azure Zero to Hero",by:"Abhishek Veeramalla · YouTube playlist",topic:"Cloud · Microsoft Azure",url:"https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR"}
 ];
+const STUDY_RULES = [
+  {t:"Pick one lane per season, not four at once!",d:"Treat playlists as reference shelves rather than a checklist you have to binge from video one to the end. Spend a few weeks on one core track (like ML basics or SQL) while keeping other topics light or on hold."},
+  {t:"Use the &quot;watch, pause, break&quot; rule!",d:"Do not passively play two hours of lectures back to back. Watch a short segment, close the tab or step away from the screen, and try to explain the core idea out loud in plain words. If you cannot explain it simply without looking at notes, re-watch that part."},
+  {t:"Write small, ugly experiments right away!",d:"You do not need a massive end-to-end project every week. Spin up a tiny script or notebook to test one idea like checking shapes in a tensor, running a weird SQL join, or watching a loss curve stall then move on."},
+  {t:"Separate deep study days from light maintenance days!",d:"Some days your head is clear enough to trace math, gradients, or architecture trade-offs. On tired days, do light tasks like cleaning up notes, reviewing flashcards, or reading a short doc instead of forcing heavy problem-solving."},
+  {t:"Stop chasing every new tool mid-topic!",d:"If you are learning regression or Docker and a shiny new framework drops in your feed, bookmark it and stay put. Switching tools every few days resets your momentum and makes simple concepts feel harder than they are."},
+  {t:"Set a hard stopping time.",d:"Decide ahead of time when your study block ends so your evenings and off-days actually stay off. Resting your brain supports consolidation, it&#39;s not wasted time."}
+];
 function pageResources(){
   const hl = t=>`<b class="rs-hl">${t}</b>`;
   const courses = COURSES.map((c,i)=>`
@@ -3533,7 +3553,12 @@ function pageResources(){
     </article>`).join('');
   return `
     <h2 class="section-title">Resources</h2>
-    <p class="section-sub">Concept notes and curated free courses for self-paced learning</p>
+    <p class="section-sub">Study rules, concept notes and curated free courses for self-paced learning</p>
+
+    <div class="sub-label"><h3>Study rules for free courses</h3><div class="sub-label-line"></div></div>
+    <div class="rs-rules">${STUDY_RULES.map((r,i)=>`
+      <article class="rs-rule"><span class="rs-rule-n">${String(i+1).padStart(2,'0')}</span><h4>${r.t}</h4><p>${r.d}</p></article>`).join('')}</div>
+    <p class="rs-courtesy">Courtesy: <a href="https://www.facebook.com/shahabubnabid" target="_blank" rel="noopener">Md Shahabub Alam ↗</a></p>
 
     <div class="sub-label"><h3>Concept note</h3><div class="sub-label-line"></div></div>
     <article class="rs-concept">
