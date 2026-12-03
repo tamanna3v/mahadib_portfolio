@@ -2762,7 +2762,11 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 @media(max-width:640px){.rs-courses{grid-template-columns:minmax(0,1fr)}.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 @media(prefers-reduced-motion:reduce){.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 /* Profile deck inside the About page */
-.about-profile{margin-top:72px}
+.about-profile{margin-top:32px}
+.about-profile .pf-topbar-t{display:none}
+.about-profile .pf-topbar{align-items:center;padding-bottom:16px}
+.about-profile .pf-topbar-k{font-size:15px!important;color:var(--ev-navy)!important}
+.page > .hero{padding-bottom:8px!important}
 .about-profile .pf-topbar{padding-top:0}
 /* Consulting: AI strategy engagement spans the full width */
 .cons-grid .cons-featured{grid-column:1/-1;padding:clamp(24px,3.5vw,40px)!important;transform:rotate(-.3deg)!important}
@@ -2808,6 +2812,11 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .rs-blog-card .research-title{font-family:"Hind Siliguri",var(--sans)!important;font-size:clamp(22px,2.4vw,30px)!important}
 .rs-blog-card .research-abs{font-family:"Hind Siliguri",var(--sans);font-size:17px;color:var(--ev-navy)}
 .blog-article h3{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;color:var(--ev-navy);margin:30px 0 8px}
+/* Minimal page headers: no breadcrumb/eyebrow pill above titles */
+.page > .section-title:first-child::before,.lg > .section-title::before{content:none!important;display:none!important}
+.page > .section-title:first-child{padding-top:48px!important}
+#pg-events > .ev-title{padding-top:48px!important}
+.page > .hero{padding-top:48px!important}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -3640,7 +3649,6 @@ function pageAbout(){
   return `
     <div id="sec-intro" style="scroll-margin-top:68px"></div>
     <header class="hero">
-      <div class="hero-eyebrow">Dhaka, Bangladesh · Digital · AI · SaaS</div>
       <h1 class="section-title hero-name">Hadi Bhuiyan</h1>
       <p class="hero-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, 'Retired' Trekker</p>
       <div class="hero-links">
@@ -3829,7 +3837,6 @@ function pageEvents(activeFilter){
       </div>
     </div>`}).join('');
   return `
-    <div class="ev-eyebrow-pill">Hadi Bhuiyan · Events, Webinars &amp; News</div>
     <h2 class="section-title ev-title"><span>Events</span> and News</h2>
     <p class="section-sub">Key appearances, launches, milestones &amp; press coverage</p>
     <div class="event-filter-bar">${filterBtns}</div>
