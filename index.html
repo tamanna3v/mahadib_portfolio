@@ -2818,6 +2818,11 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .blog-article .blog-byline,.blog-article .blog-hashtags{border-color:rgba(15,42,58,.22)}
 .blog-article .blog-hashtags{color:var(--ev-navy)}
 .blog-article .blog-stat{background:rgba(255,255,255,.55);border-radius:16px}
+.blog-author{display:flex;align-items:center;gap:16px;margin:8px 0 24px;padding:18px 20px;background:rgba(255,255,255,.55);border:2px solid var(--ev-navy);border-radius:20px;font-family:"Hind Siliguri",var(--sans)}
+.blog-author-av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--ev-navy);color:var(--ev-yellow);display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:.02em}
+.blog-author-name{font-weight:700;font-size:19px;line-height:1.3;color:var(--ev-navy)}
+.blog-author-role{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.blog-author-role button{background:none;border:none;padding:0;font:inherit;color:var(--ev-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:600px){.blog-article{border-radius:22px}}
 /* Minimal page headers: no breadcrumb/eyebrow pill above titles */
 .page > .section-title:first-child::before,.lg > .section-title::before{content:none!important;display:none!important}
@@ -6340,7 +6345,7 @@ const BLOG_POSTS = [
     date:"3 December 2026",
     readTime:"৫ মিনিট",
     tags:["Bio-AI","Open Models","Local AI","Pharma","Research"],
-    hashtags:["#CellGemma","#GoogleDeepMind","#BioAI","#OpenModel","#DrugDiscovery","#CancerResearch","#LocalAI","#OnPremAI","#vLLM","#Bioinformatics","#Pharma","#Bangladesh","#বায়ো_এআই","#লোকাল_এআই"],
+    hashtags:["#CellGemma","#BioAI","#LocalAI"],
     metaTitle:"CellGemma and the Local AI Box: Bio-AI Research Opportunities for Bangladesh | Hadi Bhuiyan",
     metaDesc:"Google DeepMind's open CellGemma model predicts how human cells respond to treatments. What it means for Bangladesh's pharma R&D and universities, and how a modest local AI workstation can serve a whole research team. (Bangla)",
     summary:"Google DeepMind's open CellGemma model predicts how human cells respond to candidate treatments. What it means for Bangladesh's pharma R&D and bioinformatics students, and how a modest on-prem AI workstation can serve a whole research team privately.",
@@ -6357,9 +6362,16 @@ const BLOG_POSTS = [
 <p>ধরুন, আপনার হাতে ২০ লাখ টাকার নিচে একটা বাজেট আছে। এই বাজেটেই এখন এমন এক লোকাল ওয়ার্কস্টেশন বানানো সম্ভব, যা দিয়ে শুধু সেলজেমা বা বায়ো-রিসার্চই নয়, বরং একটা পুরো অফিস বা রিসার্চ টিমের জন্য নিজস্ব এআই অবকাঠামো দাঁড় করানো যায়।</p>
 <p>কীরকম হতে পারে সেই হার্ডওয়্যার? ধরুন, একটা AMD Ryzen 9 7950X (16-Core) প্রসেসর, সাথে 128 GB DDR5 RAM, আর গ্রাফিক্স কার্ড হিসেবে একটি সত্যিকারের 24 GB VRAM-এর GPU (যেমন RTX 3090 বা 4090)।</p>
 <p>এই সেটআপটার ক্ষমতা কতটুকু জানেন? আপনি যদি এতে Gemma 4B-এর মতো হালকা কোনো মডেল চালান, তবে সেটা চোখের পলকে (সেকেন্ডে ৬০-১০০+ টোকেন গতিতে) রেসপন্স দেবে। এমনকি আপনি যদি Llama-3-8B-Instruct-এর মতো শক্তিশালী মডেলও ইনস্টল করেন এবং সেটিকে vLLM-এর মতো প্রোডাকশন ইঞ্জিনে চালান, তবে আপনার এই ২০ লাখের নিচের মেশিনটাই একসাথে ১৫ থেকে ২৫টি কনকারেন্ট রিকোয়েস্ট সামলাতে পারবে! অর্থাৎ, একটা প্রতিষ্ঠানের ৩০-৫০ জন কর্মী বা গবেষক কোনো ইন্টারনেট বা ক্লাউড খরচ ছাড়াই, ডেটা বাইরে না পাঠিয়ে, সম্পূর্ণ নিজেদের সার্ভারে বসে এআই ব্যবহার করতে পারবেন।</p>
-<h3>এখন কী করা দরকার</h3>
-<p>আমাদের দেশের কম্পিউটার সায়েন্সের প্রোগ্রামার আর ফার্মেসি বা বায়োলজির গবেষকদের এক টেবিলে বসতে হবে। সবকিছুর জন্য বিদেশি API-এর ওপর নির্ভর না করে, ২০ লাখ টাকার নিচের বাজেটে প্রতিষ্ঠানগুলোতে নিজস্ব 'লোকাল এআই বক্স' বা মিনি-সার্ভার সেটআপ করা। এতে ডেটা প্রাইভেসি যেমন থাকবে, তেমনি দীর্ঘমেয়াদে খরচও বাঁচবে।</p>
-<p>বায়ো-এআই ক্ষেত্রে মনে রাখতে হবে—চূড়ান্ত সিদ্ধান্তের জন্য ল্যাব ভ্যালিডেশন ও রেগুলেটরি গাইডলাইন মেনে চলতেই হবে।</p>
+<h3>তাহলে এখন কী করা যায়?</h3>
+<p>খুব বড় কোনো প্ল্যান লাগবে না। ছোট করে শুরু করলেই হয়। যেমন:</p>
+<ul>
+<li><b>এক টেবিলে বসা।</b> কোনো এক বিকেলে চা নিয়ে আপনার টিমের একজন প্রোগ্রামার আর একজন ফার্মেসি বা বায়োলজির গবেষক একসাথে বসুন। ঠিক করুন, কোন একটা প্রশ্ন নিয়ে কাজ শুরু করবেন।</li>
+<li><b>আগে ট্রাই করে দেখা।</b> সাথে সাথে মেশিন কেনার দরকার নেই। হাতের ল্যাপটপে বা কয়েক ঘণ্টার ভাড়া করা GPU-তে CellGemma বা Gemma চালিয়ে দেখুন জিনিসটা আপনার কাজে লাগে কি না।</li>
+<li><b>কাজে লাগলে নিজের বক্স।</b> তারপর ২০ লাখ টাকার নিচের বাজেটে একটা ‘লোকাল এআই বক্স’ বসিয়ে ফেলুন। ডেটা ঘরেই থাকবে, প্রতি মাসে ক্লাউড বিলও আসবে না।</li>
+<li><b>সবাইকে ঢুকতে দেওয়া।</b> vLLM দিয়ে সার্ভ করুন, যাতে অফিসের ৩০-৫০ জন ব্রাউজার থেকেই ব্যবহার করতে পারেন।</li>
+<li><b>শেখা জিনিস শেয়ার করা।</b> যা পেলেন সেটা ইউনিভার্সিটি বা অন্য টিমের সাথে শেয়ার করুন। এভাবেই একটা ছোট কমিউনিটি দাঁড়িয়ে যায়।</li>
+</ul>
+<p>একটা কথা অবশ্য মনে রাখতে হবে। এআই আপনাকে কোন দিকে তাকাতে হবে সেটা দেখাবে, কিন্তু শেষ কথা বলবে ল্যাব। ল্যাব ভ্যালিডেশন আর রেগুলেটরি গাইডলাইন বাদ দেওয়ার সুযোগ নেই।</p>
 `,
     related:[
       {label:"Research & Writings →",page:"research"},
@@ -6659,7 +6671,14 @@ function pageBlogPost(b){
       <p class="blog-dek">${b.dek}</p>
       <div class="blog-byline">Hadi Bhuiyan · ${b.date} · পড়তে লাগবে ${b.readTime}</div>
       ${b.body}
-      ${b.hashtags ? `<div class="blog-hashtags">${b.hashtags.map(h=>`<span>${h}</span>`).join('')}</div>` : ''}
+      ${b.hashtags ? `<div class="blog-hashtags">${b.hashtags.slice(0,3).map(h=>`<span>${h}</span>`).join('')}</div>` : ''}
+      <div class="blog-author">
+        <div class="blog-author-av" aria-hidden="true">HB</div>
+        <div>
+          <div class="blog-author-name">হাদি ভূঁইয়া</div>
+          <div class="blog-author-role">প্রোগ্রাম ডিরেক্টর, <button type="button" onclick="showPage('aipa')">এআই প্রফিসিয়েন্সি অ্যাক্সেলারেটর</button></div>
+        </div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${related}</div>
     </article>`;
 }
