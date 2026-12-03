@@ -2559,6 +2559,208 @@ body:has(#pg-events){background:#faf6ec;background-image:radial-gradient(rgba(15
 #pg-events .news-card-btn{border-radius:999px!important;background:var(--ev-green)!important;color:#fff!important;text-transform:none!important;letter-spacing:0!important;font-family:"Hind Siliguri",var(--sans)!important}
 @media(prefers-reduced-motion:reduce){#pg-events .event-card,#pg-events .event-card:nth-child(even){transform:none}}
 @media(max-width:640px){#pg-events .event-card,#pg-events .event-card:nth-child(even){transform:none}#pg-events .li-banner{flex-wrap:wrap}#pg-events .li-banner a{margin-left:0!important}}
+/* ════════════════════════════════════════════════════════════════
+   POSTER LAYER — the Events page theme, applied site-wide
+   Dotted cream ground · navy ink · green action · yellow highlight ·
+   Hind Siliguri throughout · rounded navy-outlined cards with a
+   slight alternating tilt · pill buttons, badges and filters.
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  --ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
+  --ink:#0f2a3a;--ink-2:#2d4250;--muted:#5a6d78;--line:#d7dcd6;--line-soft:#e6e9e3;--line-strong:#0f2a3a;
+  --green:#0f2a3a;--green-deep:#0b1f2b;--green-soft:#e3f5ea;--green-tint:#eef8f1;
+  --amber:#f9c74f;--amber-soft:#fdf2d2;--accent:#0f9455;--accent-hover:#0b7a45;
+  --sans:"Hind Siliguri","Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"Hind Siliguri",Calibri,"Segoe UI",system-ui,sans-serif;
+  --label:"Hind Siliguri","Hanken Grotesk",system-ui,sans-serif;
+}
+body{background:var(--ev-cream)!important;background-image:radial-gradient(rgba(15,42,58,.09) 1.2px,transparent 1.2px)!important;background-size:22px 22px!important;font-family:var(--sans);color:var(--ink-2)}
+::selection{background:var(--ev-yellow);color:var(--ev-navy)}
+
+/* nav */
+nav{background:rgba(250,246,236,.94);border-bottom:2px solid var(--ev-navy);box-shadow:none}
+.nav-brand{font-family:var(--sans)!important;font-weight:700!important;color:var(--ev-navy)}
+.nav-brand::after{color:var(--ev-green)}
+.nav-btn{font-family:var(--sans)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;font-size:15px!important;color:var(--ev-navy);border-radius:999px;padding:8px 12px!important}
+.nav-btn:hover{background:var(--ev-green-soft)!important;color:var(--ev-navy)!important}
+.nav-btn.active{background:var(--ev-navy)!important;color:#fff!important}
+.nav-btn.active::after{display:none!important}
+.nav-tabs>.nav-dropdown:last-child>.nav-btn{background:var(--ev-yellow)!important;color:var(--ev-navy)!important;font-weight:700!important;padding:9px 18px!important}
+.nav-tabs>.nav-dropdown:last-child>.nav-btn:hover{background:var(--ev-navy)!important;color:#fff!important}
+.nav-dropdown-menu{border:2px solid var(--ev-navy)!important;border-radius:18px!important}
+.nav-dropdown-item{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;font-weight:600!important}
+.nav-dropdown-item:hover{background:var(--ev-green-soft)!important}
+nav .lang-switch-btn{border:2px solid var(--ev-navy)!important;color:var(--ev-navy)!important;font-family:var(--sans)!important}
+.subtabs{background:rgba(250,246,236,.96)!important;border-bottom:1.5px solid var(--ev-navy)!important}
+.subtab{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;font-weight:600!important;color:var(--ev-teal)!important;border-radius:999px!important;margin:6px 2px!important;padding:7px 14px!important}
+.subtab.active{background:var(--ev-navy)!important;color:#fff!important}
+.subtab.active::after{display:none!important}
+@media(max-width:1560px){.nav-btn{font-size:14px!important;padding:7px 9px!important}}
+@media(max-width:1380px){.nav-btn{font-size:13.5px!important;padding:6px 7px!important}}
+@media(max-width:900px){.nav-btn{font-size:13px!important}}
+
+/* page header: navy eyebrow pill + navy title + teal subtitle */
+.page > .section-title:first-child::before,.lg > .section-title::before{
+  display:table!important;background:var(--ev-navy);color:#fff!important;border-radius:999px;padding:8px 20px;margin-bottom:20px!important;
+  font-family:var(--sans)!important;font-weight:600;font-size:14px!important;letter-spacing:.02em!important;text-transform:none;
+}
+.section-title{font-family:var(--sans)!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.01em!important;color:var(--ev-navy)!important;line-height:1.1!important}
+.page > .section-title:first-child{font-size:clamp(38px,5vw,66px)}
+.section-title::after{content:"."!important;color:var(--ev-green)}
+.section-sub,.page > .section-title:first-child + .section-sub{font-family:var(--sans)!important;font-style:normal!important;color:var(--ev-teal)!important;border-bottom:none!important;padding-bottom:0!important}
+.page > .section-title:first-child + .section-sub{margin-bottom:40px!important}
+#pg-events > .ev-title::after{content:""!important}
+
+/* section headings */
+.sub-label h3{font-family:var(--sans)!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.005em!important;color:var(--ev-navy)!important;border-bottom:2px dashed rgba(15,42,58,.45)!important}
+.sub-label h3::after{content:"."!important;color:var(--ev-green)}
+
+/* labels */
+.lbl,.feat-type,.curr-phase,.aipa-tag,.aipa-step-tag,.hero-eyebrow,.cert-issuer,.prod-step-num,.pf-kicker,.pf-eyebrow,.aw-tl-type,.cert-kind,.exp-role,.exp-period,
+.research-venue,.writing-venue,.research-loc,.feat-year,.contact-lbl,.cons-cl-sector,.company-logo-name,.product-tag,.format-sub,.tl-year,.tl-role,
+.stat-lbl,.pstat-lbl,.pf-topbar-k,.cons-firm-lbl,.lg-fact-k,.lg-session dt,.prod-embed-url{
+  font-family:var(--sans)!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:700!important;
+}
+.feat-type,.aipa-tag,.hero-eyebrow,.cert-issuer,.pf-kicker,.pf-eyebrow,.aw-tl-type,.lg-fact-k,.prod-step-num,.curr-phase{color:var(--ev-green-d)!important}
+.hero .hero-eyebrow{display:table;background:var(--ev-navy);color:#fff!important;border-radius:999px;padding:8px 20px}
+
+/* names & titles */
+.hero-name,.exp-org,.feat-title,.research-title,.writing-title,.cert-title,.cons-title,.event-title,.news-card-headline,.product-name,
+.building-title,.tl-label,.contact-val,.prod-card-name,.aw-tl-title,.pf-h,.pf-topbar-t,.pf-featured h4,.pf-card h4,.ga-slide-title,.aipa-step-title,.aipa-headline-xl,.aipa-headline-lg{
+  font-family:var(--sans)!important;font-weight:700!important;letter-spacing:-.005em!important;color:var(--ev-navy)!important;text-transform:none!important;
+}
+.hero-name{font-size:clamp(40px,5vw,64px)!important}
+.hero-tagline{font-family:var(--sans)!important;font-style:normal;color:var(--ev-teal)}
+.pf-h,#pg-profile .pf-h,#pg-profile .pf-topbar-t{color:var(--ev-navy)!important}
+
+/* cards: rounded navy-outlined, gentle alternating tilt */
+.card,.product-card,.research-card,.writing-card,.feat-card,.cert-card,.contact-card,.news-card,.li-post-card,.cons-card,.pf-card,.pf-glance,
+.prog-menu-card,.uc-menu-card,.format-card,.curr-card,.diff-card,.prog-phase-card,.prog-sub-card,.aipa-outcome-card,.aipa-tech-card,.lg-session,.ga-slide,.pf-pane,
+.prod-embed-panel,.prod-pick-btn{
+  background:#fff!important;border:2.5px solid var(--ev-navy)!important;border-radius:26px!important;box-shadow:none!important;
+}
+.card,.research-card,.writing-card,.cert-card,.contact-card,.cons-card,.pf-card,.pf-glance,.lg-session,.feat-card{padding:22px 24px}
+.research-card,.cert-card,.cons-card,.contact-card,.writing-card,.pf-glance,.lg-session,.prod-card{transform:rotate(-.6deg);transition:transform .2s ease}
+.research-card:nth-child(even),.cert-card:nth-child(even),.cons-card:nth-child(even),.contact-card:nth-child(even),.writing-card:nth-child(even),.pf-glance:nth-child(even),.lg-session:nth-child(even),.prod-card:nth-child(even){transform:rotate(.6deg)}
+.research-card:hover,.cert-card:hover,.cons-card:hover,.contact-card:hover,.writing-card:hover,.pf-glance:hover,.lg-session:hover,.prod-card:hover{transform:rotate(0) translateY(-3px)!important}
+.card:hover,.research-card:hover,.writing-card:hover,.cert-card:hover,.contact-card:hover,.news-card:hover,.li-post-card:hover{border-color:var(--ev-navy)!important}
+.cons-card.cons-featured,.pf-glance-feature,.lg-capstone{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important}
+.cons-feat-badge,.lg-num{background:var(--ev-navy)!important;color:#fff!important;border-radius:999px!important}
+.lg-capstone .lg-num{background:var(--ev-navy)!important;color:#fff!important}
+.ga-slide:nth-child(even){background:#fff!important}
+.ga-slide#ga-pmo{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important}
+.ga-num{color:var(--ev-green)!important}
+.ga-jump,.pf-controls{background:rgba(250,246,236,.96)!important}
+.exp-list{background:#fff;border:2.5px solid var(--ev-navy)!important;border-radius:26px;padding:0 24px}
+.card > .exp-list{border:none!important;padding:0}
+.card[style*="padding:8px 24px"]{border-radius:26px!important}
+
+/* green announcement bar, notices */
+.notice,.li-banner,.dig8-feed-banner,.lg-cta,.cons-blog{background:var(--ev-green)!important;color:var(--ev-navy)!important;border:none!important;border-radius:18px!important}
+.lg-cta span{color:var(--ev-navy)!important}
+
+/* dark panels → navy, highlights → yellow */
+.pf-stats div,.stat-box,.prog-result-card,.prod-card,.building-card,.tl-item.active-phase,.ev-news-panel,.prog-banner,.prog-hero{background:var(--ev-navy)!important;border-color:var(--ev-navy)!important}
+.prod-card{border-radius:26px!important;border:2.5px solid var(--ev-navy)!important}
+.prod-card:hover{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;color:var(--ev-navy)!important}
+.pf-tone-amber,.tl-item.tl-new{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important}
+#pg-profile .pf-tone-dark{background:var(--ev-green-soft)!important;border-color:var(--ev-navy)!important}
+.pf-pane{border-radius:28px 28px 0 0!important}
+.pf-controls{border:2.5px solid var(--ev-navy)!important;border-top:none!important;border-radius:0 0 28px 28px!important}
+
+/* timeline */
+.aw-tl::before{background:rgba(15,42,58,.25)}
+.aw-tl-year::before{background:var(--ev-green);box-shadow:0 0 0 5px var(--ev-cream)}
+.aw-tl-when{font-family:var(--sans)!important;font-weight:700!important;color:var(--ev-navy)}
+.aw-tl-item{background:#fff;border:2.5px solid var(--ev-navy)!important;border-radius:22px;padding:16px 20px!important}
+.aw-tl-year:first-child .aw-tl-item:first-child{background:var(--ev-yellow);border-color:var(--ev-yellow)!important}
+
+/* chips, badges, buttons */
+.chip,.skill-tag,.trusted-pill,.aipa-trusted-pill,.aipa-suite-tag,.aipa-step-badge,.li-post-hashtag,.pf-orgs span,.lg-tag{
+  background:var(--ev-green-soft)!important;border:none!important;color:var(--ev-green-d)!important;border-radius:999px!important;
+  font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;
+}
+.lg-tag:first-child{background:var(--ev-yellow)!important;color:var(--ev-navy)!important}
+.skill-pill,.event-type,.li-post-badge,.research-featured,.edu-badge,.aipa-impact-badge,.role-pill,.preview-badge{
+  background:var(--ev-navy)!important;color:#fff!important;border:none!important;border-radius:999px!important;
+  font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;
+}
+.skill-chip{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;border-radius:999px!important}
+.skill-c0{background:var(--ev-navy)!important;color:#fff!important;border-color:var(--ev-navy)!important}
+.skill-c1{background:var(--ev-yellow)!important;color:var(--ev-navy)!important;border-color:var(--ev-yellow)!important}
+.skill-c2{background:var(--ev-green-soft)!important;color:var(--ev-green-d)!important;border-color:var(--ev-green-soft)!important}
+.skill-c3{background:#fff!important;color:var(--ev-navy)!important;border:1.5px solid var(--ev-navy)!important}
+.skill-swatch.skill-c0{background:var(--ev-navy)!important}.skill-swatch.skill-c1{background:var(--ev-yellow)!important}.skill-swatch.skill-c2{background:var(--ev-green)!important}
+.btn-dark,.event-btn,.dig8-feed-btn,.li-post-cta,.aipa-btn-white,.news-card-btn,.pf-arrow-next,.bnx .bnx-h1{
+  background:var(--ev-green)!important;border:2px solid var(--ev-green)!important;color:#fff!important;border-radius:999px!important;
+  font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:15px!important;
+}
+.btn-dark:hover,.event-btn:hover,.dig8-feed-btn:hover,.li-post-cta:hover,.aipa-btn-white:hover,.news-card-btn:hover,.pf-arrow-next:hover:not(:disabled),.bnx .bnx-h1:hover{background:var(--ev-navy)!important;border-color:var(--ev-navy)!important;color:#fff!important}
+.link-btn,.event-filter-btn,.ieee-btn,.aipa-btn-ghost,.prod-embed-link,.exp-dd-toggle,.cons-doc-link,.btn-light,.pf-arrow,.bnx .bnx-h2,.ga-jump a{
+  background:#fff!important;border:2px solid var(--ev-navy)!important;color:var(--ev-navy)!important;border-radius:999px!important;
+  font-family:var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;
+}
+.link-btn:hover,.event-filter-btn:hover,.ieee-btn:hover,.prod-embed-link:hover,.exp-dd-toggle:hover,.cons-doc-link:hover,.btn-light:hover,.ga-jump a:hover,.bnx .bnx-h2:hover{background:var(--ev-green-soft)!important;color:var(--ev-navy)!important}
+.event-filter-btn.active{background:var(--ev-navy)!important;color:#fff!important}
+.pf-btn-dl{background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;color:var(--ev-navy)!important}
+.pf-btn-open{background:var(--ev-green)!important;border-color:var(--ev-green)!important}
+
+/* avatars, logos */
+.exp-logo,.company-logo-wrap,.event-avatar,.li-post-avatar,.cert-badge,.cons-icon{box-shadow:12px -8px 0 -2px var(--ev-yellow)!important;border:2px solid var(--ev-navy)!important}
+.event-avatar,.li-post-avatar{background:var(--ev-green)!important;color:#fff!important}
+.cert-badge{font-family:var(--sans)!important;font-weight:700!important;color:var(--ev-navy)!important}
+
+/* AI Accelerator inline sections inherit the palette */
+.bnx{font-family:var(--sans)!important;color:var(--ev-navy)}
+.bnx h1,.bnx h2,.bnx h3{font-family:var(--sans)!important;text-transform:none!important;letter-spacing:-.005em!important;color:var(--ev-navy)}
+
+/* footer, misc */
+footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;letter-spacing:.02em!important;text-transform:none!important;font-size:14px!important}
+#wa-chat-bar{background:var(--ev-green)!important;border-color:var(--ev-green)!important;font-family:var(--sans)!important;letter-spacing:0!important;text-transform:none!important;font-weight:700!important;font-size:14px!important}
+#sections-panel .sp-num{border:2px solid var(--ev-navy)!important;font-family:var(--sans)!important}
+@media(max-width:500px){#wa-chat-bar{font-size:0!important;padding:11px!important;gap:0!important}}
+.cons-cl-row{border-radius:12px!important}
+.exp-role{font-size:13px!important}
+#sections-panel .sp-card.active .sp-num{background:var(--ev-green)!important;border-color:var(--ev-green)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce),(max-width:640px){
+  .research-card,.cert-card,.cons-card,.contact-card,.writing-card,.pf-glance,.lg-session,.prod-card,
+  .research-card:nth-child(even),.cert-card:nth-child(even),.cons-card:nth-child(even),.contact-card:nth-child(even),.writing-card:nth-child(even),.pf-glance:nth-child(even),.lg-session:nth-child(even),.prod-card:nth-child(even){transform:none!important}
+}
+/* Resources page */
+.rs-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rs-rule{background:#fff;border:2.5px solid var(--ev-navy);border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transform:rotate(-.6deg);transition:transform .2s ease}
+.rs-rule:nth-child(even){transform:rotate(.6deg)}
+.rs-rule:nth-child(1){background:var(--ev-yellow);border-color:var(--ev-yellow)}
+.rs-rule:hover{transform:rotate(0) translateY(-3px)}
+.rs-rule-n{align-self:flex-start;background:var(--ev-navy);color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px}
+.rs-rule h4{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:20px;line-height:1.3;color:var(--ev-navy);margin:0}
+.rs-rule p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.rs-courtesy{margin:18px 0 0;font-size:14.5px;color:var(--ev-teal)}
+.rs-courtesy a{color:var(--ev-navy);font-weight:700;border-bottom:2px solid var(--ev-green);text-decoration:none}
+@media(max-width:1000px){.rs-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.rs-rules{grid-template-columns:minmax(0,1fr)}.rs-rule,.rs-rule:nth-child(even){transform:none}}
+.rs-concept{background:var(--ev-yellow);border:2.5px solid var(--ev-yellow);border-radius:28px;padding:clamp(24px,4vw,44px);transform:rotate(-.4deg)}
+.rs-concept-title{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.25;color:var(--ev-navy);margin:14px 0 22px}
+.rs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rs-cols > div{border-left:3px solid rgba(15,42,58,.35);padding-left:18px;min-width:0}
+.rs-cols p{margin:0 0 16px;font-size:16.5px;line-height:1.85;color:var(--ev-navy)}
+.rs-hl{color:#0b6e40;font-weight:700}
+.rs-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.rs-course{background:#fff;border:2.5px solid var(--ev-navy);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transform:rotate(-.6deg);transition:transform .2s ease}
+.rs-course:nth-child(even){transform:rotate(.6deg)}
+.rs-course:hover{transform:rotate(0) translateY(-3px)}
+.rs-course-thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/7;background:var(--ev-navy);text-decoration:none}
+.rs-course:nth-child(even) .rs-course-thumb{background:var(--ev-teal)}
+.rs-play{width:68px;height:48px;border-radius:14px;background:#e62117;position:relative}
+.rs-play::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.rs-course-n{position:absolute;left:18px;top:16px;background:var(--ev-yellow);color:var(--ev-navy);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
+.rs-course-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1}
+.rs-course-title{font-family:"Hind Siliguri",var(--sans);font-weight:700;font-size:24px;line-height:1.25;color:var(--ev-navy);margin:4px 0 0}
+.rs-course-meta{color:var(--ev-teal);font-size:15px}
+.rs-course .event-btn{margin-top:auto}
+@media(max-width:900px){.rs-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.rs-courses{grid-template-columns:minmax(0,1fr)}.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
+@media(prefers-reduced-motion:reduce){.rs-concept,.rs-course,.rs-course:nth-child(even){transform:none}}
 /* ── AI Accelerator pages (AIBS · AIPA · AISA) ── */
 .bnx{font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.62;margin-top:-40px}
 .bnx a{text-decoration:none}
@@ -2625,6 +2827,7 @@ const NAV = [
   {text:"AI4SG",id:"ai4sg"},
   {text:"Events and News",id:"events"},
   {text:"Blog",id:"blog"},
+  {text:"Resources",id:"resources"},
   {text:"Contact",id:"contact",dropdown:[
     {text:"Partner / Build Together",id:"contact-partner"},
     {text:"Affiliation",id:"contact-affiliation"},
@@ -3318,6 +3521,68 @@ function awardsTimeline(){
           <p class="aw-tl-detail">${a.detail}</p>
         </article>`).join('')}</div>
     </li>`).join('')}</ol>`;
+}
+
+
+// ── RESOURCES: concept notes + curated courses ──
+const COURSES = [
+  {title:"Python for Beginners (Full Course)",by:"YouTube playlist",topic:"Programming · Python",url:"https://www.youtube.com/playlist?list=PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3"},
+  {title:"Azure Zero to Hero",by:"Abhishek Veeramalla · YouTube playlist",topic:"Cloud · Microsoft Azure",url:"https://www.youtube.com/playlist?list=PLdpzxOOAlwvIcxgCUyBHVOcWs0Krjx9xR"}
+];
+const STUDY_RULES = [
+  {t:"Pick one lane per season, not four at once!",d:"Treat playlists as reference shelves rather than a checklist you have to binge from video one to the end. Spend a few weeks on one core track (like ML basics or SQL) while keeping other topics light or on hold."},
+  {t:"Use the &quot;watch, pause, break&quot; rule!",d:"Do not passively play two hours of lectures back to back. Watch a short segment, close the tab or step away from the screen, and try to explain the core idea out loud in plain words. If you cannot explain it simply without looking at notes, re-watch that part."},
+  {t:"Write small, ugly experiments right away!",d:"You do not need a massive end-to-end project every week. Spin up a tiny script or notebook to test one idea like checking shapes in a tensor, running a weird SQL join, or watching a loss curve stall then move on."},
+  {t:"Separate deep study days from light maintenance days!",d:"Some days your head is clear enough to trace math, gradients, or architecture trade-offs. On tired days, do light tasks like cleaning up notes, reviewing flashcards, or reading a short doc instead of forcing heavy problem-solving."},
+  {t:"Stop chasing every new tool mid-topic!",d:"If you are learning regression or Docker and a shiny new framework drops in your feed, bookmark it and stay put. Switching tools every few days resets your momentum and makes simple concepts feel harder than they are."},
+  {t:"Set a hard stopping time.",d:"Decide ahead of time when your study block ends so your evenings and off-days actually stay off. Resting your brain supports consolidation, it&#39;s not wasted time."}
+];
+function pageResources(){
+  const hl = t=>`<b class="rs-hl">${t}</b>`;
+  const courses = COURSES.map((c,i)=>`
+    <article class="rs-course">
+      <a class="rs-course-thumb" href="${c.url}" target="_blank" rel="noopener" aria-label="Open ${c.title} on YouTube">
+        <span class="rs-play" aria-hidden="true"></span><span class="rs-course-n">Course ${String(i+1).padStart(2,'0')}</span>
+      </a>
+      <div class="rs-course-body">
+        <span class="event-type">Free course</span>
+        <h3 class="rs-course-title">${c.title}</h3>
+        <div class="rs-course-meta">${c.by} · ${c.topic}</div>
+        <a class="event-btn" href="${c.url}" target="_blank" rel="noopener">Watch playlist →</a>
+      </div>
+    </article>`).join('');
+  return `
+    <h2 class="section-title">Resources</h2>
+    <p class="section-sub">Study rules, concept notes and curated free courses for self-paced learning</p>
+
+    <div class="sub-label"><h3>Study rules for free courses</h3><div class="sub-label-line"></div></div>
+    <div class="rs-rules">${STUDY_RULES.map((r,i)=>`
+      <article class="rs-rule"><span class="rs-rule-n">${String(i+1).padStart(2,'0')}</span><h4>${r.t}</h4><p>${r.d}</p></article>`).join('')}</div>
+    <p class="rs-courtesy">Courtesy: <a href="https://www.facebook.com/shahabubnabid" target="_blank" rel="noopener">Md Shahabub Alam ↗</a></p>
+
+    <div class="sub-label"><h3>Concept note</h3><div class="sub-label-line"></div></div>
+    <article class="rs-concept">
+      <span class="event-type">Concept</span>
+      <h3 class="rs-concept-title">মাইন্ড সিকোয়েন্স: কনসেপ্টটা কী</h3>
+      <div class="rs-cols">
+        <div>
+          <p>এখনকার দিনে লার্নিংয়ের জন্য কন্টেন্টের অভাব নেই, বরং ${hl('মোর অফ ইনফরমেশন')} একটা বড় প্রবলেম হয়ে দাঁড়িয়েছে। আগেকার দিনে ছিল ল্যাক অফ ইনফরমেশন, এখন হয়েছে মোর অফ ইনফরমেশন। এর ফলে আগেরটা পরে, পরেরটা আগে হচ্ছে। লার্নার বা কনজিউমাররা সব কিছু ট্রাই করে এলোমেলো হয়ে যাচ্ছেন।</p>
+          <p>তাই এখন ট্রেনার বা ফ্যাসিলিটেটরদের অন্যতম কাজ হচ্ছে প্রপারলি ${hl('কিউরেশন')} করা — স্টেপ বাই স্টেপ কোনটা আগে, কোনটা পরে করবেন সেভাবে সাজিয়ে দেওয়া, এবং ${hl('চেক গেট')} তৈরি করা, যাতে লার্নাররা বুঝতে পেরেছেন কি না সেটা চেক করা যায়।</p>
+        </div>
+        <div>
+          <p>কন্টেন্টের দিক থেকে চিন্তা করলে, ইউটিউব এবং নোটবুকএলএম ইউজ করে পৃথিবীর যেকোনো জিনিস শেখা এখন সম্ভব। কিন্তু এর জন্য যে গাইডেন্স দরকার, তার অন্যতম পার্ট হচ্ছে এটা। এটুকু করে দিলেই মোটামুটি ${hl('৬০–৭০%')} লার্নাররা নিজেরাই শিখে নিতে পারেন; বাকি অংশের জন্য কিছু এক্সপ্লানেশন ও গাইডেন্স লাগতে পারে।</p>
+          <p>পুরো কনসেপ্টটা হচ্ছে — উই বিল্ড আ টেকনোলজি, যেটা যেকোনো টপিকে লার্নারকে স্টেপ বাই স্টেপ কার্ড ওয়াইজ সাজিয়ে দেবে, প্রতিটা জায়গায় চেক গেট তৈরি করবে এবং কিছু ${hl('রেস্ট্রিকশন')}ও তৈরি করবে। যেমন, কোনো টপিক প্রপারলি না বুঝে সে পরের ধাপে এগোতেই পারবে না।</p>
+        </div>
+        <div>
+          <p>প্রতিটা স্টেপে তাকে সাবজেক্টিভ, অবজেক্টিভ, ভয়েস — নানা ধরনের ইন্টারভিউ ও অ্যাসেসমেন্ট প্রসেসের মধ্য দিয়ে যেতে হবে। মাইন্ডফুলি সে শুধু এটাই কন্টিনিউ করলে পুরো টপিকটা তার হৃদয়ঙ্গম হয়ে যাবে।</p>
+          <p>কর্পোরেট এইচআর, এলঅ্যান্ডডি বা ইন্ডিভিজুয়াল ট্রেনারদের সবচেয়ে বড় চ্যালেঞ্জ হচ্ছে ফলো-আপ ও ম্যানেজ করা। এখানকার ${hl('এআই এজেন্ট')} প্রতিটি লার্নারের স্টেপ ও বিহেভিয়ার কাভার করে, স্কোরিং করে প্রয়োজনীয় আপডেট প্রিপেয়ার করে রাখে।</p>
+          <p>তাই লার্নার এবং ট্রেনার বা এইচআর-এলঅ্যান্ডডি — দুই দিক থেকেই এটা ${hl('মাইন্ডফুল সিকোয়েন্সিং')}। ওয়েব ও অ্যাপ, দুই ভার্সনই আমরা ভাবছি।</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="sub-label"><h3>Courses</h3><div class="sub-label-line"></div></div>
+    <div class="rs-courses">${courses}</div>`;
 }
 
 function pageAbout(){
@@ -6545,7 +6810,8 @@ const PAGES = {
   'contact-affiliation': pageAffiliation,
   futuremind: pageFutureMind,
   news: pageEvents,
-  blog: pageBlog
+  blog: pageBlog,
+  resources: pageResources
 };
 BLOG_POSTS.forEach(b=>{ PAGES[b.id] = ()=>pageBlogPost(b); });
 
@@ -6583,6 +6849,7 @@ PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Ha
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 318+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
 PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
+PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
 PAGE_META.blog = {t:"Blog — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
