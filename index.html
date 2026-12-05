@@ -2855,6 +2855,13 @@ nav.has-blob .nav-btn:hover{background:transparent!important}
 .share-btn.ms{background:#0084ff;border-color:#0084ff;color:#fff}
 .share-btn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
 .share-btn.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.visit-counter{position:fixed;right:16px;bottom:16px;z-index:900;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:1.5px solid var(--ev-navy,#0f2a3a);color:var(--ev-navy,#0f2a3a);font:500 12px/1 var(--sans),sans-serif;box-shadow:0 2px 10px rgba(15,42,58,.08);backdrop-filter:blur(4px);pointer-events:auto}
+.visit-counter[hidden]{display:none}
+.visit-counter svg{width:14px;height:14px;flex:none}
+.visit-counter b{font-weight:700}
+.visit-counter span{opacity:.7}
+.visit-counter i{width:1px;height:12px;background:currentColor;opacity:.3;margin:0 3px}
+body.deck-mode .visit-counter{display:none}
 .share-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ev-navy,#0f2a3a);color:#fff;padding:12px 18px;border-radius:12px;font:500 15px/1.4 "Hind Siliguri",var(--sans);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999;max-width:calc(100vw - 32px);text-align:center}
 .share-toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.share-row{display:grid;grid-template-columns:1fr 1fr}.share-btn{justify-content:center;padding:10px 12px}.share-btn span{font-size:14px}}
@@ -7142,6 +7149,40 @@ function applyPageMeta(id){
   if(canon) canon.setAttribute('href', url);
 }
 
+// ── Visitor counter (free Abacus counter API; the site is static) ──
+// Every page view is counted (once per browser session per page, plus once per session for the
+// whole site). The small badge in the bottom-right only shows on pages listed in COUNTER_PAGES.
+const COUNTER_API = 'https://abacus.jasoncameron.dev';
+const COUNTER_NS = 'mahadib-futuremind-ltd';
+const COUNTER_PAGES = new Set(['thoughts']);
+function counterOnce(key){
+  // true the first time this key is seen in this browser session
+  try{ const k = 'vc:' + key; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); return true; }
+  catch(e){ return true; }
+}
+function counterFetch(key){
+  const mode = counterOnce(key) ? 'hit' : 'get';
+  return fetch(`${COUNTER_API}/${mode}/${COUNTER_NS}/${key}`).then(r=>r.ok ? r.json() : null).then(d=>d && typeof d.value === 'number' ? d.value : null).catch(()=>null);
+}
+let counterSeq = 0;
+function updateVisitCounter(id){
+  const seq = ++counterSeq;
+  let el = document.getElementById('visit-counter');
+  const show = COUNTER_PAGES.has(id);
+  const pageKey = 'page-' + id.replace(/[^a-z0-9_.-]/gi, '-');
+  const siteP = counterFetch('site'), pageP = counterFetch(pageKey);
+  if(!show){ if(el) el.hidden = true; return; }
+  Promise.all([pageP, siteP]).then(([pv, sv])=>{
+    if(seq !== counterSeq || pv === null) return;
+    if(!el){ el = document.createElement('div'); el.id = 'visit-counter'; el.className = 'visit-counter'; document.body.appendChild(el); }
+    const n = x => Number(x).toLocaleString('en-US');
+    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>${n(pv)}</b><span>views</span>${sv !== null ? `<i></i><b>${n(sv)}</b><span>site</span>` : ''}`;
+    el.title = `This page: ${n(pv)} views` + (sv !== null ? ` · Whole site: ${n(sv)} visits` : '');
+    el.setAttribute('aria-label', el.title);
+    el.hidden = false;
+  });
+}
+
 function showPage(id, updateHistory = true){
   if(id === 'blog') id = 'thoughts';
   if(id === 'ai4sg') id = 'social-good';
@@ -7172,6 +7213,7 @@ function showPage(id, updateHistory = true){
     b.classList.toggle('active', b.dataset.page === id);
   });
   updateSectionsPanelVisibility(id);
+  updateVisitCounter(id);
   window.scrollTo(0,0);
   // update URL
   if(updateHistory){
