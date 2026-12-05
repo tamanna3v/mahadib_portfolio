@@ -7147,10 +7147,9 @@ function applyPageMeta(id){
 
 // ── Visitor counter (free Abacus counter API; the site is static) ──
 // Every page view is counted (once per browser session per page, plus once per session for the
-// whole site). The small badge in the bottom-right only shows on pages listed in COUNTER_PAGES.
+// whole site). The small number in the bottom-right shows on every page.
 const COUNTER_API = 'https://abacus.jasoncameron.dev';
 const COUNTER_NS = 'mahadib-futuremind-ltd';
-const COUNTER_PAGES = new Set(['thoughts']);
 function counterOnce(key){
   // true the first time this key is seen in this browser session
   try{ const k = 'vc:' + key; if(sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); return true; }
@@ -7164,7 +7163,7 @@ let counterSeq = 0;
 function updateVisitCounter(id){
   const seq = ++counterSeq;
   let el = document.getElementById('visit-counter');
-  const show = COUNTER_PAGES.has(id);
+  const show = !!PAGES[id];
   const pageKey = 'page-' + id.replace(/[^a-z0-9_.-]/gi, '-');
   const siteP = counterFetch('site'), pageP = counterFetch(pageKey);
   if(!show){ if(el) el.hidden = true; return; }
