@@ -2944,7 +2944,10 @@ const NAV = [
     {text:"AI Inference",id:"ai-inference"},
     {text:"Government Officials AIPA",id:"gov-aipa"}
   ]},
-  {text:"Consulting",id:"consulting"},
+  {text:"Consulting",id:"consulting",subtabs:[
+    {text:"Consulting",id:"consulting"},
+    {text:"Muktopaath Demand Radar",id:"muktopaath-demand-radar"}
+  ]},
   {text:"Research",id:"research"},
   {text:"Social Good",id:"social-good"},
   {text:"Events and News",id:"events"},
@@ -3829,6 +3832,15 @@ function productEmbed(p){
       </div>
       <iframe class="prod-embed-frame" src="${p.src}" title="${p.frameTitle}" loading="lazy" allowfullscreen></iframe>
     </div>`;
+}
+
+// Muktopaath Demand Radar — live app, reached from the Consulting sub-tabs.
+function pageMuktopaathRadar(){
+  const url = 'https://muktopaath-demand-radar-94630049189.asia-south1.run.app/';
+  return `
+    <h2 class="section-title">Muktopaath Demand Radar</h2>
+    <p class="section-sub">Live demand radar for Muktopaath courses · consulting work</p>
+    ${productEmbed({id:'muktopaath-radar',emoji:'📡',title:'Muktopaath Demand Radar',meta:'muktopaath-demand-radar · live app',href:url,src:url,frameTitle:'Muktopaath Demand Radar'})}`;
 }
 
 // One product, live — reached from the Products sub-tabs.
@@ -7077,6 +7089,7 @@ const PAGES = {
   'consulting-research': pageConsulting,
   research: pageResearch,
   consulting: pageConsulting,
+  'muktopaath-demand-radar': pageMuktopaathRadar,
   certifications: pageCertifications,
   recognition: pageRecognition,
   contact: pageContact,
@@ -7137,6 +7150,7 @@ PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiy
 PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
+PAGE_META['muktopaath-demand-radar'] = {t:"Muktopaath Demand Radar — Consulting | Hadi Bhuiyan",d:"Muktopaath Demand Radar: a live demand-radar app from Hadi Bhuiyan's consulting work."};
 PAGE_META.thoughts = {t:"Thoughts — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
