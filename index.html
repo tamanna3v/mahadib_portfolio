@@ -2899,20 +2899,25 @@ body.deck-mode .visit-counter{display:none}
     <span class="sp-icon">👤</span>
     <span class="sp-info"><span class="sp-title">Intro</span><span class="sp-sub">Hadi Bhuiyan · AI · SaaS</span></span>
   </button>
-  <button class="sp-card" data-sec="profile" onclick="scrollToSection('profile',this)">
+  <button class="sp-card" data-sec="experience" onclick="scrollToSection('experience',this)">
     <span class="sp-num">2</span>
-    <span class="sp-icon">📄</span>
-    <span class="sp-info"><span class="sp-title">Profile</span><span class="sp-sub">AI Transformation Proposal</span></span>
+    <span class="sp-icon">💼</span>
+    <span class="sp-info"><span class="sp-title">Experience</span><span class="sp-sub">Work experience</span></span>
   </button>
   <button class="sp-card" data-sec="awards" onclick="scrollToSection('awards',this)">
     <span class="sp-num">3</span>
     <span class="sp-icon">🏆</span>
-    <span class="sp-info"><span class="sp-title">Awards</span><span class="sp-sub">Award &amp; Contribution</span></span>
+    <span class="sp-info"><span class="sp-title">Honours</span><span class="sp-sub">Awards &amp; contribution</span></span>
   </button>
-  <button class="sp-card" data-sec="experience" onclick="scrollToSection('experience',this)">
+  <button class="sp-card" data-sec="certifications" onclick="scrollToSection('certifications',this)">
     <span class="sp-num">4</span>
-    <span class="sp-icon">💼</span>
-    <span class="sp-info"><span class="sp-title">Experience</span><span class="sp-sub">Work Experience &amp; Skills</span></span>
+    <span class="sp-icon">🎓</span>
+    <span class="sp-info"><span class="sp-title">Credentials</span><span class="sp-sub">Education, certification &amp; skills</span></span>
+  </button>
+  <button class="sp-card" data-sec="profile" onclick="scrollToSection('profile',this)">
+    <span class="sp-num">5</span>
+    <span class="sp-icon">📄</span>
+    <span class="sp-info"><span class="sp-title">Profile</span><span class="sp-sub">AI Transformation Proposal</span></span>
   </button>
 </div>
 
@@ -3722,28 +3727,101 @@ function pageResources(){
 }
 
 function pageAbout(){
-  return `
-    <div id="sec-intro" style="scroll-margin-top:68px"></div>
-    <header class="hero">
-      <h1 class="section-title hero-name">Hadi Bhuiyan</h1>
-      <p class="hero-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, 'Retired' Trekker</p>
-      <div class="hero-links">
-        <a href="mailto:bhuiyan.hadi@gmail.com" class="link-btn" style="white-space:nowrap">✉️ bhuiyan.hadi@gmail.com</a>
-        <a href="tel:+8801833180420" class="link-btn" style="white-space:nowrap">📞 +880 18 33180420</a>
-        <a href="https://mahadib.futuremind.ltd" target="_blank" class="link-btn" style="white-space:nowrap">🌐 mahadib.futuremind.ltd</a>
-        <a href="http://bd.linkedin.com/in/mahadib/" target="_blank" class="link-btn" style="white-space:nowrap">💼 LinkedIn</a>
-        <a href="mailto:mahadib@CommEngine.xyz" class="link-btn" style="white-space:nowrap">✉️ mahadib@CommEngine.xyz</a>
+  // Homepage: everything in yellow / green boxes. Order: intro, experience, honours,
+  // credentials, competence, then the profile presentation (carousel) last.
+  const exp = EXPERIENCES.map((e,i)=>`
+    <article class="hm-box hm-exp${i===0?' hm-yellow':''}">
+      <div class="hm-exp-head">
+        <div class="hm-logo">${e.img?`<img src="${e.img}" alt="" loading="lazy" onerror="this.outerHTML='<span>${e.initials||''}</span>'"/>`:`<span>${e.initials||''}</span>`}</div>
+        <div>
+          <h3 class="hm-exp-org">${e.org}</h3>
+          <div class="hm-exp-role">${e.role}</div>
+        </div>
       </div>
-    </header>
-    <div id="sec-profile" style="scroll-margin-top:68px"></div>
-    <div class="about-profile">${pageProfile()}</div>
-    <div id="sec-awards" style="scroll-margin-top:68px"></div>
-    <div class="sub-label"><h3>Award &amp; Contribution</h3><div class="sub-label-line"></div></div>
-    ${awardsTimeline()}
-    <div id="sec-experience" style="scroll-margin-top:68px"></div>
-    ${pageExperience()}
-    <div id="sec-certifications" style="scroll-margin-top:68px"></div>
-    ${eduCertSection()}`;
+      ${e.desc?`<p class="hm-text">${e.desc}</p>`:''}
+      ${e.serviced?`
+      <button type="button" class="hm-toggle" aria-expanded="false" onclick="toggleServiced(${i})">
+        <span>Experiences I served</span><span class="exp-dd-caret" id="exp-dd-caret-${i}">▾</span>
+      </button>
+      <div class="exp-dd-panel" id="exp-dd-panel-${i}">${e.serviced.map(x=>`
+        <div class="hm-served"><span>${x.icon}</span><div><b>${x.title}</b><p>${x.desc}</p></div></div>`).join('')}
+      </div>`:''}
+    </article>`).join('');
+
+  const honours = [...FEATURED, ...AWARDS].map(a=>({...a, y:Math.max(...((a.year||'').match(/\d{4}/g)||['0']).map(Number))}))
+    .sort((a,b)=>b.y-a.y).map(a=>`
+    <article class="hm-box hm-honour ${/Award|Fellowship/.test(a.type)?'hm-yellow':'hm-green'}">
+      <div class="hm-kicker">${a.type} · ${a.year}</div>
+      <h3 class="hm-h3">${a.title}</h3>
+      <p class="hm-text">${a.detail}</p>
+    </article>`).join('');
+
+  const edu = EDUCATION[0];
+  const credentials = `
+    <article class="hm-box hm-green hm-edu">
+      <div class="hm-kicker">Education${edu.year?` · ${edu.year}`:''}</div>
+      <h3 class="hm-h3">${edu.title}</h3>
+      <p class="hm-text">${edu.issuer}</p>
+      <div class="hm-badges">${(edu.badges||[]).map(x=>`<span>${x}</span>`).join('')}</div>
+      <p class="hm-text hm-small">${EDUCATION.slice(1).map(e=>e.title).join(' · ')}</p>
+    </article>
+    ${CERTIFICATIONS.map(c=>`
+    <article class="hm-box hm-cert">
+      <div class="hm-kicker">Certification${c.year?` · ${c.year}`:''}</div>
+      <h3 class="hm-h3">${c.title}</h3>
+      <p class="hm-text hm-small">${c.issuer}</p>
+    </article>`).join('')}`;
+
+  // Competence: certifications already have their own boxes above, so leave them out here.
+  const skillCats = Object.keys(SKILLS).filter(c=>c !== 'Certifications');
+  const seen = new Set();
+  const competence = skillCats.map(cat=>{
+    const items = SKILLS[cat].filter(x=>!seen.has(x) && seen.add(x));
+    return `<div class="hm-skill-group"><div class="hm-kicker">${cat}</div><div class="hm-chips">${items.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+  }).join('');
+
+  return `
+    <div class="hm">
+      <div id="sec-intro" class="hm-anchor"></div>
+      <header class="hm-box hm-yellow hm-hero">
+        <div class="hm-hero-main">
+          <div class="hm-kicker">Digital · AI · SaaS</div>
+          <h1 class="hm-name">Hadi Bhuiyan<span>.</span></h1>
+          <p class="hm-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, ‘Retired’ Trekker</p>
+          <div class="hm-links">
+            <a href="mailto:bhuiyan.hadi@gmail.com">✉️ bhuiyan.hadi@gmail.com</a>
+            <a href="tel:+8801833180420">📞 +880 18 33180420</a>
+            <a href="https://bd.linkedin.com/in/mahadib/" target="_blank" rel="noopener">💼 LinkedIn</a>
+          </div>
+        </div>
+        <div class="hm-stats">
+          <div><b>20+</b><span>years in telco, SaaS &amp; AI</span></div>
+          <div><b>318+</b><span>senior managers trained</span></div>
+          <div><b>16</b><span>AIPA cohorts</span></div>
+          <div><b>120+</b><span>brands on CommEngine</span></div>
+        </div>
+      </header>
+
+      <div id="sec-experience" class="hm-anchor"></div>
+      <h2 class="hm-h2">Experience<span>.</span></h2>
+      <p class="hm-sub">From Intelligent Network platforms serving 90M+ subscribers at Nokia Siemens and Huawei, to digital innovation at Robi Axiata, to co-founding AI and SaaS ventures.</p>
+      <div class="hm-grid hm-grid-2">${exp}</div>
+
+      <div id="sec-awards" class="hm-anchor"></div>
+      <h2 class="hm-h2">Honours &amp; Contribution<span>.</span></h2>
+      <div class="hm-grid hm-grid-4">${honours}</div>
+
+      <div id="sec-certifications" class="hm-anchor"></div>
+      <h2 class="hm-h2">Education &amp; Certification<span>.</span></h2>
+      <div class="hm-grid hm-grid-4 hm-creds">${credentials}</div>
+
+      <div id="sec-competence" class="hm-anchor"></div>
+      <h2 class="hm-h2">Competence<span>.</span></h2>
+      <div class="hm-box hm-competence">${competence}</div>
+
+      <div id="sec-profile" class="hm-anchor"></div>
+      <div class="about-profile hm-profile">${pageProfile()}</div>
+    </div>`;
 }
 
 function toggleServiced(i){
@@ -5247,7 +5325,7 @@ function updateSectionsPanelVisibility(pageId){
 }
 
 (function initScrollSpy(){
-  const SECS = ['intro','profile','awards','experience'];
+  const SECS = ['intro','experience','awards','certifications','profile'];
   let ticking = false;
   window.addEventListener('scroll', ()=>{
     if(ticking) return;
@@ -7476,6 +7554,72 @@ body.has-subtabs:not(.deck-mode) #app{padding-top:46px}
 body.has-subtabs.deck-mode .page{scroll-padding-top:calc(var(--nav-h,76px) + 46px)}
 body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) + 66px)}
 @media(max-width:900px){.subtabs-inner{justify-content:flex-start}}
+
+/* ══ Homepage: yellow / green boxes ══ */
+#pg-about .hm{--y:#f9c74f;--g:#17b26a;--gs:#e3f5ea;--n:#0f2a3a;color:var(--n)}
+.hm-anchor{scroll-margin-top:calc(var(--nav-h,68px) + 16px)}
+.hm-box{background:#fff;border:2.5px solid var(--n);border-radius:28px;padding:clamp(20px,2.4vw,30px);position:relative}
+.hm-yellow{background:var(--y)}
+.hm-green{background:var(--gs)}
+.hm-kicker{font:700 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.hm-yellow .hm-kicker{color:var(--n);opacity:.75}
+.hm-h2{font:700 clamp(30px,3.6vw,48px)/1.1 var(--sans);color:var(--n);margin:clamp(56px,7vw,88px) 0 10px;letter-spacing:-.01em}
+.hm-h2 span,.hm-name span{color:var(--g)}
+.hm-sub{font-size:17px;color:var(--ink-2);max-width:70ch;margin:0 0 22px}
+.hm-h2 + .hm-grid,.hm-h2 + .hm-box{margin-top:22px}
+.hm-h3{font:700 19px/1.3 var(--sans);margin:0 0 6px;color:var(--n)}
+.hm-text{font-size:15px;line-height:1.55;color:var(--ink-2);margin:0}
+.hm-small{font-size:13.5px;margin-top:8px}
+.hm-grid{display:grid;gap:16px}
+.hm-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-grid-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+/* hero */
+.hm-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end;margin-top:clamp(24px,4vw,48px);padding:clamp(28px,4vw,56px)}
+.hm-name{font:700 clamp(46px,7vw,92px)/1 var(--sans);letter-spacing:-.02em;margin:0 0 14px;color:var(--n)}
+.hm-tagline{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--n);margin:0 0 22px;max-width:46ch}
+.hm-links{display:flex;flex-wrap:wrap;gap:8px}
+.hm-links a{background:#fff;border:2px solid var(--n);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--sans);color:var(--n);text-decoration:none;white-space:nowrap}
+.hm-links a:hover{background:var(--n);color:#fff}
+.hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hm-stats div{background:#fff;border:2px solid var(--n);border-radius:20px;padding:14px 16px}
+.hm-stats div:nth-child(2),.hm-stats div:nth-child(3){background:var(--g);color:#fff}
+.hm-stats b{display:block;font:700 clamp(26px,2.6vw,34px)/1 var(--sans)}
+.hm-stats span{display:block;font-size:13px;line-height:1.35;margin-top:6px;opacity:.9}
+/* experience */
+.hm-exp-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.hm-logo{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--n);display:grid;place-items:center;overflow:hidden;font:700 14px var(--sans)}
+.hm-logo img{width:30px;height:30px;object-fit:contain}
+.hm-exp-org{font:700 19px/1.3 var(--sans);margin:0 0 4px;color:var(--n)}
+.hm-exp-role{font-size:13.5px;line-height:1.4;color:var(--g);font-weight:600}
+.hm-yellow .hm-exp-role{color:var(--n)}
+.hm-toggle{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:var(--n);color:#fff;border:none;border-radius:999px;padding:8px 14px;font:600 13px/1 var(--sans);cursor:pointer}
+.hm .exp-dd-panel{margin-top:12px}
+.hm-served{display:flex;gap:10px;background:rgba(255,255,255,.7);border:1.5px solid var(--n);border-radius:16px;padding:12px 14px;margin-top:8px}
+.hm-served b{display:block;font-size:14.5px}
+.hm-served p{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+/* honours / credentials */
+.hm-honour,.hm-cert{display:flex;flex-direction:column}
+.hm-edu{grid-column:span 2}
+.hm-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hm-badges span{background:var(--g);color:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px/1 var(--sans)}
+.hm-cert{border-color:var(--g)}
+/* competence */
+.hm-competence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:var(--gs)}
+.hm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hm-chips span{background:#fff;border:1.5px solid var(--n);border-radius:999px;padding:6px 11px;font:500 13.5px/1.2 var(--sans)}
+.hm-skill-group:first-child .hm-chips span{background:var(--y)}
+/* profile presentation goes last */
+.hm-profile{margin-top:clamp(56px,7vw,88px)}
+@media(max-width:900px){
+  .hm-hero{grid-template-columns:1fr}
+  .hm-grid-2{grid-template-columns:1fr}
+  .hm-competence{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .hm-edu{grid-column:auto}
+  .hm-box{border-radius:22px}
+  .hm-links a{white-space:normal}
+}
 </style>
 <a id="wa-chat-bar" href="https://api.whatsapp.com/send/?phone=8801833180420&text=Hello+Hadi&type=phone_number&app_absent=0" target="_blank" rel="noopener">
   <svg width="20" height="20" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M16 2C8.268 2 2 8.268 2 16c0 2.49.648 4.827 1.782 6.854L2 30l7.354-1.758A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2Zm0 25.6a11.54 11.54 0 0 1-5.88-1.602l-.42-.25-4.364 1.044 1.064-4.25-.274-.436A11.56 11.56 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6Zm6.33-8.67c-.346-.174-2.05-1.012-2.368-1.126-.316-.116-.547-.174-.778.174-.23.348-.894 1.126-1.096 1.358-.202.23-.404.26-.75.086-.346-.174-1.46-.538-2.782-1.718-1.028-.918-1.722-2.052-1.924-2.4-.202-.348-.022-.536.152-.708.156-.156.346-.406.52-.61.172-.202.23-.348.346-.578.116-.232.058-.434-.028-.61-.086-.174-.778-1.878-1.066-2.57-.28-.674-.566-.582-.778-.594l-.664-.012c-.23 0-.604.086-.92.434-.316.348-1.206 1.178-1.206 2.872s1.234 3.332 1.406 3.562c.174.23 2.428 3.71 5.884 5.204.822.356 1.464.568 1.964.728.824.262 1.574.226 2.168.136.66-.098 2.05-.838 2.34-1.648.29-.81.29-1.504.202-1.648-.086-.144-.316-.23-.662-.406Z"/></svg>
