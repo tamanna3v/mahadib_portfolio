@@ -890,6 +890,9 @@ nav{
 .blog-article ul,.blog-article ol{margin:0 0 18px 1.3em}
 .blog-article li{margin-bottom:6px}
 .blog-article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:22px 0;font-size:21px;font-weight:600;font-family:"Hind Siliguri",var(--sans)}
+/* Code / folder trees in posts: monospace, scroll sideways inside the block on narrow screens */
+.blog-article pre{font-family:var(--mono);font-size:14px;line-height:1.55;background:var(--paper-2,#f6f1e4);border-radius:12px;padding:16px 18px;margin:0 0 18px;max-width:100%;overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch;tab-size:4}
+@media(max-width:600px){.blog-article pre{font-size:12px;padding:12px 14px}}
 .blog-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 28px;font-family:var(--sans)}
 .blog-stat{background:var(--paper-2);padding:16px}
 .blog-stat b{display:block;font-size:26px;font-weight:600;color:var(--ink);line-height:1.1}
@@ -6897,6 +6900,116 @@ const BLOG_POSTS = [
     related:[
       {label:"See the AI Briefing Session (AIBS) →",page:"aibs"},
       {label:"See the AI Proficiency Accelerator (AIPA) →",page:"aipa"}
+    ]
+  },
+  {
+    id:"blog-baseline-skill-repository",
+    lang:"bn",
+    title:"বেসলাইন এক, প্রয়োগ অনেক: প্রতিষ্ঠানের AI Skill সাজানোর একটি কাঠামো",
+    dek:"প্রত্যেকে নিজের মতো Prompt লিখলে জ্ঞান ছড়িয়ে যায়, মান ওঠানামা করে। একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, আর তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব স্তর।",
+    date:"8 December 2026",
+    readTime:"৫ মিনিট",
+    tags:["AI Skills","Knowledge Management","RAG","AI Governance","Institutional AI"],
+    hashtags:["#AISkills","#KnowledgeManagement","#RAG","#AIGovernance","#InstitutionalAI"],
+    // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
+    shareSummary:[
+      "প্রতিষ্ঠানে AI ব্যবহারের বড় সমস্যা: সবাই নিজের মতো Prompt লেখেন, আর জ্ঞান ছড়িয়ে যায়।",
+      "একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব Overlay।",
+      "বেসলাইন এক, প্রয়োগ অনেক।"
+    ],
+    metaTitle:"One Baseline, Many Uses: A Repository Structure for Institutional AI Skills | Hadi Bhuiyan",
+    metaDesc:"A concept for packaging an institution's core work into one protected Baseline AI Skill, with organisation and team overlays, versioning and tests. (Bangla)",
+    summary:"In this concept piece, Hadi Bhuiyan proposes a way for institutions to stop relying on scattered personal prompts. Each core professional task, such as preparing a Development Project Proposal (DPP), would be packaged as one \"Skill\" combining instructions, context, reference documents (RAG), memory rules, procedure, templates and checks. The Skill is organised in three layers: a protected, versioned Baseline owned by a maintainer; an organisation overlay; and a team or personal overlay. Upper layers may add or narrow but never edit or delete the Baseline, and the Baseline wins on safety and compliance. The post sketches a sample repository, explains how versioned releases, overlay declarations, tests and a changelog keep updates controlled, and shows the same pattern for chartered accountants and civil engineers. It closes with an open invitation for feedback.",
+    body:`
+<p>প্রতিটি প্রতিষ্ঠানের কিছু মূল কাজ থাকে, যা বছরের পর বছর, নানা হাতে, বারবার হয়। LGED-এর কথাই ধরা যাক। সেখানে এমন একটি কাজ হলো DPP (Development Project Proposal) তৈরি। একজন Chartered Accountant-এর কাছে তেমন কাজ হতে পারে অডিট ওয়ার্কিং পেপার; একজন সিভিল ইঞ্জিনিয়ারের কাছে BOQ বা প্রাক্কলন।</p>
+<p>কিছুদিন ধরে একটি প্রশ্ন নিয়ে ভাবছি: এই ধরনের কাজে AI-কে কীভাবে যুক্ত করা যায়, যাতে প্রত্যেককে শূন্য থেকে শুরু করতে না হয়, অথচ প্রতিটি দপ্তর নিজের মতো করে কাজ করতে পারে? এই লেখাটি সেই ভাবনার একটি খসড়া কাঠামো। এটি কোনো প্রকল্পের প্রতিবেদন নয়, একটি ধারণা।</p>
+
+<h3>সমস্যা: সবাই নিজের মতো Prompt লেখেন</h3>
+<p>আজ অনেক প্রতিষ্ঠানে AI ব্যবহারের চিত্রটা মোটামুটি এরকম: প্রত্যেকে নিজের মতো Prompt লেখেন, নিজের কাছে রাখেন, কখনো সহকর্মীকে পাঠান। এতে তিনটি সমস্যা তৈরি হয়।</p>
+<ul>
+<li><b>জ্ঞান ছড়িয়ে যায়।</b> একজন অভিজ্ঞ কর্মকর্তা যে Prompt আর পদ্ধতি দাঁড় করিয়েছেন, তা তাঁর কাছেই থেকে যায়।</li>
+<li><b>মান একরকম থাকে না।</b> একই কাজ দুজন করলে দুরকম ফল আসে, কারণ নির্দেশনা, রেফারেন্স ও যাচাইয়ের ধাপ আলাদা।</li>
+<li><b>নিয়ম বদলালে হালনাগাদ হয় না।</b> কোনো নির্দেশিকা বা ফরম্যাট বদলালে কে কোন Prompt-এ সেটি ঠিক করলেন, কেউ জানে না।</li>
+</ul>
+
+<h3>এখানে "Skill" বলতে কী বোঝাচ্ছি</h3>
+<p>Skill মানে একটি ভালো Prompt নয়। Skill হলো একটি নির্দিষ্ট কাজের জন্য প্রয়োজনীয় সবকিছু এক প্যাকেজে:</p>
+<ul>
+<li><b>Instructions:</b> AI কোন ভূমিকায়, কোন নিয়মে কাজ করবে</li>
+<li><b>Context:</b> কাজটির পটভূমি, পরিভাষা, কার জন্য লেখা</li>
+<li><b>Reference documents (RAG):</b> যেসব নির্দেশিকা ও নথি থেকে AI উত্তর খুঁজবে</li>
+<li><b>Memory rules:</b> কোন তথ্য মনে রাখা হবে, আর কোনটি কখনোই নয়</li>
+<li><b>Procedure:</b> কাজটি ধাপে ধাপে কীভাবে হবে</li>
+<li><b>Templates:</b> নির্ধারিত ফরম্যাট ও কাঠামো</li>
+<li><b>Checks:</b> চূড়ান্ত করার আগে কী কী যাচাই করতে হবে</li>
+</ul>
+<p>ধরা যাক, একটি প্রতিষ্ঠানে প্রায় ১,২০০ জন এই কাজের সঙ্গে যুক্ত। একটি DPP Skill থাকলে তাঁরা সবাই একই ভিত্তি থেকে কাজ শুরু করতে পারেন: একই নির্দেশিকা, একই ধাপ, একই যাচাই।</p>
+
+<h3>তিন স্তরের কাঠামো</h3>
+<p>কিন্তু প্রতিটি প্রতিষ্ঠান, এমনকি একই প্রতিষ্ঠানের প্রতিটি দল, কিছুটা নিজের মতো করে কাজ করে। তাই Skill-কে তিনটি স্তরে ভাবছি:</p>
+<ol>
+<li><b>Baseline:</b> মূল Skill। এর দায়িত্বে একজন নির্দিষ্ট Maintainer। ব্যবহারকারীদের জন্য এটি Read-only, আর প্রতিটি পরিবর্তন Version নম্বরসহ প্রকাশ হয়।</li>
+<li><b>Organisation Overlay:</b> নির্দিষ্ট প্রতিষ্ঠানের নিজস্ব কর্মপদ্ধতি, Template ও নীতিমালা।</li>
+<li><b>Team/Personal Overlay:</b> দল বা ব্যক্তির পছন্দ: লেখার ধরন, ভাষা, সংক্ষিপ্ত না বিস্তারিত।</li>
+</ol>
+<p>মূল নিয়ম একটি: উপরের স্তর যোগ করতে পারে, পরিধি সংকুচিত করতে পারে, কিন্তু Baseline সম্পাদনা বা মুছে ফেলতে পারে না। নিরাপত্তা বা Compliance নিয়ে কোনো সংঘাত হলে Baseline-ই প্রাধান্য পায়। যেমন, Baseline বলছে: "নথিতে না থাকলে কোনো অঙ্ক বানাবে না।" কোনো দল চাইলে আরও কড়া নিয়ম যোগ করতে পারে, যেমন "প্রতিটি অঙ্কের পাশে উৎস নথির নাম লিখবে", কিন্তু মূল নিয়মটি শিথিল করতে পারে না।</p>
+
+<h3>একটি নমুনা Repository</h3>
+<p>কাঠামোটি ফোল্ডারে সাজালে কেমন দেখাতে পারে, তার একটি উদাহরণ। নাম ও Version নম্বরগুলো কেবল বোঝানোর জন্য:</p>
+<pre>
+skills-repository/
+├── baseline/
+│   └── dpp-builder/
+│       ├── SKILL.md            # core instructions, role, rules
+│       ├── context/            # background, terms, audience
+│       ├── knowledge/          # RAG source documents
+│       ├── memory-schema.md    # what to remember, what never
+│       ├── procedures/         # step-by-step procedure
+│       ├── templates/          # set formats
+│       ├── guardrails.md       # safety and compliance rules
+│       └── tests/              # sample tasks + expected output
+├── overlays/
+│   ├── org-example/
+│   │   └── dpp-builder/
+│   │       ├── overlay.yaml    # extends: dpp-builder@1.2.0
+│   │       ├── procedures/     # organisation's own steps
+│   │       └── templates/      # organisation's own formats
+│   └── team-example/
+│       └── dpp-builder/
+│           ├── overlay.yaml    # extends: org-example/dpp-builder
+│           └── preferences.md  # team preferences
+├── CHANGELOG.md
+└── VERSION
+</pre>
+<p>লক্ষ করুন, overlays/ ফোল্ডারে baseline/-এর কোনো ফাইলের কপি নেই। Overlay কেবল নিজের সংযোজনটুকু রাখে, আর জানিয়ে দেয় সে কোন Baseline-এর ওপর দাঁড়িয়ে।</p>
+
+<h3>হালনাগাদ কীভাবে হবে</h3>
+<p>এই কাঠামোর আসল মূল্য বোঝা যায় হালনাগাদের সময়।</p>
+<ul>
+<li><b>Version ধরে প্রকাশ।</b> Baseline-এর প্রতিটি পরিবর্তন একটি নতুন Version নম্বরসহ প্রকাশ হয়।</li>
+<li><b>Overlay নিজের ভিত্তি ঘোষণা করে।</b> প্রতিটি Overlay লিখে রাখে সে Baseline-এর কোন Version-এর ওপর তৈরি। নতুন Version এলে কোন Overlay পুরোনো ভিত্তিতে আছে, তা সহজেই দেখা যায়, আর প্রত্যেকে নিয়ন্ত্রিতভাবে হালনাগাদ করতে পারে।</li>
+<li><b>প্রতিটি পরিবর্তনে Test।</b> tests/ ফোল্ডারে কিছু নমুনা কাজ ও তাদের প্রত্যাশিত ফল থাকে। Baseline বা কোনো Overlay বদলালেই সেগুলো আবার চালানো হয়। কোনো Overlay Baseline-এর নিয়ম ভাঙলে Test ব্যর্থ হয়, আর পরিবর্তনটি গৃহীত হয় না।</li>
+<li><b>CHANGELOG।</b> কী বদলাল, কেন বদলাল, কাকে প্রভাবিত করবে: সব এক জায়গায় লেখা থাকে।</li>
+</ul>
+<p>অর্থাৎ নিয়ম বদলালে একবার Baseline হালনাগাদ হয়, আর সেই পরিবর্তন নিয়ন্ত্রিতভাবে সবার কাছে পৌঁছায়। শত শত আলাদা Prompt খুঁজে খুঁজে ঠিক করতে হয় না।</p>
+
+<h3>একই নকশা, অন্য পেশায়</h3>
+<p>DPP কেবল একটি উদাহরণ। একই নকশা যেকোনো পেশাগত কাজে খাটে:</p>
+<ul>
+<li><b>Chartered Accountant:</b> Baseline-এ অডিট ওয়ার্কিং পেপারের সাধারণ কাঠামো, প্রযোজ্য মানদণ্ডের রেফারেন্স আর যাচাইয়ের ধাপ; প্রতিটি ফার্ম তার ওপর নিজের Template ও পর্যালোচনা পদ্ধতি যোগ করে।</li>
+<li><b>Civil Engineering:</b> Baseline-এ BOQ বা প্রাক্কলন তৈরির পদ্ধতি, একক ও পরিমাপের নিয়ম, অঙ্ক যাচাইয়ের Check; প্রতিটি দপ্তর তার নিজস্ব দরের উৎস ও ফরম্যাট Overlay হিসেবে যোগ করে।</li>
+</ul>
+<p>Baseline-এর Maintainer হতে পারেন একটি পেশাগত সংগঠন, প্রতিষ্ঠানের নিজস্ব দল, কিংবা কোনো বাইরের অংশীদার। এমন Skill সেবা হিসেবে দেওয়ার সম্ভাবনাও আছে, তবে আমার কাছে আগে জরুরি কাঠামোটা ঠিক করা।</p>
+
+<h3>যে প্রশ্নগুলো এখনো খোলা</h3>
+<p>Baseline-এ কী ঢুকবে, তা কে ঠিক করবে? গোপনীয় নথি knowledge/ ফোল্ডারে রাখা যাবে কি না, আর গেলে কোন নিয়মে? কতগুলো Test থাকলে একটি পরিবর্তনকে নিরাপদ বলা যাবে? এসবের উত্তর প্রতিষ্ঠানভেদে আলাদা হবে। তবে প্রশ্নগুলো শুরু থেকেই কাঠামোর অংশ হওয়া দরকার, পরে জোড়া দেওয়ার বিষয় নয়।</p>
+
+<h3>মূল কথা</h3>
+<p><b>বেসলাইন এক, প্রয়োগ অনেক।</b> মূল জ্ঞান একবার যত্ন করে তৈরি ও সুরক্ষিত রাখা, আর প্রতিটি প্রতিষ্ঠান ও দলকে তার ওপর নিজের মতো করে গড়ার স্বাধীনতা দেওয়া।</p>
+<p>ভাবনাটি এখনো গড়ে উঠছে। আপনার প্রতিষ্ঠানে এমন কোন কাজ আছে, যার জন্য একটি Baseline Skill সবচেয়ে বেশি কাজে আসত? এই কাঠামোয় কোথায় ফাঁক দেখছেন? আপনার মতামত জানান; তাতে ভাবনাটা আরও পরিষ্কার হবে।</p>
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
     ]
   }
 ];
