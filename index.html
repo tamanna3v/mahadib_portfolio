@@ -6843,35 +6843,35 @@ const BLOG_POSTS = [
   {
     id:"blog-baseline-skill-repository",
     lang:"bn",
-    title:"বেসলাইন এক, প্রয়োগ অনেক: প্রতিষ্ঠানের AI Skill সাজানোর একটি কাঠামো",
-    dek:"প্রত্যেকে নিজের মতো Prompt লিখলে জ্ঞান ছড়িয়ে যায়, মান ওঠানামা করে। একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, আর তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব স্তর।",
+    title:"বেসলাইন এক, প্রয়োগ অনেক: প্রতিষ্ঠানের AI Agent সাজানোর একটি কাঠামো",
+    dek:"প্রত্যেকে নিজের মতো করে AI-কে নির্দেশ দিলে জ্ঞান ছড়িয়ে যায়, মান ওঠানামা করে। একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Agent, আর তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব স্তর।",
     date:"8 December 2026",
     readTime:"৫ মিনিট",
-    tags:["AI Skills","Knowledge Management","RAG","AI Governance","Institutional AI"],
-    hashtags:["#AISkills","#KnowledgeManagement","#RAG","#AIGovernance","#InstitutionalAI"],
+    tags:["AI Agents","AI Skills","Knowledge Management","RAG","AI Governance","Institutional AI"],
+    hashtags:["#AIAgents","#AISkills","#KnowledgeManagement","#RAG","#AIGovernance","#InstitutionalAI"],
     // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
     shareSummary:[
-      "প্রতিষ্ঠানে AI ব্যবহারের বড় সমস্যা: সবাই নিজের মতো Prompt লেখেন, আর জ্ঞান ছড়িয়ে যায়।",
-      "একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব Overlay।",
+      "প্রতিষ্ঠানে AI ব্যবহারের বড় সমস্যা: সবাই নিজের মতো করে AI-কে নির্দেশ দেন, আর জ্ঞান ছড়িয়ে যায়।",
+      "একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Agent, তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব Overlay।",
       "বেসলাইন এক, প্রয়োগ অনেক।"
     ],
-    metaTitle:"One Baseline, Many Uses: A Repository Structure for Institutional AI Skills | Hadi Bhuiyan",
-    metaDesc:"A concept for packaging an institution's core work into one protected Baseline AI Skill, with organisation and team overlays, versioning and tests. (Bangla)",
-    summary:"In this concept piece, Hadi Bhuiyan proposes a way for institutions to stop relying on scattered personal prompts. Each core professional task, such as preparing a Development Project Proposal (DPP), would be packaged as one \"Skill\" combining instructions, context, reference documents (RAG), memory rules, procedure, templates and checks. The Skill is organised in three layers: a protected, versioned Baseline owned by a maintainer; an organisation overlay; and a team or personal overlay. Upper layers may add or narrow but never edit or delete the Baseline, and the Baseline wins on safety and compliance. The post sketches a sample repository, explains how versioned releases, overlay declarations, tests and a changelog keep updates controlled, and shows the same pattern for chartered accountants and civil engineers. It closes with an open invitation for feedback.",
+    metaTitle:"One Baseline, Many Uses: A Repository Structure for Institutional AI Agents | Hadi Bhuiyan",
+    metaDesc:"A concept for packaging an institution's core work into one protected Baseline AI Agent, built on a Skill package, with organisation and team overlays, versioning and tests. (Bangla)",
+    summary:"In this concept piece, Hadi Bhuiyan proposes a way for institutions to stop relying on scattered personal AI instructions. Each core task, such as building a purchase request that complies with procurement policy in a mid-sized or large enterprise, would get its own AI Agent (\"AI Skill as an Agent\"): the Agent runs on a Skill package combining instructions, context, reference documents (RAG), memory rules, procedure, templates and checks. The Baseline captures the whole work process the way the people who do the task think about it: the flow of the work, the method and templates, who must be involved at each stage, how handoffs happen, and what makes the output accepted. The Agent is organised in three layers: a protected, versioned Baseline owned by a maintainer; an organisation overlay; and a team or personal overlay. Upper layers may add or narrow but never edit or delete the Baseline, and the Baseline wins on safety and compliance. The post sketches a sample repository, explains how versioned releases, overlay declarations, tests and a changelog keep updates controlled, and shows the same pattern for other functions such as personal tax submission support in Finance and job description drafting in HR, with a link to a sample AI Agent Matrix. It closes with an open invitation for feedback.",
     body:`
-<p>প্রতিটি প্রতিষ্ঠানের কিছু মূল কাজ থাকে, যা বছরের পর বছর, নানা হাতে, বারবার হয়। LGED-এর কথাই ধরা যাক। সেখানে এমন একটি কাজ হলো DPP (Development Project Proposal) তৈরি। একজন Chartered Accountant-এর কাছে তেমন কাজ হতে পারে অডিট ওয়ার্কিং পেপার; একজন সিভিল ইঞ্জিনিয়ারের কাছে BOQ বা প্রাক্কলন।</p>
-<p>কিছুদিন ধরে একটি প্রশ্ন নিয়ে ভাবছি: এই ধরনের কাজে AI-কে কীভাবে যুক্ত করা যায়, যাতে প্রত্যেককে শূন্য থেকে শুরু করতে না হয়, অথচ প্রতিটি দপ্তর নিজের মতো করে কাজ করতে পারে? এই লেখাটি সেই ভাবনার একটি খসড়া কাঠামো। এটি কোনো প্রকল্পের প্রতিবেদন নয়, একটি ধারণা।</p>
+<p>প্রতিটি প্রতিষ্ঠানের কিছু মূল কাজ থাকে, যা বছরের পর বছর, নানা হাতে, বারবার হয়। একটি মাঝারি বা বড় এন্টারপ্রাইজের কথাই ধরা যাক। সেখানে HR, Finance, Supply Chain, Marketing-এর মতো বিভাগ আছে, আর প্রতিটি বিভাগে কাজ হয় তিন স্তরে: কৌশলগত, মধ্য-ব্যবস্থাপনা ও বাস্তবায়ন। এমন প্রতিষ্ঠানে একটি মূল কাজ হলো Purchase Request তৈরি: কর্মীর প্রয়োজনকে একটি পূর্ণাঙ্গ ক্রয় অনুরোধে রূপ দেওয়া, আর সেটি ক্রয়নীতি, বাজেট লাইন ও অনুমোদন কাঠামোর (Approval Matrix) সঙ্গে মিলিয়ে দেখা। একই প্রতিষ্ঠানে আরেকটি কাজ হতে পারে বার্ষিক Personal Tax Submission-এ কর্মীদের সহায়তা।</p>
+<p>কিছুদিন ধরে একটি প্রশ্ন নিয়ে ভাবছি: এই ধরনের কাজে AI-কে কীভাবে যুক্ত করা যায়, যাতে প্রত্যেককে শূন্য থেকে শুরু করতে না হয়, অথচ প্রতিটি বিভাগ নিজের মতো করে কাজ করতে পারে? এই লেখাটি সেই ভাবনার একটি খসড়া কাঠামো: প্রতিটি মূল কাজের জন্য একটি Skill-ভিত্তিক AI Agent, অর্থাৎ AI Agent হিসেবে Skill (AI Skill as an Agent)। এটি কোনো প্রকল্পের প্রতিবেদন নয়, একটি ধারণা।</p>
 
-<h3>সমস্যা: সবাই নিজের মতো Prompt লেখেন</h3>
-<p>আজ অনেক প্রতিষ্ঠানে AI ব্যবহারের চিত্রটা মোটামুটি এরকম: প্রত্যেকে নিজের মতো Prompt লেখেন, নিজের কাছে রাখেন, কখনো সহকর্মীকে পাঠান। এতে তিনটি সমস্যা তৈরি হয়।</p>
+<h3>সমস্যা: সবাই নিজের মতো করে AI-কে নির্দেশ দেন</h3>
+<p>আজ অনেক প্রতিষ্ঠানে AI ব্যবহারের চিত্রটা মোটামুটি এরকম: প্রত্যেকে নিজের মতো করে AI-এর জন্য নির্দেশনা লেখেন, নিজের কাছে রাখেন, কখনো সহকর্মীকে পাঠান। এতে তিনটি সমস্যা তৈরি হয়।</p>
 <ul>
-<li><b>জ্ঞান ছড়িয়ে যায়।</b> একজন অভিজ্ঞ কর্মকর্তা যে Prompt আর পদ্ধতি দাঁড় করিয়েছেন, তা তাঁর কাছেই থেকে যায়।</li>
+<li><b>জ্ঞান ছড়িয়ে যায়।</b> একজন অভিজ্ঞ কর্মকর্তা যে নির্দেশনা আর পদ্ধতি দাঁড় করিয়েছেন, তা তাঁর কাছেই থেকে যায়।</li>
 <li><b>মান একরকম থাকে না।</b> একই কাজ দুজন করলে দুরকম ফল আসে, কারণ নির্দেশনা, রেফারেন্স ও যাচাইয়ের ধাপ আলাদা।</li>
-<li><b>নিয়ম বদলালে হালনাগাদ হয় না।</b> কোনো নির্দেশিকা বা ফরম্যাট বদলালে কে কোন Prompt-এ সেটি ঠিক করলেন, কেউ জানে না।</li>
+<li><b>নিয়ম বদলালে হালনাগাদ হয় না।</b> কোনো নির্দেশিকা বা ফরম্যাট বদলালে কে নিজের কোন নির্দেশনায় সেটি ঠিক করলেন, কেউ জানে না।</li>
 </ul>
 
-<h3>এখানে "Skill" বলতে কী বোঝাচ্ছি</h3>
-<p>Skill মানে একটি ভালো Prompt নয়। Skill হলো একটি নির্দিষ্ট কাজের জন্য প্রয়োজনীয় সবকিছু এক প্যাকেজে:</p>
+<h3>এখানে "AI Agent" বলতে কী বোঝাচ্ছি</h3>
+<p>Agent মানে AI-কে দেওয়া একটি ভালো নির্দেশনা নয়। প্রতিটি Agent তৈরি হয় একটি Skill প্যাকেজ দিয়ে, যেখানে থাকে Procedure, Templates, Reference documents ও Checks; Agent সেই প্যাকেজ ধরে কাজটি করে। একটি নির্দিষ্ট কাজের জন্য প্যাকেজে প্রয়োজনীয় সবকিছু থাকে:</p>
 <ul>
 <li><b>Instructions:</b> AI কোন ভূমিকায়, কোন নিয়মে কাজ করবে</li>
 <li><b>Context:</b> কাজটির পটভূমি, পরিভাষা, কার জন্য লেখা</li>
@@ -6881,23 +6881,34 @@ const BLOG_POSTS = [
 <li><b>Templates:</b> নির্ধারিত ফরম্যাট ও কাঠামো</li>
 <li><b>Checks:</b> চূড়ান্ত করার আগে কী কী যাচাই করতে হবে</li>
 </ul>
-<p>ধরা যাক, একটি প্রতিষ্ঠানে প্রায় ১,২০০ জন এই কাজের সঙ্গে যুক্ত। একটি DPP Skill থাকলে তাঁরা সবাই একই ভিত্তি থেকে কাজ শুরু করতে পারেন: একই নির্দেশিকা, একই ধাপ, একই যাচাই।</p>
+<p>ধরা যাক, এন্টারপ্রাইজটির নানা বিভাগ ও শাখায় অনেকে নিয়মিত Purchase Request তৈরি করেন। একটি Purchase Request Agent থাকলে তাঁরা সবাই একই ভিত্তি থেকে কাজ শুরু করতে পারেন: একই ক্রয়নীতি, একই ধাপ, একই যাচাই।</p>
+
+<h3>Baseline Agent ধরে রাখে কাজের পুরো প্রক্রিয়া</h3>
+<p>একটি Baseline Agent কেবল AI-এর জন্য কয়েক লাইনের নির্দেশনা নয়। যাঁরা কাজটি নিয়মিত করেন, তাঁরা কাজটিকে যেভাবে ভাবেন, Agent সেই পুরো প্রক্রিয়াটাই ধরে রাখে। Purchase Request-এর উদাহরণে সেটি এমন হতে পারে:</p>
+<ul>
+<li><b>কাজের ধারা:</b> প্রয়োজন চিহ্নিত করা → পণ্য বা সেবার বিবরণ ও পরিমাণ ঠিক করা → বাজেট লাইন মিলিয়ে দেখা → Quotation সংগ্রহ → Purchase Request তৈরি → অনুমোদন → Supply Chain-এর কাছে হস্তান্তর।</li>
+<li><b>পদ্ধতি:</b> প্রতিষ্ঠানের ক্রয়নীতি, নির্ধারিত Purchase Request Template, বাজেট লাইনের কোড, আর কোন ক্ষেত্রে কতগুলো Quotation লাগবে সে বিষয়ে প্রতিষ্ঠানের নিজস্ব নিয়ম।</li>
+<li><b>কাদের সাথে কানেক্ট করতে হয়:</b> যাঁর প্রয়োজন সেই কর্মী ও তাঁর বিভাগীয় প্রধান, বাজেট যাচাইয়ের জন্য Finance, Quotation ও সরবরাহকারীর জন্য Supply Chain, আর Approval Matrix অনুযায়ী নির্ধারিত অনুমোদনকারী।</li>
+<li><b>কিভাবে করতে হয়:</b> কোন ধাপে কোন নথি কার কাছে যাবে, কোন মাধ্যমে পাঠাতে হবে (ই-মেইল, ERP বা অনুমোদন সিস্টেম), আর অনুরোধ ফেরত এলে কী সংশোধন করে আবার পাঠাতে হবে।</li>
+<li><b>কি করলে কাজটা অ্যাকসেপ্ট হবে:</b> সব ঘর পূরণ করা, প্রতিটি দামের পেছনে Quotation, বাজেট লাইনে যথেষ্ট বরাদ্দ, আর Approval Matrix অনুযায়ী সঠিক অনুমোদনকারীর অনুমোদন। এর কোনোটি বাদ থাকলে অনুরোধটি সাধারণত ফেরত আসে।</li>
+</ul>
+<p>এই পাঁচটি বিষয় লিখিত থাকলে AI কেবল একটি ফরম পূরণ করে না; একজন অভিজ্ঞ কর্মকর্তার মতো আগেই বলে দিতে পারে, কোন তথ্য বাকি, কার কাছে যেতে হবে, আর কোথায় অনুরোধটি আটকে যেতে পারে। Agent-এর Skill প্যাকেজের প্রতিটি অংশ এই প্রক্রিয়ারই কোনো দিক ধরে রাখে: Procedure-এ কাজের ধারা, Templates ও Reference documents-এ পদ্ধতি, আর Checks-এ গ্রহণযোগ্যতার শর্ত।</p>
 
 <h3>তিন স্তরের কাঠামো</h3>
-<p>কিন্তু প্রতিটি প্রতিষ্ঠান, এমনকি একই প্রতিষ্ঠানের প্রতিটি দল, কিছুটা নিজের মতো করে কাজ করে। তাই Skill-কে তিনটি স্তরে ভাবছি:</p>
+<p>কিন্তু প্রতিটি প্রতিষ্ঠান, এমনকি একই প্রতিষ্ঠানের প্রতিটি দল, কিছুটা নিজের মতো করে কাজ করে। তাই প্রতিটি Agent-কে তিনটি স্তরে ভাবছি:</p>
 <ol>
-<li><b>Baseline:</b> মূল Skill। এর দায়িত্বে একজন নির্দিষ্ট Maintainer। ব্যবহারকারীদের জন্য এটি Read-only, আর প্রতিটি পরিবর্তন Version নম্বরসহ প্রকাশ হয়।</li>
+<li><b>Baseline:</b> মূল Agent। এর দায়িত্বে একজন নির্দিষ্ট Maintainer। ব্যবহারকারীদের জন্য এটি Read-only, আর প্রতিটি পরিবর্তন Version নম্বরসহ প্রকাশ হয়।</li>
 <li><b>Organisation Overlay:</b> নির্দিষ্ট প্রতিষ্ঠানের নিজস্ব কর্মপদ্ধতি, Template ও নীতিমালা।</li>
 <li><b>Team/Personal Overlay:</b> দল বা ব্যক্তির পছন্দ: লেখার ধরন, ভাষা, সংক্ষিপ্ত না বিস্তারিত।</li>
 </ol>
-<p>মূল নিয়ম একটি: উপরের স্তর যোগ করতে পারে, পরিধি সংকুচিত করতে পারে, কিন্তু Baseline সম্পাদনা বা মুছে ফেলতে পারে না। নিরাপত্তা বা Compliance নিয়ে কোনো সংঘাত হলে Baseline-ই প্রাধান্য পায়। যেমন, Baseline বলছে: "নথিতে না থাকলে কোনো অঙ্ক বানাবে না।" কোনো দল চাইলে আরও কড়া নিয়ম যোগ করতে পারে, যেমন "প্রতিটি অঙ্কের পাশে উৎস নথির নাম লিখবে", কিন্তু মূল নিয়মটি শিথিল করতে পারে না।</p>
+<p>মূল নিয়ম একটি: উপরের স্তর যোগ করতে পারে, পরিধি সংকুচিত করতে পারে, কিন্তু Baseline সম্পাদনা বা মুছে ফেলতে পারে না। নিরাপত্তা বা Compliance নিয়ে কোনো সংঘাত হলে Baseline-ই প্রাধান্য পায়। যেমন, Baseline বলছে: "Quotation বা বাজেট নথিতে না থাকলে কোনো দাম বা অঙ্ক বানাবে না।" কোনো দল চাইলে আরও কড়া নিয়ম যোগ করতে পারে, যেমন "প্রতিটি দামের পাশে উৎস Quotation-এর নাম লিখবে", কিন্তু মূল নিয়মটি শিথিল করতে পারে না।</p>
 
 <h3>একটি নমুনা Repository</h3>
 <p>কাঠামোটি ফোল্ডারে সাজালে কেমন দেখাতে পারে, তার একটি উদাহরণ। নাম ও Version নম্বরগুলো কেবল বোঝানোর জন্য:</p>
 <pre>
-skills-repository/
+agents-repository/
 ├── baseline/
-│   └── dpp-builder/
+│   └── purchase-request/
 │       ├── SKILL.md            # core instructions, role, rules
 │       ├── context/            # background, terms, audience
 │       ├── knowledge/          # RAG source documents
@@ -6908,13 +6919,13 @@ skills-repository/
 │       └── tests/              # sample tasks + expected output
 ├── overlays/
 │   ├── org-example/
-│   │   └── dpp-builder/
-│   │       ├── overlay.yaml    # extends: dpp-builder@1.2.0
+│   │   └── purchase-request/
+│   │       ├── overlay.yaml    # extends: purchase-request@1.2.0
 │   │       ├── procedures/     # organisation's own steps
 │   │       └── templates/      # organisation's own formats
 │   └── team-example/
-│       └── dpp-builder/
-│           ├── overlay.yaml    # extends: org-example/dpp-builder
+│       └── purchase-request/
+│           ├── overlay.yaml    # extends: org-example/purchase-request
 │           └── preferences.md  # team preferences
 ├── CHANGELOG.md
 └── VERSION
@@ -6929,22 +6940,23 @@ skills-repository/
 <li><b>প্রতিটি পরিবর্তনে Test।</b> tests/ ফোল্ডারে কিছু নমুনা কাজ ও তাদের প্রত্যাশিত ফল থাকে। Baseline বা কোনো Overlay বদলালেই সেগুলো আবার চালানো হয়। কোনো Overlay Baseline-এর নিয়ম ভাঙলে Test ব্যর্থ হয়, আর পরিবর্তনটি গৃহীত হয় না।</li>
 <li><b>CHANGELOG।</b> কী বদলাল, কেন বদলাল, কাকে প্রভাবিত করবে: সব এক জায়গায় লেখা থাকে।</li>
 </ul>
-<p>অর্থাৎ নিয়ম বদলালে একবার Baseline হালনাগাদ হয়, আর সেই পরিবর্তন নিয়ন্ত্রিতভাবে সবার কাছে পৌঁছায়। শত শত আলাদা Prompt খুঁজে খুঁজে ঠিক করতে হয় না।</p>
+<p>অর্থাৎ নিয়ম বদলালে একবার Baseline হালনাগাদ হয়, আর সেই পরিবর্তন নিয়ন্ত্রিতভাবে সবার কাছে পৌঁছায়। শত শত আলাদা নির্দেশনা খুঁজে খুঁজে ঠিক করতে হয় না।</p>
 
-<h3>একই নকশা, অন্য পেশায়</h3>
-<p>DPP কেবল একটি উদাহরণ। একই নকশা যেকোনো পেশাগত কাজে খাটে:</p>
+<h3>একই নকশা, অন্য বিভাগে</h3>
+<p>Purchase Request কেবল একটি উদাহরণ। একই নকশা এন্টারপ্রাইজের যেকোনো বিভাগ ও স্তরের কাজে খাটে:</p>
 <ul>
-<li><b>Chartered Accountant:</b> Baseline-এ অডিট ওয়ার্কিং পেপারের সাধারণ কাঠামো, প্রযোজ্য মানদণ্ডের রেফারেন্স আর যাচাইয়ের ধাপ; প্রতিটি ফার্ম তার ওপর নিজের Template ও পর্যালোচনা পদ্ধতি যোগ করে।</li>
-<li><b>Civil Engineering:</b> Baseline-এ BOQ বা প্রাক্কলন তৈরির পদ্ধতি, একক ও পরিমাপের নিয়ম, অঙ্ক যাচাইয়ের Check; প্রতিটি দপ্তর তার নিজস্ব দরের উৎস ও ফরম্যাট Overlay হিসেবে যোগ করে।</li>
+<li><b>Finance (বাস্তবায়ন স্তর):</b> Personal Tax Submission-এর Baseline-এ রিটার্ন তৈরির ধাপ, প্রয়োজনীয় নথির তালিকা আর যাচাইয়ের Check; কর হার, সীমা বা সময়সীমা Baseline-এ লেখা থাকে না, প্রতিবছরের সরকারি নিয়ম থেকে মিলিয়ে নিতে হয়। প্রতিষ্ঠান তার ওপর নিজের বেতন বিবরণী ও সহায়তা প্রক্রিয়া Overlay হিসেবে যোগ করে।</li>
+<li><b>HR (মধ্য-ব্যবস্থাপনা স্তর):</b> Job Description লেখার Baseline-এ সাধারণ কাঠামো, ভাষার নিয়ম আর যাচাইয়ের Check; প্রতিটি বিভাগ নিজের পদের নাম, Grade কাঠামো ও Template Overlay হিসেবে যোগ করে।</li>
 </ul>
-<p>Baseline-এর Maintainer হতে পারেন একটি পেশাগত সংগঠন, প্রতিষ্ঠানের নিজস্ব দল, কিংবা কোনো বাইরের অংশীদার। এমন Skill সেবা হিসেবে দেওয়ার সম্ভাবনাও আছে, তবে আমার কাছে আগে জরুরি কাঠামোটা ঠিক করা।</p>
+<p>বিভাগ ও স্তর ধরে এমন Agent কীভাবে সাজানো যায়, তার একটি <a href="/skills-matrix.html">নমুনা AI Agent Matrix</a> দেখুন।</p>
+<p>Baseline-এর Maintainer হতে পারেন একটি পেশাগত সংগঠন, প্রতিষ্ঠানের নিজস্ব দল, কিংবা কোনো বাইরের অংশীদার। এমন Agent সেবা হিসেবে দেওয়ার সম্ভাবনাও আছে, তবে আমার কাছে আগে জরুরি কাঠামোটা ঠিক করা।</p>
 
 <h3>যে প্রশ্নগুলো এখনো খোলা</h3>
 <p>Baseline-এ কী ঢুকবে, তা কে ঠিক করবে? গোপনীয় নথি knowledge/ ফোল্ডারে রাখা যাবে কি না, আর গেলে কোন নিয়মে? কতগুলো Test থাকলে একটি পরিবর্তনকে নিরাপদ বলা যাবে? এসবের উত্তর প্রতিষ্ঠানভেদে আলাদা হবে। তবে প্রশ্নগুলো শুরু থেকেই কাঠামোর অংশ হওয়া দরকার, পরে জোড়া দেওয়ার বিষয় নয়।</p>
 
 <h3>মূল কথা</h3>
 <p><b>বেসলাইন এক, প্রয়োগ অনেক।</b> মূল জ্ঞান একবার যত্ন করে তৈরি ও সুরক্ষিত রাখা, আর প্রতিটি প্রতিষ্ঠান ও দলকে তার ওপর নিজের মতো করে গড়ার স্বাধীনতা দেওয়া।</p>
-<p>ভাবনাটি এখনো গড়ে উঠছে। আপনার প্রতিষ্ঠানে এমন কোন কাজ আছে, যার জন্য একটি Baseline Skill সবচেয়ে বেশি কাজে আসত? এই কাঠামোয় কোথায় ফাঁক দেখছেন? আপনার মতামত জানান; তাতে ভাবনাটা আরও পরিষ্কার হবে।</p>
+<p>ভাবনাটি এখনো গড়ে উঠছে। আপনার প্রতিষ্ঠানে এমন কোন কাজ আছে, যার জন্য একটি Baseline Agent সবচেয়ে বেশি কাজে আসত? এই কাঠামোয় কোথায় ফাঁক দেখছেন? আপনার মতামত জানান; তাতে ভাবনাটা আরও পরিষ্কার হবে।</p>
 `,
     related:[
       {label:"All thoughts →",page:"thoughts"}

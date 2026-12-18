@@ -1,12 +1,12 @@
 ---
 name: finance-purchase-request-compliance
-description: Builds a complete, policy-compliant purchase request (PR) from a staff member's need. Use when a mid-level manager or finance officer must prepare, check or route a purchase request against the organisation's procurement policy, budget line and approval matrix. SAMPLE skill for demonstration; replace the placeholders with your own organisation's policy before use.
+description: Builds a complete, policy-compliant purchase request (PR) from a staff member's need. Use when a mid-level manager or finance officer must prepare, check or route a purchase request against the organisation's procurement policy, budget line and approval matrix. SAMPLE Skill package for a demonstration AI agent; replace the placeholders with your own organisation's policy before use.
 ---
 
 # Purchase request building with compliance (SAMPLE)
 
 Layer: Operational (mid-level management) · Function: Finance
-Status: sample / নমুনা. This file shows the structure of an organisational skill. It contains no real organisation's policy, thresholds or data.
+Status: sample / নমুনা. This file shows the structure of the Skill package behind an organisational AI agent. It contains no real organisation's policy, thresholds or data.
 
 ## When to use
 
@@ -73,6 +73,6 @@ OPEN POINTS: …
 ## Rules
 
 - Never invent prices, suppliers, budget figures, GL codes or approvers.
-- Never approve a purchase; the skill only prepares and checks the request.
+- Never approve a purchase; the agent only prepares and checks the request.
 - If the policy is missing or unclear, say so and stop at a draft.
 - Keep personal data (phone numbers, bank details, NID) out of the PR.

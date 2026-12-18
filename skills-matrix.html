@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Skills Matrix (Sample) — Organisational AI skill files | Hadi Bhuiyan</title>
-<meta name="description" content="A sample matrix of an organisation's AI skill files: functions (HR, Marketing, Finance, Accounts, Supply Chain) across management layers (strategic, mid-management, execution). Click a circle to see the skill and download it."/>
+<title>AI Agent Matrix (Sample) — Organisational AI agents | Hadi Bhuiyan</title>
+<meta name="description" content="A sample matrix of an organisation's AI agents (AI Skill as an Agent): functions (HR, Marketing, Finance, Accounts, Supply Chain) across management layers (strategic, mid-management, execution). Click a circle to see the agent and download its Skill package."/>
 <meta name="robots" content="noindex, nofollow"/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f2a3a'/><circle cx='50' cy='50' r='22' fill='%23f9c74f'/></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin/>
@@ -174,10 +174,10 @@ footer.d02-foot a{color:var(--navy);font-weight:600}
 </header>
 
 <main class="d02-page">
-  <p class="d02-eyebrow">Organisational skill repository · sample</p>
-  <h1 class="d02-h1">Skills Matrix</h1>
-  <p class="d02-bn" lang="bn">প্রতিষ্ঠানের AI Skill ম্যাট্রিক্স: কোন ফাংশনের কোন স্তরে কোন কাজের Skill</p>
-  <p class="d02-lead">Each function of an organisation is a vertical line; each management layer is a horizontal line. Where two lines cross sits one task. When the skill for that task is built, it lives in the organisation's repository and anyone can download it with one click.</p>
+  <p class="d02-eyebrow">Organisational agent repository · sample</p>
+  <h1 class="d02-h1">AI Agent Matrix</h1>
+  <p class="d02-bn" lang="bn">প্রতিষ্ঠানের AI Agent ম্যাট্রিক্স: কোন ফাংশনের কোন স্তরে কোন কাজের Agent</p>
+  <p class="d02-lead">Each function of an organisation is a vertical line; each management layer is a horizontal line. Where two lines cross sits one task. Each task gets its own AI agent: AI Skill as an Agent. The agent runs on a Skill package (steps, templates, reference documents and checks); once built, it lives in the organisation's agent repository and anyone can download it with one click.</p>
 
   <div class="d02-org" role="note">
     <b>Sample organisation</b>
@@ -185,28 +185,28 @@ footer.d02-foot a{color:var(--navy);font-weight:600}
   </div>
 
   <ul class="d02-legend" aria-label="Legend">
-    <li><i class="lg-ready" aria-hidden="true"></i> Ready skill (download)</li>
+    <li><i class="lg-ready" aria-hidden="true"></i> Ready agent (download)</li>
     <li><i class="lg-idea" aria-hidden="true"></i> Idea (not built)</li>
     <li><i class="lg-planned" aria-hidden="true"></i> Planned (open slot)</li>
   </ul>
 
   <section aria-labelledby="mx-h">
-    <h2 id="mx-h" class="sr-only">Skills matrix: functions by management layer</h2>
+    <h2 id="mx-h" class="sr-only">AI Agent matrix: functions by management layer</h2>
     <p class="d02-hint d02-hint-mob">Swipe sideways to see all five functions →</p>
     <div class="d02-scroll" id="scroll">
       <div class="d02-paper"><div class="lg" id="matrix"></div></div>
     </div>
-    <p class="d02-hint">Click a circle to see the skill. Green circles have a downloadable skill file.</p>
+    <p class="d02-hint">Click a circle to see the agent. Green circles have a downloadable agent (Skill package).</p>
   </section>
 
   <ul class="d02-how" aria-label="How it works">
     <li><b>1 · Map the task</b><span>Pick one recurring task at a function and layer, e.g. Finance × Mid-management.</span></li>
-    <li><b>2 · Build the skill</b><span>Write the steps, inputs, output format and rules once, using the organisation's own policy.</span></li>
-    <li><b>3 · Share from the repository</b><span>Staff download the same skill with one click, so quality stays even across teams.</span></li>
+    <li><b>2 · Build the agent</b><span>Write the steps, inputs, output format and rules once, using the organisation's own policy.</span></li>
+    <li><b>3 · Share from the agent repository</b><span>Staff download the same agent with one click, so quality stays even across teams.</span></li>
   </ul>
 
-  <p class="d02-note">Sample only. The two ready skills are generic demonstrations with placeholders for each organisation's own policy. The tax skill is a procedure guide: it states no rates, limits or deadlines and points to the current NBR rules. Task names marked "idea" are suggestions, not finished skills.</p>
-  <noscript><p class="d02-note">This sample needs JavaScript to draw the matrix. Direct downloads: <a href="/assets/skills/finance-purchase-request-compliance.zip">Purchase request skill (.zip)</a> · <a href="/assets/skills/finance-personal-tax-submission-bd.zip">Personal tax submission skill (.zip)</a></p></noscript>
+  <p class="d02-note">Sample only. The two ready agents are generic demonstrations with placeholders for each organisation's own policy. The tax agent is a procedure guide: it states no rates, limits or deadlines and points to the current NBR rules. Task names marked "idea" are suggestions, not finished agents.</p>
+  <noscript><p class="d02-note">This sample needs JavaScript to draw the matrix. Direct downloads: <a href="/assets/skills/finance-purchase-request-compliance.zip">Purchase request agent, Skill package (.zip)</a> · <a href="/assets/skills/finance-personal-tax-submission-bd.zip">Personal tax submission agent, Skill package (.zip)</a></p></noscript>
 </main>
 
 <footer class="d02-foot"><a href="/">mahadib.futuremind.ltd</a> · Sample page · <span lang="bn">নমুনা পাতা</span></footer>
@@ -292,15 +292,15 @@ footer.d02-foot a{color:var(--navy);font-weight:600}
     ttl.textContent=s.task;
     var b='<ul class="d02-tags"><li>Function: '+f.en+'</li><li>Layer: '+l.en+'</li><li class="st-'+s.status+'">'+LABEL[s.status]+'</li></ul>';
     if(s.status==='ready'){
-      b+='<h3>What the skill does</h3><p>'+esc(s.what)+'</p>';
+      b+='<h3>What the agent does</h3><p>'+esc(s.what)+'</p>';
       b+='<h3>Inputs</h3><ul>'+s.inputs.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ul>';
       b+='<h3>Output</h3><p>'+esc(s.output)+'</p>';
-      b+='<div class="d02-dl"><a class="d02-btn" id="dl-btn" href="'+s.file+'" download="'+s.fname+'">'+ICON_DL+'Download skill</a><span class="d02-file">'+esc(s.fname)+' · Claude Skill folder (SKILL.md) · sample</span></div>';
+      b+='<div class="d02-dl"><a class="d02-btn" id="dl-btn" href="'+s.file+'" download="'+s.fname+'">'+ICON_DL+'Download agent (Skill package)</a><span class="d02-file">'+esc(s.fname)+' · Claude Skill folder (SKILL.md) · sample</span></div><p class="d02-file">The download is this agent\'s Skill package: one SKILL.md file with its steps, inputs, output format and rules.</p>';
     }else if(s.status==='idea'){
       if(s.src){b+='<p><b>'+esc(s.src)+'.</b> '+esc(s.note||'')+'</p>'}
-      b+='<p>A suggested task for this slot. The skill is not built yet, so there is nothing to download.</p><p class="d02-pending">To build it: list the steps, inputs, output format and rules for this task, using the organisation\'s own policy.</p>';
+      b+='<p>A suggested task for this slot. The agent is not built yet, so there is nothing to download.</p><p class="d02-pending">To build it: list the steps, inputs, output format and rules for this task, using the organisation\'s own policy.</p>';
     }else{
-      b+='<p>An open slot in the matrix. No task has been chosen for '+f.en+' at the '+l.en.toLowerCase()+' layer yet.</p><p class="d02-pending">Planned: pick one recurring task here, then build its skill.</p>';
+      b+='<p>An open slot in the matrix. No task has been chosen for '+f.en+' at the '+l.en.toLowerCase()+' layer yet.</p><p class="d02-pending">Planned: pick one recurring task here, then build its agent.</p>';
     }
     body.innerHTML=b;
     opener=btn;
