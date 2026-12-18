@@ -6844,34 +6844,34 @@ const BLOG_POSTS = [
     id:"blog-baseline-skill-repository",
     lang:"bn",
     title:"বেসলাইন এক, প্রয়োগ অনেক: প্রতিষ্ঠানের AI Skill সাজানোর একটি কাঠামো",
-    dek:"প্রত্যেকে নিজের মতো Prompt লিখলে জ্ঞান ছড়িয়ে যায়, মান ওঠানামা করে। একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, আর তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব স্তর।",
+    dek:"প্রত্যেকে নিজের মতো করে AI-কে নির্দেশ দিলে জ্ঞান ছড়িয়ে যায়, মান ওঠানামা করে। একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, আর তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব স্তর।",
     date:"8 December 2026",
     readTime:"৫ মিনিট",
     tags:["AI Skills","Knowledge Management","RAG","AI Governance","Institutional AI"],
     hashtags:["#AISkills","#KnowledgeManagement","#RAG","#AIGovernance","#InstitutionalAI"],
     // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
     shareSummary:[
-      "প্রতিষ্ঠানে AI ব্যবহারের বড় সমস্যা: সবাই নিজের মতো Prompt লেখেন, আর জ্ঞান ছড়িয়ে যায়।",
+      "প্রতিষ্ঠানে AI ব্যবহারের বড় সমস্যা: সবাই নিজের মতো করে AI-কে নির্দেশ দেন, আর জ্ঞান ছড়িয়ে যায়।",
       "একটি ভাবনা: প্রতিটি মূল কাজের জন্য একটি সুরক্ষিত Baseline Skill, তার ওপর প্রতিষ্ঠান ও দলের নিজস্ব Overlay।",
       "বেসলাইন এক, প্রয়োগ অনেক।"
     ],
     metaTitle:"One Baseline, Many Uses: A Repository Structure for Institutional AI Skills | Hadi Bhuiyan",
     metaDesc:"A concept for packaging an institution's core work into one protected Baseline AI Skill, with organisation and team overlays, versioning and tests. (Bangla)",
-    summary:"In this concept piece, Hadi Bhuiyan proposes a way for institutions to stop relying on scattered personal prompts. Each core task, such as building a purchase request that complies with procurement policy in a mid-sized or large enterprise, would be packaged as one \"Skill\" combining instructions, context, reference documents (RAG), memory rules, procedure, templates and checks. The Skill is organised in three layers: a protected, versioned Baseline owned by a maintainer; an organisation overlay; and a team or personal overlay. Upper layers may add or narrow but never edit or delete the Baseline, and the Baseline wins on safety and compliance. The post sketches a sample repository, explains how versioned releases, overlay declarations, tests and a changelog keep updates controlled, and shows the same pattern for other functions such as personal tax submission support in Finance and job description drafting in HR, with a link to a sample Skills Matrix. It closes with an open invitation for feedback.",
+    summary:"In this concept piece, Hadi Bhuiyan proposes a way for institutions to stop relying on scattered personal AI instructions. Each core task, such as building a purchase request that complies with procurement policy in a mid-sized or large enterprise, would be packaged as one \"Skill\" combining instructions, context, reference documents (RAG), memory rules, procedure, templates and checks. The Baseline captures the whole work process the way the people who do the task think about it: the flow of the work, the method and templates, who must be involved at each stage, how handoffs happen, and what makes the output accepted. The Skill is organised in three layers: a protected, versioned Baseline owned by a maintainer; an organisation overlay; and a team or personal overlay. Upper layers may add or narrow but never edit or delete the Baseline, and the Baseline wins on safety and compliance. The post sketches a sample repository, explains how versioned releases, overlay declarations, tests and a changelog keep updates controlled, and shows the same pattern for other functions such as personal tax submission support in Finance and job description drafting in HR, with a link to a sample Skills Matrix. It closes with an open invitation for feedback.",
     body:`
 <p>প্রতিটি প্রতিষ্ঠানের কিছু মূল কাজ থাকে, যা বছরের পর বছর, নানা হাতে, বারবার হয়। একটি মাঝারি বা বড় এন্টারপ্রাইজের কথাই ধরা যাক। সেখানে HR, Finance, Supply Chain, Marketing-এর মতো বিভাগ আছে, আর প্রতিটি বিভাগে কাজ হয় তিন স্তরে: কৌশলগত, মধ্য-ব্যবস্থাপনা ও বাস্তবায়ন। এমন প্রতিষ্ঠানে একটি মূল কাজ হলো Purchase Request তৈরি: কর্মীর প্রয়োজনকে একটি পূর্ণাঙ্গ ক্রয় অনুরোধে রূপ দেওয়া, আর সেটি ক্রয়নীতি, বাজেট লাইন ও অনুমোদন কাঠামোর (Approval Matrix) সঙ্গে মিলিয়ে দেখা। একই প্রতিষ্ঠানে আরেকটি কাজ হতে পারে বার্ষিক Personal Tax Submission-এ কর্মীদের সহায়তা।</p>
 <p>কিছুদিন ধরে একটি প্রশ্ন নিয়ে ভাবছি: এই ধরনের কাজে AI-কে কীভাবে যুক্ত করা যায়, যাতে প্রত্যেককে শূন্য থেকে শুরু করতে না হয়, অথচ প্রতিটি বিভাগ নিজের মতো করে কাজ করতে পারে? এই লেখাটি সেই ভাবনার একটি খসড়া কাঠামো। এটি কোনো প্রকল্পের প্রতিবেদন নয়, একটি ধারণা।</p>
 
-<h3>সমস্যা: সবাই নিজের মতো Prompt লেখেন</h3>
-<p>আজ অনেক প্রতিষ্ঠানে AI ব্যবহারের চিত্রটা মোটামুটি এরকম: প্রত্যেকে নিজের মতো Prompt লেখেন, নিজের কাছে রাখেন, কখনো সহকর্মীকে পাঠান। এতে তিনটি সমস্যা তৈরি হয়।</p>
+<h3>সমস্যা: সবাই নিজের মতো করে AI-কে নির্দেশ দেন</h3>
+<p>আজ অনেক প্রতিষ্ঠানে AI ব্যবহারের চিত্রটা মোটামুটি এরকম: প্রত্যেকে নিজের মতো করে AI-এর জন্য নির্দেশনা লেখেন, নিজের কাছে রাখেন, কখনো সহকর্মীকে পাঠান। এতে তিনটি সমস্যা তৈরি হয়।</p>
 <ul>
-<li><b>জ্ঞান ছড়িয়ে যায়।</b> একজন অভিজ্ঞ কর্মকর্তা যে Prompt আর পদ্ধতি দাঁড় করিয়েছেন, তা তাঁর কাছেই থেকে যায়।</li>
+<li><b>জ্ঞান ছড়িয়ে যায়।</b> একজন অভিজ্ঞ কর্মকর্তা যে নির্দেশনা আর পদ্ধতি দাঁড় করিয়েছেন, তা তাঁর কাছেই থেকে যায়।</li>
 <li><b>মান একরকম থাকে না।</b> একই কাজ দুজন করলে দুরকম ফল আসে, কারণ নির্দেশনা, রেফারেন্স ও যাচাইয়ের ধাপ আলাদা।</li>
-<li><b>নিয়ম বদলালে হালনাগাদ হয় না।</b> কোনো নির্দেশিকা বা ফরম্যাট বদলালে কে কোন Prompt-এ সেটি ঠিক করলেন, কেউ জানে না।</li>
+<li><b>নিয়ম বদলালে হালনাগাদ হয় না।</b> কোনো নির্দেশিকা বা ফরম্যাট বদলালে কে নিজের কোন নির্দেশনায় সেটি ঠিক করলেন, কেউ জানে না।</li>
 </ul>
 
 <h3>এখানে "Skill" বলতে কী বোঝাচ্ছি</h3>
-<p>Skill মানে একটি ভালো Prompt নয়। Skill হলো একটি নির্দিষ্ট কাজের জন্য প্রয়োজনীয় সবকিছু এক প্যাকেজে:</p>
+<p>Skill মানে AI-কে দেওয়া একটি ভালো নির্দেশনা নয়। Skill হলো একটি নির্দিষ্ট কাজের জন্য প্রয়োজনীয় সবকিছু এক প্যাকেজে:</p>
 <ul>
 <li><b>Instructions:</b> AI কোন ভূমিকায়, কোন নিয়মে কাজ করবে</li>
 <li><b>Context:</b> কাজটির পটভূমি, পরিভাষা, কার জন্য লেখা</li>
@@ -6882,6 +6882,17 @@ const BLOG_POSTS = [
 <li><b>Checks:</b> চূড়ান্ত করার আগে কী কী যাচাই করতে হবে</li>
 </ul>
 <p>ধরা যাক, এন্টারপ্রাইজটির নানা বিভাগ ও শাখায় অনেকে নিয়মিত Purchase Request তৈরি করেন। একটি Purchase Request Skill থাকলে তাঁরা সবাই একই ভিত্তি থেকে কাজ শুরু করতে পারেন: একই ক্রয়নীতি, একই ধাপ, একই যাচাই।</p>
+
+<h3>Baseline Skill ধরে রাখে কাজের পুরো প্রক্রিয়া</h3>
+<p>একটি Baseline Skill কেবল AI-এর জন্য কয়েক লাইনের নির্দেশনা নয়। যাঁরা কাজটি নিয়মিত করেন, তাঁরা কাজটিকে যেভাবে ভাবেন, Skill সেই পুরো প্রক্রিয়াটাই ধরে রাখে। Purchase Request-এর উদাহরণে সেটি এমন হতে পারে:</p>
+<ul>
+<li><b>কাজের ধারা:</b> প্রয়োজন চিহ্নিত করা → পণ্য বা সেবার বিবরণ ও পরিমাণ ঠিক করা → বাজেট লাইন মিলিয়ে দেখা → Quotation সংগ্রহ → Purchase Request তৈরি → অনুমোদন → Supply Chain-এর কাছে হস্তান্তর।</li>
+<li><b>পদ্ধতি:</b> প্রতিষ্ঠানের ক্রয়নীতি, নির্ধারিত Purchase Request Template, বাজেট লাইনের কোড, আর কোন ক্ষেত্রে কতগুলো Quotation লাগবে সে বিষয়ে প্রতিষ্ঠানের নিজস্ব নিয়ম।</li>
+<li><b>কাদের সাথে কানেক্ট করতে হয়:</b> যাঁর প্রয়োজন সেই কর্মী ও তাঁর বিভাগীয় প্রধান, বাজেট যাচাইয়ের জন্য Finance, Quotation ও সরবরাহকারীর জন্য Supply Chain, আর Approval Matrix অনুযায়ী নির্ধারিত অনুমোদনকারী।</li>
+<li><b>কিভাবে করতে হয়:</b> কোন ধাপে কোন নথি কার কাছে যাবে, কোন মাধ্যমে পাঠাতে হবে (ই-মেইল, ERP বা অনুমোদন সিস্টেম), আর অনুরোধ ফেরত এলে কী সংশোধন করে আবার পাঠাতে হবে।</li>
+<li><b>কি করলে কাজটা অ্যাকসেপ্ট হবে:</b> সব ঘর পূরণ করা, প্রতিটি দামের পেছনে Quotation, বাজেট লাইনে যথেষ্ট বরাদ্দ, আর Approval Matrix অনুযায়ী সঠিক অনুমোদনকারীর অনুমোদন। এর কোনোটি বাদ থাকলে অনুরোধটি সাধারণত ফেরত আসে।</li>
+</ul>
+<p>এই পাঁচটি বিষয় লিখিত থাকলে AI কেবল একটি ফরম পূরণ করে না; একজন অভিজ্ঞ কর্মকর্তার মতো আগেই বলে দিতে পারে, কোন তথ্য বাকি, কার কাছে যেতে হবে, আর কোথায় অনুরোধটি আটকে যেতে পারে। Skill-এর প্যাকেজের প্রতিটি অংশ এই প্রক্রিয়ারই কোনো দিক ধরে রাখে: Procedure-এ কাজের ধারা, Templates ও Reference documents-এ পদ্ধতি, আর Checks-এ গ্রহণযোগ্যতার শর্ত।</p>
 
 <h3>তিন স্তরের কাঠামো</h3>
 <p>কিন্তু প্রতিটি প্রতিষ্ঠান, এমনকি একই প্রতিষ্ঠানের প্রতিটি দল, কিছুটা নিজের মতো করে কাজ করে। তাই Skill-কে তিনটি স্তরে ভাবছি:</p>
@@ -6929,7 +6940,7 @@ skills-repository/
 <li><b>প্রতিটি পরিবর্তনে Test।</b> tests/ ফোল্ডারে কিছু নমুনা কাজ ও তাদের প্রত্যাশিত ফল থাকে। Baseline বা কোনো Overlay বদলালেই সেগুলো আবার চালানো হয়। কোনো Overlay Baseline-এর নিয়ম ভাঙলে Test ব্যর্থ হয়, আর পরিবর্তনটি গৃহীত হয় না।</li>
 <li><b>CHANGELOG।</b> কী বদলাল, কেন বদলাল, কাকে প্রভাবিত করবে: সব এক জায়গায় লেখা থাকে।</li>
 </ul>
-<p>অর্থাৎ নিয়ম বদলালে একবার Baseline হালনাগাদ হয়, আর সেই পরিবর্তন নিয়ন্ত্রিতভাবে সবার কাছে পৌঁছায়। শত শত আলাদা Prompt খুঁজে খুঁজে ঠিক করতে হয় না।</p>
+<p>অর্থাৎ নিয়ম বদলালে একবার Baseline হালনাগাদ হয়, আর সেই পরিবর্তন নিয়ন্ত্রিতভাবে সবার কাছে পৌঁছায়। শত শত আলাদা নির্দেশনা খুঁজে খুঁজে ঠিক করতে হয় না।</p>
 
 <h3>একই নকশা, অন্য বিভাগে</h3>
 <p>Purchase Request কেবল একটি উদাহরণ। একই নকশা এন্টারপ্রাইজের যেকোনো বিভাগ ও স্তরের কাজে খাটে:</p>
