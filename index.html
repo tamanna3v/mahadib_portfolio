@@ -6479,6 +6479,108 @@ function pageEasyFlow(){
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
   {
+    id:"blog-startup-tools-20-dollars",
+    lang:"bn",
+    title:"মাসে ~$20-এ একটা স্টার্টআপ চালানো যায়: ১৩টি টুলের তালিকা",
+    dek:"কোড, ডোমেইন, ডেপ্লয়, ডেটাবেস, ইমেইল, পেমেন্ট আর মনিটরিং: একটা স্টার্টআপ চালু করতে যা লাগে, তার বেশিরভাগই শুরুতে ফ্রি। নিয়মিত খরচ মাসে প্রায় $20।",
+    date:"18 December 2026",
+    readTime:"৩ মিনিট",
+    tags:["Startup","Tools","AI","Entrepreneurship"],
+    hashtags:["#Startup","#Tools","#AI","#Founders","#Deploy","#Database","#Payments"],
+    // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
+    shareSummary:[
+      "একটা স্টার্টআপ চালু করতে আজ সার্ভার, DevOps টিম বা ফান্ডিং লাগে না।",
+      "কোড থেকে পেমেন্ট পর্যন্ত ১৩টি টুল, বেশিরভাগই শুরুতে ফ্রি।",
+      "নিয়মিত খরচ মাসে প্রায় $20: প্রতিটি টুল আলাদা বাক্সে, খরচসহ।"
+    ],
+    metaTitle:"Running a Startup for About $20 a Month: 13 Tools | Hadi Bhuiyan",
+    metaDesc:"Thirteen tools for code, domain, DNS, deploy, auth, database, Redis, vector search, email, payments, analytics and error tracking; most start free, so the regular cost is about $20 a month. (Bangla)",
+    summary:"A plain-language list for non-developers of 13 tools that cover what a startup needs, grouped as code, domain and deploy, backend and data, email and payments, and monitoring. Most start on a free tier; the regular cost is Claude at $20/mo, plus a $12/yr domain and Stripe's 2.9% per transaction, about $20 a month in total. Free tiers, limits and prices can change.",
+    body:`
+<p>কয়েক বছর আগেও একটা অনলাইন প্রোডাক্ট চালু করার কথা ভাবলেই প্রথম প্রশ্নগুলো ছিল: সার্ভার কোথায় রাখব, সেটা কে চালাবে, আর এত খরচের টাকা আসবে কোথা থেকে? আজ ছবিটা অনেকটাই বদলে গেছে। যেসব কাজের জন্য একসময় আলাদা টিম, সার্ভার রুম আর বড় বিনিয়োগ লাগত, সেগুলো এখন ভাড়া করা সেবা হিসেবে পাওয়া যায়, আর শুরুতে বেশিরভাগই বিনা খরচে।</p>
+<p>নিচের তালিকায় ১৩টি টুল আছে, পাঁচ ভাগে সাজানো। এগুলো দিয়ে কোড লেখা, ওয়েবসাইট চালু করা, ইউজারের লগইন, তথ্য রাখা, ইমেইল পাঠানো, টাকা নেওয়া, আর কিছু ভাঙলে সেটা জানা, সবই সামলানো যায়। প্রতিটি বাক্সে আছে টুলের নাম, কাজ, খরচ আর বিভাগের হ্যাশট্যাগ।</p>
+<p>একটা কথা আগে বলে রাখি: এখানে "free" মানে টুলটির ফ্রি টিয়ার বা শুরুর প্ল্যান। ব্যবহার বাড়লে সীমা পেরিয়ে যেতে পারে, আর দাম ও সীমা সময়ের সঙ্গে বদলায়; কিছু সেবা, বিশেষ করে পেমেন্ট, সব দেশ থেকে খোলা যায় না। তাই শুরু করার আগে প্রতিটি টুলের নিজের সাইটে দেখে নিন। Stripe-এর ফি কাটা হয় প্রতিটি লেনদেনে, আর ডোমেইনের খরচ বছরে একবার।</p>
+<style>
+.st{--st-navy:#0f2a3a;--st-cream:#faf6ec;--st-green:#0f9455;--st-gtint:#eef8f1;--st-yellow:#f9c74f;--st-muted:#5a6d78;
+  margin:30px 0;font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--st-navy);line-height:1.45}
+.st *{box-sizing:border-box}
+.st .st-group{margin:0 0 24px}
+.st .st-gh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;font-weight:600;line-height:1.3;color:var(--st-navy)}
+.st .st-gn{flex:0 0 30px;height:30px;border-radius:50%;border:2.5px solid var(--st-navy);background:var(--st-yellow);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.st .st-gh small{font-size:13px;font-weight:500;color:var(--st-muted);letter-spacing:.03em}
+.st .st-gh::after{content:"";flex:1;min-width:12px;border-top:2px dashed rgba(15,42,58,.28)}
+.st .st-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.st .st-card{margin:0;position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;background:#fff;border:2.5px solid var(--st-navy);border-radius:18px;padding:14px 14px 12px;box-shadow:3px 3px 0 var(--st-navy);
+  animation:st-rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i) * 80ms);transition:translate .15s ease,box-shadow .15s ease}
+.st .st-card:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--st-navy)}
+.st .st-top{display:flex;align-items:center;gap:10px;min-width:0}
+.st .st-mono{flex:0 0 38px;height:38px;border-radius:11px;border:2px solid var(--st-navy);background:var(--g);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;letter-spacing:.02em}
+.st .st-name{display:block;font-size:18px;font-weight:600;line-height:1.2}
+.st .st-role{display:block;font-size:13px;font-weight:500;line-height:1.25;color:var(--st-muted)}
+.st .st-desc{font-size:14.5px;line-height:1.6;margin:2px 0 4px;flex:1}
+.st .st-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.st .st-price{font-size:13px;font-weight:600;border:2px solid var(--st-navy);border-radius:999px;padding:1px 10px;background:var(--st-gtint);color:#0b6e3f;white-space:nowrap}
+.st .st-price.paid{background:var(--st-yellow);color:var(--st-navy)}
+.st .st-tags{display:flex;flex-wrap:wrap;gap:4px}
+.st .st-tag{font-size:12.5px;font-weight:600;color:#33566b;background:var(--st-cream);border:1px solid rgba(15,42,58,.18);border-radius:6px;padding:0 7px}
+.st .st-total{margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--st-yellow);border:2.5px solid var(--st-navy);border-radius:22px;padding:18px 22px;box-shadow:4px 4px 0 var(--st-navy);
+  animation:st-rise .6s cubic-bezier(.2,.7,.3,1) both;animation-delay:1.15s}
+.st .st-tl{font-size:17px;font-weight:600;line-height:1.35}
+.st .st-tl small{display:block;font-size:13.5px;font-weight:500;color:#3d4f59}
+.st .st-big{display:flex;align-items:center;font-size:40px;font-weight:600;line-height:1;white-space:nowrap}
+.st .st-big small{font-size:18px;font-weight:500;margin-left:4px}
+.st .st-roll{display:inline-block;height:1em;overflow:hidden;overflow:clip}
+.st .st-strip{display:flex;flex-direction:column;transform:translateY(-4em);animation:st-count 1.5s cubic-bezier(.3,.8,.3,1) both;animation-delay:1.5s}
+.st .st-strip span{display:block;height:1em;line-height:1;text-align:right}
+.st .st-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes st-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes st-count{from{transform:translateY(0)}to{transform:translateY(-4em)}}
+@supports (animation-timeline:view()){
+  .blog-article:has(.st){overflow:clip}
+  .st .st-card,.st .st-total{animation-timeline:view();animation-range:entry 0% entry 85%;animation-delay:0s}
+  .st .st-strip{animation-timeline:view();animation-range:entry 60% cover 45%;animation-delay:0s}
+}
+@media (max-width:430px){.st .st-big{font-size:34px}.st .st-total{padding:16px 18px}}
+@media (prefers-reduced-motion:reduce){.st .st-card,.st .st-total,.st .st-strip{animation:none!important}.st .st-card{transition:none}}
+</style>
+<section class="st" aria-label="একটা স্টার্টআপ চালানোর ১৩টি টুল, পাঁচ ভাগে">
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">১</span><span>কোড <small>Code</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:0;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">GH</span><div><span class="st-name">GitHub</span><span class="st-role">version control</span></div></div><div class="st-desc">প্রোডাক্টের সব কোড এক জায়গায় রাখে, প্রতিটি পরিবর্তনের হিসাবসহ; ভুল হলে আগের অবস্থায় ফেরা যায়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#VersionControl</span></span></div></li>
+<li class="st-card" style="--i:1;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">Cl</span><div><span class="st-name">Claude</span><span class="st-role">coding</span></div></div><div class="st-desc">AI সহকারী: সাধারণ ভাষায় বুঝিয়ে বললে কোড লিখতে, ভুল খুঁজতে আর ব্যাখ্যা করতে সাহায্য করে।</div><div class="st-foot"><span class="st-price paid">$20/mo</span><span class="st-tags"><span class="st-tag">#AI</span></span></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">২</span><span>ডোমেইন ও ডেপ্লয় <small>Domain & Deploy</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:2;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Nc</span><div><span class="st-name">Namecheap</span><span class="st-role">domain</span></div></div><div class="st-desc">ওয়েবসাইটের নাম, মানে ঠিকানাটা (যেমন yourname.com) এখান থেকে কেনা।</div><div class="st-foot"><span class="st-price paid">$12/yr</span><span class="st-tags"><span class="st-tag">#Domain</span></span></div></li>
+<li class="st-card" style="--i:3;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Cf</span><div><span class="st-name">Cloudflare</span><span class="st-role">DNS</span></div></div><div class="st-desc">ঠিকানাটা টাইপ করলে মানুষ যেন ঠিক জায়গায় পৌঁছায়, সেই দিকনির্দেশ সামলায়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#DNS</span></span></div></li>
+<li class="st-card" style="--i:4;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ve</span><div><span class="st-name">Vercel</span><span class="st-role">deploy</span></div></div><div class="st-desc">কোডকে ইন্টারনেটে চালু ওয়েবসাইট বানিয়ে দেয়; নিজের সার্ভার লাগে না।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Deploy</span></span></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">৩</span><span>ব্যাকএন্ড ও ডেটা <small>Backend & Data</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:5;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ck</span><div><span class="st-name">Clerk</span><span class="st-role">auth</span></div></div><div class="st-desc">ইউজারের সাইন-আপ, লগইন আর পাসওয়ার্ড সামলায়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Auth</span></span></div></li>
+<li class="st-card" style="--i:6;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Sb</span><div><span class="st-name">Supabase</span><span class="st-role">backend + database</span></div></div><div class="st-desc">ইউজার, অর্ডার, পোস্টের মতো সব তথ্য সাজিয়ে রাখে; অ্যাপ সেখান থেকে পড়ে আর লেখে।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Backend</span><span class="st-tag">#Database</span></span></div></li>
+<li class="st-card" style="--i:7;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Us</span><div><span class="st-name">Upstash</span><span class="st-role">Redis</span></div></div><div class="st-desc">বারবার লাগে এমন তথ্য হাতের কাছে রাখে, যাতে অ্যাপ দ্রুত সাড়া দেয়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Redis</span></span></div></li>
+<li class="st-card" style="--i:8;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Pc</span><div><span class="st-name">Pinecone</span><span class="st-role">vector DB</span></div></div><div class="st-desc">AI ফিচারের জন্য লেখা বা ডকুমেন্ট শব্দ মিলিয়ে নয়, অর্থ মিলিয়ে খোঁজার সুবিধা দেয়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#VectorDB</span></span></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">৪</span><span>ইমেইল ও পেমেন্ট <small>Email & Payments</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:9;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">Rs</span><div><span class="st-name">Resend</span><span class="st-role">emails</span></div></div><div class="st-desc">স্বাগত বার্তা, পাসওয়ার্ড রিসেট বা রসিদের মতো ইমেইল অ্যাপ থেকে নিজে নিজে পাঠায়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Email</span></span></div></li>
+<li class="st-card" style="--i:10;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">St</span><div><span class="st-name">Stripe</span><span class="st-role">payments</span></div></div><div class="st-desc">কার্ডে টাকা নেওয়ার ব্যবস্থা; খরচ হয় প্রতিটি লেনদেনে।</div><div class="st-foot"><span class="st-price paid">2.9% per transaction</span><span class="st-tags"><span class="st-tag">#Payments</span></span></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">৫</span><span>মনিটরিং <small>Monitoring</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:11;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ph</span><div><span class="st-name">PostHog</span><span class="st-role">analytics</span></div></div><div class="st-desc">মানুষ প্রোডাক্টে কী করছে, কোথায় আটকে যাচ্ছে, তা দেখায়।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Analytics</span></span></div></li>
+<li class="st-card" style="--i:12;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Se</span><div><span class="st-name">Sentry</span><span class="st-role">error tracking</span></div></div><div class="st-desc">অ্যাপে কোনো এরর হলে সঙ্গে সঙ্গে জানায়: কোথায়, কেন।</div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#ErrorTracking</span></span></div></li></ul></div>
+<div class="st-total"><div class="st-tl">Total cost to run a startup<small>মোট খরচ: নিয়মিত শুধু Claude; ডোমেইন বছরে একবার, Stripe ফি শুধু লেনদেনে</small></div><div class="st-big"><span aria-hidden="true">~$</span><span class="st-roll" aria-hidden="true"><span class="st-strip"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></span></span><span class="st-sr">~$20/month</span><small aria-hidden="true">/month</small></div></div>
+</section>
+
+<h3>মোট খরচ কত দাঁড়াল?</h3>
+<p>হিসাবটা সহজ। নিয়মিত খরচ বলতে শুধু Claude, মাসে $20। ডোমেইন বছরে $12। Stripe টাকা কাটে কেবল তখন, যখন কেউ আপনার কাছ থেকে কিছু কেনে: প্রতিটি লেনদেনে 2.9%। বাকি সব শুরুতে ফ্রি। সব মিলিয়ে একটা স্টার্টআপ চালু রাখার খরচ দাঁড়ায় মাসে প্রায় $20।</p>
+
+<h3>ডেভেলপার না হলেও কেন জানা দরকার</h3>
+<p>এই তালিকার আসল কথা টুলের নাম নয়। আসল কথা হলো, একটা প্রোডাক্ট কয়েকটা আলাদা অংশে ভাগ করা যায়: কোড, ঠিকানা, চালু রাখা, তথ্য, যোগাযোগ, টাকা আর নজরদারি। প্রতিটি অংশের জন্য তৈরি সেবা আছে, যা আপনাকে শূন্য থেকে বানাতে হয় না।</p>
+<p>আপনি নিজে কোড না লিখলেও এটা জানা কাজে দেবে। কোনো ডেভেলপার বা এজেন্সির সঙ্গে কথা বলার সময় বুঝবেন কোন অংশে কী লাগে, কোথায় খরচ আসলেই হয়, আর কোথায় বড় বাজেটের কথা শুনে থমকে যাওয়ার দরকার নেই। আর AI সহকারী থাকায় প্রথম ছোট সংস্করণটা নিজে বানিয়ে দেখার চেষ্টাও করা যায়।</p>
+
+<blockquote>সার্ভার লাগে না।<br>আলাদা DevOps টিম লাগে না।<br>ফান্ডিং লাগে না।</blockquote>
+<p>শুধু একটা আইডিয়া, আর সেটা শেষ পর্যন্ত বানানোর জেদ।</p>
+
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
+  {
     id:"blog-multi-company-ai-update-webinar",
     lang:"bn",
     title:"সবাইকে ওয়াকিফহাল রাখার নতুন চেষ্টা: এক সেশনে অনেক প্রতিষ্ঠান",
