@@ -6482,20 +6482,20 @@ const BLOG_POSTS = [
     id:"blog-tools-stack",
     lang:"bn",
     title:"২৩টি টুল",
-    dek:"২৩টি টুল, কাজ, দাম আর ক্যাটাগরি।",
+    dek:"২৩টি টুল, কাজ, দাম আর ক্যাটাগরি। সঙ্গে টাকা না থাকলে ১০টি ফ্রি বিকল্প।",
     date:"18 December 2026",
-    readTime:"১ মিনিট",
-    tags:["Tools","AI","Developer Tools"],
-    hashtags:["#Tools","#AI","#DevTools","#Productivity","#Deploy","#Database","#Payments"],
+    readTime:"২ মিনিট",
+    tags:["Tools","AI","Developer Tools","Free Tools"],
+    hashtags:["#Tools","#AI","#DevTools","#Productivity","#Deploy","#Database","#Payments","#FreeTools"],
     // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
     shareSummary:[
       "২৩টি টুল, ৬টি ভাগে।",
       "প্রতিটি টুলের কাজ, দাম আর ক্যাটাগরি।",
-      "Total ~$20/month"
+      "Total ~$20/month, সঙ্গে ১০টি ফ্রি বিকল্প"
     ],
     metaTitle:"23 Tools: Role, Price, Category | Hadi Bhuiyan",
-    metaDesc:"23 tools in six groups (code, domain and deploy, backend and data, email and payments, monitoring, everyday AI and productivity), each with its role, price and category hashtag. Total ~$20/month.",
-    summary:"A tools-only list of 23 tools in six groups: code, domain and deploy, backend and data, email and payments, monitoring, and everyday AI and productivity. Each box shows the tool, its role, its price (free, free plan, $20/mo, $12/yr or 2.9% per transaction) and a category hashtag. Total ~$20/month.",
+    metaDesc:"23 tools in six groups (code, domain and deploy, backend and data, email and payments, monitoring, everyday AI and productivity), each with its role, price and category hashtag. Total ~$20/month. Plus 10 free alternatives to paid tools (video, chatbot, study, image, coding, voice, design, presentation, math).",
+    summary:"A tools-only list of 23 tools in six groups: code, domain and deploy, backend and data, email and payments, monitoring, and everyday AI and productivity. Each box shows the tool, its role, its price (free, free plan, $20/mo, $12/yr or 2.9% per transaction) and a category hashtag. Total ~$20/month. A second section, \"no money? free alternatives\", lists 10 problem-to-solution boxes: Dreamina or Google Flow instead of Higgsfield/HeyGen, ChatGPT Free, Gemini and Microsoft Copilot instead of ChatGPT Plus, NotebookLM for papers, Leonardo AI instead of Midjourney, Google Antigravity instead of Claude Code, TTSMaker instead of ElevenLabs, Photopea instead of Photoshop, Adobe Express instead of Canva Pro, Gamma for slides and Gemini for maths and science problems.",
     body:`
 <style>
 .st{--st-navy:#0f2a3a;--st-cream:#faf6ec;--st-green:#0f9455;--st-gtint:#eef8f1;--st-yellow:#f9c74f;--st-muted:#5a6d78;
@@ -6528,6 +6528,20 @@ const BLOG_POSTS = [
 .st .st-strip{display:flex;flex-direction:column;transform:translateY(-4em);animation:st-count 1.5s cubic-bezier(.3,.8,.3,1) both;animation-delay:2.3s}
 .st .st-strip span{display:block;height:1em;line-height:1;text-align:right}
 .st .st-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.st .st-free{margin-top:30px}
+.st .st-fgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.st .st-prob{margin:0 0 4px;display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600;line-height:1.35;color:#8a2f1d;padding-bottom:8px;border-bottom:2px dashed rgba(15,42,58,.22)}
+.st .st-pn{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--st-navy);background:var(--st-yellow);color:var(--st-navy);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
+.st .st-sol{font-size:12.5px;font-weight:600;color:#0b6e3f;letter-spacing:.02em}
+.st .st-fx .st-name{display:inline;font-size:17px}
+.st .st-fx .st-role{margin-top:2px;font-size:13.5px;line-height:1.35}
+.st .st-alt{margin:0;font-size:13.5px;font-weight:500;line-height:1.35;color:var(--st-navy);background:var(--st-cream);border-radius:8px;padding:5px 8px}
+.st .st-links{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st .st-links a{font-size:13px;font-weight:600;color:#0b6e3f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.st .st-links a:hover{color:var(--st-navy)}
+.st .st-fx .st-foot{align-items:flex-end}
+.st .st-note{margin:14px 0 0;font-size:13.5px;color:var(--st-muted)}
+.st .st-save{margin:10px 0 0;display:inline-block;font-size:17px;font-weight:600;background:var(--st-yellow);border:2.5px solid var(--st-navy);border-radius:14px;padding:8px 14px;box-shadow:3px 3px 0 var(--st-navy)}
 @keyframes st-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes st-count{from{transform:translateY(0)}to{transform:translateY(-4em)}}
 @supports (animation-timeline:view()){
@@ -6569,6 +6583,19 @@ const BLOG_POSTS = [
 <li class="st-card" style="--i:21;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Za</span><div><span class="st-name">Zapier</span><span class="st-role">automation</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#Automation</span></span></div></li>
 <li class="st-card" style="--i:22;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Cy</span><div><span class="st-name">Calendly</span><span class="st-role">scheduling</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#Scheduling</span></span></div></li></ul></div>
 <div class="st-total"><div class="st-tl">Total</div><div class="st-big"><span aria-hidden="true">~$</span><span class="st-roll" aria-hidden="true"><span class="st-strip"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></span></span><span class="st-sr">~$20/month</span><small aria-hidden="true">/month</small></div></div>
+<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">7</span><span>টাকা নেই? ফ্রি বিকল্প</span></h3>
+<ul class="st-grid st-fgrid"><li class="st-card st-fx" style="--i:23;--g:#e0f2ef"><p class="st-prob"><span class="st-pn" aria-hidden="true">1</span><span>Higgsfield বা HeyGen এর টাকা নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Dr</span><div><span class="st-sol">Solution:</span> <span class="st-name">Dreamina</span><span class="st-role">(প্রতিদিন ফ্রি ক্রেডিট, ভিডিও বানানো যায়)</span></div></div><p class="st-alt">আরেকটা অপশন Google Flow (প্রতিদিন ফ্রি ক্রেডিট)</p><div class="st-foot"><span class="st-links"><a href="https://dreamina.capcut.com" target="_blank" rel="noopener">dreamina.capcut.com ↗</a><a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow ↗</a></span><span class="st-tags"><span class="st-tag">#Video</span></span></div></li>
+<li class="st-card st-fx" style="--i:24;--g:#ffe3c2"><p class="st-prob"><span class="st-pn" aria-hidden="true">2</span><span>ChatGPT Plus কেনা সম্ভব না</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">CG</span><div><span class="st-sol">Solution:</span> <span class="st-name">ChatGPT Free, Gemini আর Microsoft Copilot</span></div></div><p class="st-alt">প্রতিদিনকার কাজের জন্যে এই তিনটাই যথেষ্ট</p><div class="st-foot"><span class="st-links"><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com ↗</a><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Chatbot</span></span></div></li>
+<li class="st-card st-fx" style="--i:25;--g:#dcebf7"><p class="st-prob"><span class="st-pn" aria-hidden="true">3</span><span>Assignment বা Research Paper পড়ার সময় নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">NL</span><div><span class="st-sol">Solution:</span> <span class="st-name">NotebookLM</span><span class="st-role">PDF আপলোড দিন, Podcast এর মতো করে বুঝিয়ে দিবে</span></div></div><div class="st-foot"><span class="st-links"><a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Study</span></span></div></li>
+<li class="st-card st-fx" style="--i:26;--g:#fde4e1"><p class="st-prob"><span class="st-pn" aria-hidden="true">4</span><span>Midjourney তে ডলার লাগে</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Le</span><div><span class="st-sol">Solution:</span> <span class="st-name">Leonardo AI</span><span class="st-role">প্রতিদিন ফ্রি Token পাবেন, ছবির Quality দারুণ</span></div></div><p class="st-alt">আরেকটা অপশন ChatGPT এর ফ্রি Image Generation</p><div class="st-foot"><span class="st-links"><a href="https://leonardo.ai" target="_blank" rel="noopener">leonardo.ai ↗</a></span><span class="st-tags"><span class="st-tag">#Image</span></span></div></li>
+<li class="st-card st-fx" style="--i:27;--g:#d8f0e2"><p class="st-prob"><span class="st-pn" aria-hidden="true">5</span><span>Claude Code এর টাকা নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">AG</span><div><span class="st-sol">Solution:</span> <span class="st-name">Google Antigravity</span><span class="st-role">(প্রতি মাসে ফ্রি ক্রেডিট)</span></div></div><div class="st-foot"><span class="st-links"><a href="https://antigravity.google" target="_blank" rel="noopener">antigravity.google ↗</a></span><span class="st-tags"><span class="st-tag">#Coding</span></span></div></li>
+<li class="st-card st-fx" style="--i:28;--g:#e9e4f7"><p class="st-prob"><span class="st-pn" aria-hidden="true">6</span><span>ElevenLabs এর Voiceover Paid</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">TT</span><div><span class="st-sol">Solution:</span> <span class="st-name">TTSMaker</span><span class="st-role">ফ্রিতে বাংলা সহ অনেক ভাষার ভয়েস বানানো যায়</span></div></div><div class="st-foot"><span class="st-links"><a href="https://ttsmaker.com" target="_blank" rel="noopener">ttsmaker.com ↗</a></span><span class="st-tags"><span class="st-tag">#Voice</span></span></div></li>
+<li class="st-card st-fx" style="--i:29;--g:#fff1c7"><p class="st-prob"><span class="st-pn" aria-hidden="true">7</span><span>Photoshop পিসিতে Install করার ঝামেলা</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Pp</span><div><span class="st-sol">Solution:</span> <span class="st-name">Photopea</span><span class="st-role">ব্রাউজারেই Photoshop এর মতো কাজ, একদম ফ্রি</span></div></div><div class="st-foot"><span class="st-links"><a href="https://www.photopea.com" target="_blank" rel="noopener">photopea.com ↗</a></span><span class="st-tags"><span class="st-tag">#Design</span></span></div></li>
+<li class="st-card st-fx" style="--i:30;--g:#fff1c7"><p class="st-prob"><span class="st-pn" aria-hidden="true">8</span><span>Canva Pro এর Template ব্যবহার করতে পারছেন না</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">AE</span><div><span class="st-sol">Solution:</span> <span class="st-name">Adobe Express</span><span class="st-role">ফ্রিতে দারুণ সব Design বানানো যায়</span></div></div><div class="st-foot"><span class="st-links"><a href="https://new.express.adobe.com" target="_blank" rel="noopener">new.express.adobe.com ↗</a></span><span class="st-tags"><span class="st-tag">#Design</span></span></div></li>
+<li class="st-card st-fx" style="--i:31;--g:#ffe3c2"><p class="st-prob"><span class="st-pn" aria-hidden="true">9</span><span>Presentation Slide বানাতে ঘণ্টার পর ঘণ্টা যায়</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Ga</span><div><span class="st-sol">Solution:</span> <span class="st-name">Gamma</span><span class="st-role">শুধু Topic লিখুন, এক ক্লিকে পুরো Slide রেডি</span></div></div><div class="st-foot"><span class="st-links"><a href="https://gamma.app" target="_blank" rel="noopener">gamma.app ↗</a></span><span class="st-tags"><span class="st-tag">#Presentation</span></span></div></li>
+<li class="st-card st-fx" style="--i:32;--g:#dcebf7"><p class="st-prob"><span class="st-pn" aria-hidden="true">10</span><span>Math আর Science এর কঠিন প্রশ্নের Solution Paid</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Ge</span><div><span class="st-sol">Solution:</span> <span class="st-name">Gemini</span><span class="st-role">প্রশ্নের ছবি আপলোড দিন, Step by Step সমাধান পাবেন</span></div></div><div class="st-foot"><span class="st-links"><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Math</span></span></div></li></ul>
+<p class="st-note">ফ্রি সুবিধা ও ক্রেডিট সময়ের সঙ্গে বদলায়; ব্যবহারের আগে সাইটে দেখে নিন।</p>
+<p class="st-save">পোস্টটা টাইমলাইনে সেভ করে রাখুন। কাজে লাগবে</p></div>
 </section>
 `,
     related:[
