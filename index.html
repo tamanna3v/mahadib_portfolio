@@ -6479,6 +6479,194 @@ function pageEasyFlow(){
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
   {
+    id:"blog-ai-agent-before-q-day",
+    lang:"bn",
+    title:"Q-Day-এর আগেই AI Agent: তালা নয়, খোলা জানালাই আসল ঝুঁকি",
+    dek:"কোয়ান্টাম কম্পিউটার এখনো এনক্রিপশন ভাঙেনি, কিন্তু AI Agent সিস্টেমের খোলা জানালা খুঁজে বের করছে। ৯টি সহজ ধাপে, টেবিলে সাজিয়ে বুঝে নিন: Q-Day, Harvest Now Decrypt Later, AES-128 নিয়ে ভুল ধারণা, Post-Quantum Cryptography, আর আজই ব্যাংক ও ডেভেলপারদের কী করা দরকার।",
+    date:"21 December 2026",
+    readTime:"৮ মিনিট",
+    tags:["Cyber Security","AI Agents","Post-Quantum Cryptography","Banking","Bangladesh"],
+    hashtags:["#CyberSecurity","#PostQuantum","#AIAgents","#PQC","#Banking"],
+    // 3-line summary sent with the link on WhatsApp / Messenger. Posts with this field get the share bar.
+    shareSummary:[
+      "কোয়ান্টাম কম্পিউটার এখনো এনক্রিপশন ভাঙেনি; আগে এসেছে AI Agent।",
+      "তালা (এনক্রিপশন) নয়, খোলা জানালা (API, পুরনো সফটওয়্যার, মানুষের ভুল) এখন বড় ঝুঁকি।",
+      "৯ ধাপে বুঝুন: Q-Day, PQC, AES-128-এর ভুল ধারণা, আর আজই কী করবেন"
+    ],
+    metaTitle:"AI Agents Before Q-Day: The Open Window Is the Real Risk | Hadi Bhuiyan",
+    metaDesc:"A step-by-step Bangla explainer: why AI agents became a bigger near-term cyber threat than quantum computers, Harvest Now Decrypt Later, why AES-128 stays safe, NIST post-quantum standards (ML-KEM, ML-DSA), cryptographic agility, and a checklist for banks and developers.",
+    summary:"Hadi Bhuiyan explains, in nine steps, why the long-feared Q-Day (quantum computers breaking encryption) has not arrived while AI agents have already changed cyber security: low-cost, open-source AI attack frameworks scan for unprotected APIs, outdated software and human mistakes. The post covers reported incidents in Bangladesh and Australia (with caveats that investigations are not complete), Group-IB figures, Harvest Now Decrypt Later, the difference between symmetric and asymmetric cryptography, Filippo Valsorda's analysis of why AES-128 stays safe against Grover's algorithm, NIST and BSI guidance, the NIST post-quantum standards ML-KEM and ML-DSA, hybrid post-quantum TLS and SSH, cryptographic agility, and a practical checklist for banks, institutions and developer teams.",
+    body:`
+<style>.qd-tw{margin:8px 0 26px}.qd-tw .sg-table td:first-child{width:auto;min-width:5.5em}.qd-tw .sg-table{margin:0}.qd-tw .sg-table td,.qd-tw .sg-table th{font-size:15px}</style>
+<p>গত ৫ থেকে ১০ বছর ধরে সাইবার সিকিউরিটির সবচেয়ে বড় ভয়ের নাম ছিল "কোয়ান্টাম কম্পিউটার", আর যেদিন সে এনক্রিপশন ভাঙবে সেই দিনের নাম <b>Q-Day</b>। কিন্তু ২০২৬ সালের শেষে এসে দেখা যাচ্ছে, কোয়ান্টাম কম্পিউটার এখনো নাগালের বাইরে, ব্যাংকের মূল এনক্রিপশনের তালাও অটুট; অথচ তার আগেই <b>AI Agent</b> এসে খেলার নিয়ম বদলে দিয়েছে। পুরো বিষয়টা ৯টি ধাপে, টেবিলে সাজিয়ে দেখা যাক।</p>
+<h2>এক নজরে ৯টি ধাপ</h2>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>ধাপ</th><th>বিষয়</th><th>এক লাইনে মূল কথা</th></tr></thead>
+<tbody>
+<tr><td data-l="ধাপ">১</td><td data-l="বিষয়">Q-Day ভীতি</td><td data-l="এক লাইনে মূল কথা">কোয়ান্টাম কম্পিউটার এনক্রিপশন ভাঙবে, এই ভয় এখনো ভবিষ্যতের।</td></tr>
+<tr><td data-l="ধাপ">২</td><td data-l="বিষয়">AI Agent-এর খেলা</td><td data-l="এক লাইনে মূল কথা">কম খরচের AI Agent এখনই সিস্টেমের খোলা জানালা খুঁজছে।</td></tr>
+<tr><td data-l="ধাপ">৩</td><td data-l="বিষয়">বাংলাদেশ ও বিশ্বের ঘটনা</td><td data-l="এক লাইনে মূল কথা">প্রতিবেদন অনুযায়ী একাধিক হামলা; তদন্ত এখনো শেষ হয়নি।</td></tr>
+<tr><td data-l="ধাপ">৪</td><td data-l="বিষয়">Harvest Now, Decrypt Later</td><td data-l="এক লাইনে মূল কথা">আজ চুরি করা ডেটা কাল কোয়ান্টাম দিয়ে খোলা যেতে পারে।</td></tr>
+<tr><td data-l="ধাপ">৫</td><td data-l="বিষয়">সব এনক্রিপশন সমান নয়</td><td data-l="এক লাইনে মূল কথা">আসল ঝুঁকি public-key (asymmetric) ক্রিপ্টোগ্রাফিতে।</td></tr>
+<tr><td data-l="ধাপ">৬</td><td data-l="বিষয়">AES-128 নিয়ে ভুল ধারণা</td><td data-l="এক লাইনে মূল কথা">AES-128 কোয়ান্টাম যুগেও নিরাপদ; অযথা AES-256-এ ছোটার দরকার নেই।</td></tr>
+<tr><td data-l="ধাপ">৭</td><td data-l="বিষয়">সমাধান: PQC</td><td data-l="এক লাইনে মূল কথা">NIST-এর ML-KEM ও ML-DSA; TLS/SSH-এ hybrid রূপান্তর চলছে।</td></tr>
+<tr><td data-l="ধাপ">৮</td><td data-l="বিষয়">Cryptographic Agility</td><td data-l="এক লাইনে মূল কথা">সিস্টেম যেন এক অ্যালগরিদমে আটকে না থাকে।</td></tr>
+<tr><td data-l="ধাপ">৯</td><td data-l="বিষয়">আজই কী করবেন</td><td data-l="এক লাইনে মূল কথা">ব্যাংক ও ডেভেলপারদের জন্য অগ্রাধিকারসহ চেকলিস্ট।</td></tr>
+</tbody>
+</table></div>
+<h2>ধাপ ১: Q-Day ভীতিটা আসলে কী ছিল</h2>
+<p>ইন্টারনেট ব্যাংকিং, অনলাইন কেনাকাটা বা মেসেজিং নিরাপদ থাকে গাণিতিক "তালা" বা এনক্রিপশন দিয়ে। ভয় ছিল, শক্তিশালী কোয়ান্টাম কম্পিউটার এলে এর কিছু তালা খুব কম সময়ে ভাঙা যাবে; সেই দিনটিই Q-Day। বিশ্লেষকদের এই ভবিষ্যদ্বাণী ভুল ছিল না, শুধু অগ্রাধিকারের ক্রমটা উল্টে গেছে।</p>
+<h2>ধাপ ২: ২০২৬-এর বাস্তবতা, AI Agent কীভাবে খেলা বদলাল</h2>
+<p>হামলাকারীরা বিলিয়ন ডলারের কোয়ান্টাম ল্যাবের অপেক্ষা করছে না। প্রতিবেদন অনুযায়ী, কয়েকশো ডলারের কম্পিউটিং খরচ আর ওপেন-সোর্স AI Agent ফ্রেমওয়ার্ক (যেমন ARTEX, HexStrike AI) দিয়ে তারা সিস্টেমের পেছনের "খোলা জানালা" খুঁজছে, ক্লান্তিহীনভাবে, মানুষের চেয়ে বহুগুণ দ্রুত।</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>সূচক</th><th>সংখ্যা</th><th>সূত্র</th></tr></thead>
+<tbody>
+<tr><td data-l="সূচক">AI অ্যাটাক ফ্রেমওয়ার্ক চালানো সার্ভার</td><td data-l="সংখ্যা">এক মাসে ৮৬% বৃদ্ধি</td><td data-l="সূত্র">Group-IB</td></tr>
+<tr><td data-l="সূচক">একজন অপারেটরের AI কম্পিউট খরচ</td><td data-l="সংখ্যা">৭০০ থেকে ১,৫০০ মার্কিন ডলার</td><td data-l="সূত্র">Group-IB</td></tr>
+<tr><td data-l="সূচক">ওই খরচে হামলা</td><td data-l="সংখ্যা">দুই সপ্তাহে ১০টি কোম্পানি</td><td data-l="সূত্র">Group-IB</td></tr>
+<tr><td data-l="সূচক">দুর্বলতা খুঁজে হামলা করতে সময়</td><td data-l="সংখ্যা">দেড় বছর আগে মাস বা বছর; এখন প্রায় আধা ঘণ্টা</td><td data-l="সূত্র">প্রতিবেদন অনুযায়ী</td></tr>
+</tbody>
+</table></div>
+<p>দুই ধরনের হুমকি পাশাপাশি:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>বিষয়</th><th>কোয়ান্টাম হুমকি</th><th>AI Agent হুমকি</th></tr></thead>
+<tbody>
+<tr><td data-l="বিষয়">সময়</td><td data-l="কোয়ান্টাম হুমকি">ভবিষ্যতের, দীর্ঘমেয়াদি যুদ্ধ</td><td data-l="AI Agent হুমকি">এখনই চলছে</td></tr>
+<tr><td data-l="বিষয়">খরচ</td><td data-l="কোয়ান্টাম হুমকি">বিলিয়ন ডলারের ল্যাব</td><td data-l="AI Agent হুমকি">কয়েকশো থেকে দেড় হাজার ডলারের কম্পিউট</td></tr>
+<tr><td data-l="বিষয়">লক্ষ্য</td><td data-l="কোয়ান্টাম হুমকি">এনক্রিপশনের তালা (RSA, ECC-এর মতো public-key ক্রিপ্টোগ্রাফি)</td><td data-l="AI Agent হুমকি">খোলা জানালা: অরক্ষিত API, পুরনো সফটওয়্যার, মানুষের ভুল</td></tr>
+<tr><td data-l="বিষয়">কী করবেন</td><td data-l="কোয়ান্টাম হুমকি">Post-Quantum Cryptography-তে পরিকল্পিত রূপান্তর</td><td data-l="AI Agent হুমকি">প্যাচ, আপডেট, API ও Identity নিরাপত্তা, এখনই</td></tr>
+</tbody>
+</table></div>
+<h2>ধাপ ৩: বাংলাদেশ ও বিশ্বের ঘটনা</h2>
+<p>নিচের তথ্যগুলো সংবাদমাধ্যমের প্রতিবেদন ও সংশ্লিষ্ট সংস্থার সতর্কতা অনুযায়ী:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>দেশ/প্রতিষ্ঠান</th><th>কী ঘটেছে (প্রতিবেদন অনুযায়ী)</th><th>অবস্থা/সতর্কতা</th></tr></thead>
+<tbody>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">বাংলাদেশ: ন্যাশনাল ডেটা সেন্টার ও সঞ্চয়পত্র সার্ভার</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">হামলা, যেগুলোকে AI Agent-নির্ভর বলে উল্লেখ করা হচ্ছে</td><td data-l="অবস্থা/সতর্কতা">তদন্ত চলছে; চূড়ান্ত তথ্য প্রকাশিত হয়নি</td></tr>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">বাংলাদেশ: সোনালী ব্যাংকসহ একাধিক ব্যাংক</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">সতর্কতা হিসেবে ইন্টারনেট ব্যাংকিং ও ডিজিটাল সেবা সাময়িকভাবে বন্ধ বা সীমিত</td><td data-l="অবস্থা/সতর্কতা">সাময়িক ব্যবস্থা</td></tr>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">বাংলাদেশ: বিডিবিএলসহ কয়েকটি ব্যাংক</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">গ্রাহকের হিসাব থেকে অননুমোদিত অর্থ স্থানান্তরের অভিযোগ</td><td data-l="অবস্থা/সতর্কতা">অভিযোগ; যাচাই ও তদন্তের বিষয়</td></tr>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">BGD e-GOV CIRT</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">১৭ নভেম্বর: ব্যাংক ও আর্থিক প্রতিষ্ঠানকে AI-নির্ভর স্বয়ংক্রিয় সাইবার হামলা নিয়ে উচ্চমাত্রার সতর্কতা; ১৭ ডিসেম্বর: আন্তর্জাতিক সাইবার গুপ্তচরবৃত্তি কার্যক্রম "Caspian Raven" নিয়ে সতর্কতা</td><td data-l="অবস্থা/সতর্কতা">সতর্কতা জারি</td></tr>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">বাংলাদেশ ব্যাংক</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">ব্যাংক ও মোবাইল ফাইন্যান্সিয়াল সার্ভিস (MFS) প্রতিষ্ঠানকে সতর্ক থাকার নির্দেশ</td><td data-l="অবস্থা/সতর্কতা">নির্দেশনা জারি</td></tr>
+<tr><td data-l="দেশ/প্রতিষ্ঠান">অস্ট্রেলিয়া: Home Affairs Department, Woolworths, Australia Post, Aldi, NAB</td><td data-l="কী ঘটেছে (প্রতিবেদন অনুযায়ী)">একের পর এক হামলার শিকার</td><td data-l="অবস্থা/সতর্কতা">প্রতিবেদন অনুযায়ী</td></tr>
+</tbody>
+</table></div>
+<blockquote>হামলার প্রকৃত উৎস, হামলাকারীদের পরিচয়, প্রযুক্তিগত দুর্বলতা এবং মোট ক্ষয়ক্ষতির পরিমাণ এখনো নিশ্চিতভাবে প্রকাশিত হয়নি। পূর্ণাঙ্গ ডিজিটাল ফরেনসিক তদন্ত ছাড়া এ বিষয়ে চূড়ান্ত মন্তব্য করা সমীচীন নয়।</blockquote>
+<p>প্রযুক্তিগত দৃষ্টিকোণ থেকে এ ধরনের হামলার সম্ভাব্য কারণ:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>সম্ভাব্য কারণ</th><th>ব্যাখ্যা</th></tr></thead>
+<tbody>
+<tr><td data-l="সম্ভাব্য কারণ">সফটওয়্যার ও অবকাঠামোর দুর্বলতা</td><td data-l="ব্যাখ্যা">ব্যাংকিং সফটওয়্যার ও ডিজিটাল অবকাঠামোর নিরাপত্তা দুর্বলতা</td></tr>
+<tr><td data-l="সম্ভাব্য কারণ">প্যাচ ব্যবস্থাপনায় ঘাটতি</td><td data-l="ব্যাখ্যা">সফটওয়্যার আপডেট ও সিকিউরিটি প্যাচ সময়মতো না দেওয়া</td></tr>
+<tr><td data-l="সম্ভাব্য কারণ">API ও Identity</td><td data-l="ব্যাখ্যা">API ও Identity Management-এর দুর্বলতা</td></tr>
+<tr><td data-l="সম্ভাব্য কারণ">তৃতীয় পক্ষের ঝুঁকি</td><td data-l="ব্যাখ্যা">ভেন্ডর বা third-party প্রযুক্তির নিরাপত্তা ঝুঁকি</td></tr>
+<tr><td data-l="সম্ভাব্য কারণ">AI Agent আক্রমণ</td><td data-l="ব্যাখ্যা">AI Agent-নির্ভর অত্যাধুনিক সাইবার আক্রমণ</td></tr>
+</tbody>
+</table></div>
+<p>এটি শুধু ব্যাংকিং খাতের সাইবার নিরাপত্তার বিষয় নয়; এটি দেশের আর্থিক স্থিতিশীলতা, জাতীয় ডিজিটাল অবকাঠামোর নিরাপত্তা এবং জনগণের আস্থার প্রশ্ন।</p>
+<h2>ধাপ ৪: Harvest Now, Decrypt Later</h2>
+<p>নিজেকে প্রশ্ন করুন: আজ যে ডেটা এনক্রিপ্ট করে রাখছেন, সেটা কতদিন গোপন থাকা দরকার? অনেক ব্যবসা, ব্যাংক বা সফটওয়্যারের ক্ষেত্রে উত্তর: বছরের পর বছর। তাই কোয়ান্টাম ঝুঁকি আজই প্রাসঙ্গিক, আর বড় ক্লাউড ও টেক কোম্পানিগুলো এখন থেকেই Post-Quantum Cryptography (PQC)-র প্রস্তুতি নিচ্ছে।</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>বিষয়</th><th>মূল কথা</th></tr></thead>
+<tbody>
+<tr><td data-l="বিষয়">Harvest Now, Decrypt Later</td><td data-l="মূল কথা">আজ এনক্রিপ্টেড ডেটা চুরি করে জমিয়ে রাখা, ভবিষ্যতে কোয়ান্টাম কম্পিউটার দিয়ে খোলার আশায়</td></tr>
+<tr><td data-l="বিষয়">কার জন্য বেশি ঝুঁকি</td><td data-l="মূল কথা">যে ডেটা বহু বছর গোপন রাখতে হয় (ব্যাংক, ব্যবসা, সফটওয়্যার)</td></tr>
+<tr><td data-l="বিষয়">"AI দিয়ে RSA ভাঙা"</td><td data-l="মূল কথা">যাচাই না হওয়া গুজব</td></tr>
+<tr><td data-l="বিষয়">NSA, CISA ও ONCD-এর যৌথ বিবৃতি</td><td data-l="মূল কথা">সাম্প্রতিক AI অগ্রগতি বর্তমান ক্রিপ্টোগ্রাফির জন্য তাৎক্ষণিক হুমকি তৈরি করেনি; তবে কোয়ান্টামের কারণে PQC-র প্রস্তুতি এখনই নিতে হবে</td></tr>
+</tbody>
+</table></div>
+<h2>ধাপ ৫: সব এনক্রিপশন সমান ঝুঁকিতে নয়</h2>
+<p>এনক্রিপশন মোটা দাগে দুই ধরনের, আর কোয়ান্টাম ঝুঁকি দুটোর জন্য এক নয়:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>ধরন</th><th>উদাহরণ</th><th>কাজ</th><th>কোয়ান্টাম ঝুঁকি</th><th>কী করবেন</th></tr></thead>
+<tbody>
+<tr><td data-l="ধরন">Symmetric</td><td data-l="উদাহরণ">AES-128, AES-256 (যেমন storage-এ AES-256-GCM)</td><td data-l="কাজ">একই চাবিতে ডেটা তালা দেওয়া ও খোলা</td><td data-l="কোয়ান্টাম ঝুঁকি">কম; AES নিরাপদ থাকছে</td><td data-l="কী করবেন">যা আছে চালিয়ে যান; অযথা বদলানোর দরকার নেই</td></tr>
+<tr><td data-l="ধরন">Asymmetric (Public-key)</td><td data-l="উদাহরণ">RSA, ECC, ECDH, ECDSA</td><td data-l="কাজ">চাবি বিনিময় (key exchange) ও ডিজিটাল সিগনেচার</td><td data-l="কোয়ান্টাম ঝুঁকি">আসল ঝুঁকি এখানেই</td><td data-l="কী করবেন">PQC অ্যালগরিদমে আপগ্রেডের পরিকল্পনা</td></tr>
+</tbody>
+</table></div>
+<h2>ধাপ ৬: AES-128 নিয়ে প্রচলিত ভুল ধারণা</h2>
+<p>ক্রিপ্টোগ্রাফি বিশেষজ্ঞ Filippo Valsorda-র বিশ্লেষণ অনুযায়ী, কোয়ান্টাম কম্পিউটার RSA বা ECC-এর জন্য বড় হুমকি, কিন্তু Symmetric AES-128 বা SHA-256-এর জন্য তেমন নয়।</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>ভুল ধারণা</th><th>বাস্তবতা</th><th>কারণ</th></tr></thead>
+<tbody>
+<tr><td data-l="ভুল ধারণা">Grover's Algorithm √N ধাপ নেয়, তাই 2<sup>64</sup> ধাপেই AES-128 ভাঙা যাবে</td><td data-l="বাস্তবতা">বাস্তবে তা সম্ভব নয়</td><td data-l="কারণ">ধাপগুলো একটার পর একটা (সিরিয়ালি) চালাতে হয়; একটি কোয়ান্টাম কম্পিউটারে কয়েক লাখ বছর লাগবে</td></tr>
+<tr><td data-l="ভুল ধারণা">অনেক কোয়ান্টাম কম্পিউটার একসঙ্গে চালালেই দ্রুত হবে</td><td data-l="বাস্তবতা">খরচ উল্টো বাড়ে</td><td data-l="কারণ">প্যারালাল করলে বর্গমূলের সুবিধাটা নষ্ট হয়, মোট খরচ অনেক বেড়ে যায়</td></tr>
+<tr><td data-l="ভুল ধারণা">১০ বছরে AES-128 ভাঙা সম্ভব</td><td data-l="বাস্তবতা">প্রায় ১৪০ ট্রিলিয়ন কোয়ান্টাম সার্কিট (প্রতিটিতে ৭২৪টি লজিক্যাল কিউবিট) টানা ১০ বছর চালাতে হবে</td><td data-l="কারণ">Valsorda-র হিসাব</td></tr>
+<tr><td data-l="ভুল ধারণা">AES-128 আর এলিপটিক কার্ভ সমান ঝুঁকিতে</td><td data-l="বাস্তবতা">AES-128 ভাঙা প্রায় 4.3 × 10<sup>23</sup> গুণ (৪৩-এর পর ২২টি শূন্য) বেশি ব্যয়বহুল</td><td data-l="কারণ">Shor's Algorithm দিয়ে ২৫৬-বিট এলিপটিক কার্ভ ভাঙার তুলনায় (Valsorda)</td></tr>
+<tr><td data-l="ভুল ধারণা">"সাবধানতার জন্য" এখনই সব AES-256-এ নিন</td><td data-l="বাস্তবতা">সময় ও রিসোর্সের অপচয়</td><td data-l="কারণ">আসল জরুরি কাজ RSA, ECDH, ECDSA-র PQC আপগ্রেড; AES-256-এ রাউন্ড বেশি, তাই একটু ধীরও</td></tr>
+</tbody>
+</table></div>
+<p>স্ট্যান্ডার্ড সংস্থাগুলোর অবস্থান:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>সংস্থা</th><th>অবস্থান</th></tr></thead>
+<tbody>
+<tr><td data-l="সংস্থা">NIST (যুক্তরাষ্ট্র)</td><td data-l="অবস্থান">AES-128 কোয়ান্টাম যুগেও নিরাপদ; পোস্ট-কোয়ান্টাম স্ট্যান্ডার্ডের Category 1 নিরাপত্তার মাপকাঠিই AES-128</td></tr>
+<tr><td data-l="সংস্থা">BSI (জার্মানি)</td><td data-l="অবস্থান">নতুন ক্রিপ্টোগ্রাফিক সিস্টেমে AES-128, AES-192 ও AES-256 ব্যবহারের পরামর্শ</td></tr>
+</tbody>
+</table></div>
+<p>তাই আতঙ্কিত না হয়ে আসল জায়গায় ফোকাস করাই বুদ্ধিমানের কাজ।</p>
+<h2>ধাপ ৭: সমাধান, Post-Quantum Cryptography</h2>
+<p>NIST দুটি চূড়ান্ত PQC স্ট্যান্ডার্ড দিয়েছে, আর ইন্টারনেটের মূল প্রোটোকলগুলোতে পরিবর্তন শুরু হয়ে গেছে:</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>স্ট্যান্ডার্ড/পরিবর্তন</th><th>কাজ</th><th>কোথায় দেখা যাচ্ছে</th></tr></thead>
+<tbody>
+<tr><td data-l="স্ট্যান্ডার্ড/পরিবর্তন">ML-KEM (NIST)</td><td data-l="কাজ">নিরাপদে চাবি বিনিময় (key establishment)</td><td data-l="কোথায় দেখা যাচ্ছে">NIST-এর চূড়ান্ত PQC স্ট্যান্ডার্ড</td></tr>
+<tr><td data-l="স্ট্যান্ডার্ড/পরিবর্তন">ML-DSA (NIST)</td><td data-l="কাজ">ডিজিটাল সিগনেচার</td><td data-l="কোথায় দেখা যাচ্ছে">NIST-এর চূড়ান্ত PQC স্ট্যান্ডার্ড</td></tr>
+<tr><td data-l="স্ট্যান্ডার্ড/পরিবর্তন">Hybrid post-quantum key exchange</td><td data-l="কাজ">TLS ও SSH-এ প্রচলিত ও PQC চাবি বিনিময় একসঙ্গে</td><td data-l="কোথায় দেখা যাচ্ছে">ব্রাউজার, CDN ও সার্ভারে স্বয়ংক্রিয়ভাবে যুক্ত হচ্ছে</td></tr>
+<tr><td data-l="স্ট্যান্ডার্ড/পরিবর্তন">Hybrid key: Ed25519 + ML-DSA</td><td data-l="কাজ">প্রচলিত ও PQC সিগনেচার মিলিয়ে</td><td data-l="কোথায় দেখা যাচ্ছে">OpenSSH</td></tr>
+<tr><td data-l="স্ট্যান্ডার্ড/পরিবর্তন">DSA key বাদ</td><td data-l="কাজ">পুরনো, দুর্বল key সরিয়ে ফেলা</td><td data-l="কোথায় দেখা যাচ্ছে">পুরোপুরি বাদ দেওয়া হচ্ছে</td></tr>
+</tbody>
+</table></div>
+<p>এক কথায়, কোয়ান্টাম আসার আগেই ইন্টারনেট নীরবে নিজেকে আপগ্রেড করছে।</p>
+<h2>ধাপ ৮: Cryptographic Agility</h2>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>প্রশ্ন</th><th>উত্তর</th></tr></thead>
+<tbody>
+<tr><td data-l="প্রশ্ন">কী</td><td data-l="উত্তর">এমনভাবে সিস্টেম বানানো, যাতে তা কোনো একটি অ্যালগরিদমে আটকে না থাকে</td></tr>
+<tr><td data-l="প্রশ্ন">কেন</td><td data-l="উত্তর">আজ যে অ্যালগরিদম নিরাপদ, কাল তা না-ও থাকতে পারে</td></tr>
+<tr><td data-l="প্রশ্ন">ফল</td><td data-l="উত্তর">প্রয়োজনে সিস্টেম না ভেঙেই অ্যালগরিদম বদলানো যায়</td></tr>
+</tbody>
+</table></div>
+<h2>ধাপ ৯: আজই কী করবেন</h2>
+<p>নিচের অগ্রাধিকার আমার বিবেচনা: যা আজকের AI Agent হুমকি সরাসরি কমায় বা দীর্ঘমেয়াদি ডেটা রক্ষা করে, সেগুলো "উচ্চ"।</p>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>কাজ</th><th>কেন</th><th>কে করবে</th><th>অগ্রাধিকার</th></tr></thead>
+<tbody>
+<tr><td data-l="কাজ">সফটওয়্যার আপডেট ও সিকিউরিটি প্যাচ সময়মতো দেওয়া</td><td data-l="কেন">পুরনো সফটওয়্যারই এখন সবচেয়ে বড় খোলা জানালা</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান ও ডেভেলপার</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">API ও Identity Management নিয়মিত যাচাই</td><td data-l="কেন">অরক্ষিত API এখন AI Agent-এর প্রধান লক্ষ্য</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান ও ডেভেলপার</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">ইন্টারনেটমুখী সফটওয়্যার, API ও তৃতীয় পক্ষের সেবার তালিকা</td><td data-l="কেন">কোথায় জানালা খোলা, না জানলে বন্ধ করা যায় না</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">BGD e-GOV CIRT ও বাংলাদেশ ব্যাংকের সতর্কতা অনুযায়ী ব্যবস্থা</td><td data-l="কেন">সতর্কতাগুলো এই ধরনের হামলা নিয়েই</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">তৃতীয় পক্ষ (ভেন্ডর, পার্টনার) ঝুঁকি যাচাই</td><td data-l="কেন">ভেন্ডরের দুর্বলতাও নিজের দুর্বলতা</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান</td><td data-l="অগ্রাধিকার">মাঝারি</td></tr>
+<tr><td data-l="কাজ">Cryptography inventory: কোথায় কোন প্রোটোকল ও লাইব্রেরি (OpenSSL, TLS, SSH-এর ভার্সন)</td><td data-l="কেন">PQC রূপান্তরের প্রথম ধাপ</td><td data-l="কে করবে">ডেভেলপার</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">১০ থেকে ২০ বছর গোপন রাখার মতো ডেটা চিহ্নিত করে transit ও storage-এ সুরক্ষা</td><td data-l="কেন">Harvest Now, Decrypt Later থেকে রক্ষা</td><td data-l="কে করবে">ব্যাংক/প্রতিষ্ঠান ও ডেভেলপার</td><td data-l="অগ্রাধিকার">উচ্চ</td></tr>
+<tr><td data-l="কাজ">যেখানে সম্ভব TLS 1.3; ক্রিপ্টো লাইব্রেরি ও ক্লায়েন্ট আপডেট</td><td data-l="কেন">আপডেটের মাধ্যমেই hybrid PQC সুবিধা আসছে</td><td data-l="কে করবে">ডেভেলপার</td><td data-l="অগ্রাধিকার">মাঝারি</td></tr>
+<tr><td data-l="কাজ">দুর্বল DSA key সরিয়ে ফেলা</td><td data-l="কেন">DSA key পুরোপুরি বাদ দেওয়া হচ্ছে</td><td data-l="কে করবে">ডেভেলপার</td><td data-l="অগ্রাধিকার">মাঝারি</td></tr>
+<tr><td data-l="কাজ">অ্যালগরিদম হার্ডকোড না করে কনফিগারেশনযোগ্য রাখা</td><td data-l="কেন">Cryptographic Agility</td><td data-l="কে করবে">ডেভেলপার</td><td data-l="অগ্রাধিকার">মাঝারি</td></tr>
+<tr><td data-l="কাজ">AES-128 থেকে AES-256-এ ছোটার বদলে RSA, ECDH, ECDSA-র PQC পরিকল্পনা</td><td data-l="কেন">সীমিত সময় আসল ঝুঁকিতে খরচ করা</td><td data-l="কে করবে">ডেভেলপার</td><td data-l="অগ্রাধিকার">মাঝারি</td></tr>
+</tbody>
+</table></div>
+<h2>উপসংহার</h2>
+<p>কোয়ান্টাম কম্পিউটার হয়তো একদিন শক্তিশালী এনক্রিপশন ভাঙবে; সেটা দীর্ঘমেয়াদি যুদ্ধ, আর তার প্রস্তুতি আজই শুরু করতে হবে। কিন্তু আজকের বড় হুমকি অরক্ষিত API, পুরনো সফটওয়্যার আর মানুষের ভুলে রেখে যাওয়া ফাঁকফোকর, যা AI Agent অবিরাম স্ক্যান করছে। আমার ধারণা, ২০২৭ হতে যাচ্ছে AGI-এর বছর; তখন আর কোন কোন আশঙ্কা বাস্তব হবে, বেশিরভাগ মানুষ এখনো তা বুঝে উঠতে পারছেন না।</p>
+<blockquote>তালার শক্তি বাড়িয়ে লাভ নেই, যদি পাশের জানালাটা খোলা থাকে।</blockquote>
+<h3>সূত্র ও টীকা</h3>
+<div class="qd-tw"><table class="sg-table">
+<thead><tr><th>সূত্র</th><th>যা নেওয়া হয়েছে</th></tr></thead>
+<tbody>
+<tr><td data-l="সূত্র">Group-IB</td><td data-l="যা নেওয়া হয়েছে">AI অ্যাটাক ফ্রেমওয়ার্ক সার্ভার এক মাসে ৮৬% বৃদ্ধি; একজন অপারেটরের ৭০০ থেকে ১,৫০০ মার্কিন ডলারের কম্পিউটে দুই সপ্তাহে ১০টি কোম্পানিতে হামলা</td></tr>
+<tr><td data-l="সূত্র">NIST</td><td data-l="যা নেওয়া হয়েছে"><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203 (ML-KEM)</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204 (ML-DSA)</a>; AES-128 ও PQC Category 1</td></tr>
+<tr><td data-l="সূত্র">BSI (জার্মানি)</td><td data-l="যা নেওয়া হয়েছে">নতুন সিস্টেমে AES-128, AES-192, AES-256-এর পরামর্শ</td></tr>
+<tr><td data-l="সূত্র">NSA, CISA ও ONCD (যুক্তরাষ্ট্র)</td><td data-l="যা নেওয়া হয়েছে">AI অগ্রগতি ও বর্তমান ক্রিপ্টোগ্রাফি নিয়ে যৌথ বিবৃতি</td></tr>
+<tr><td data-l="সূত্র">Filippo Valsorda</td><td data-l="যা নেওয়া হয়েছে">কোয়ান্টাম কম্পিউটার ও AES-128 নিয়ে বিশ্লেষণ</td></tr>
+<tr><td data-l="সূত্র">BGD e-GOV CIRT</td><td data-l="যা নেওয়া হয়েছে">১৭ নভেম্বর ও ১৭ ডিসেম্বরের সতর্কতা</td></tr>
+<tr><td data-l="সূত্র">বাংলাদেশ ব্যাংক</td><td data-l="যা নেওয়া হয়েছে">ব্যাংক ও MFS প্রতিষ্ঠানকে সতর্ক থাকার নির্দেশ</td></tr>
+<tr><td data-l="সূত্র">সংবাদমাধ্যমের প্রতিবেদন</td><td data-l="যা নেওয়া হয়েছে">বাংলাদেশ ও অস্ট্রেলিয়ার ঘটনা; তদন্ত শেষ হয়নি, তাই তথ্য বদলাতে পারে</td></tr>
+</tbody>
+</table></div>
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
+  {
     id:"blog-tools-stack",
     lang:"bn",
     title:"২৩টি টুল",
