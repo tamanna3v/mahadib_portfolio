@@ -6634,14 +6634,14 @@ const BLOG_POSTS = [
   {
     id:"blog-gmail-security-steps",
     lang:"bn",
-    title:"আপনার Gmail শুধু ইমেইল না: ধাপে ধাপে Google অ্যাকাউন্ট সুরক্ষিত করার গাইড",
-    dek:"Gmail হাতছাড়া হলে ব্যাংক থেকে সোশ্যাল মিডিয়া সব ঝুঁকিতে পড়ে। ছবিসহ ৮টি ধাপে দেখে নিন: Security Checkup, রিকভারি অপশন, অচেনা ডিভাইস, থার্ড-পার্টি অ্যাপ, 2-Step Verification, পাসকি, পাসওয়ার্ড ম্যানেজার আর Advanced Protection কাদের জন্য।",
+    title:"ডিজিটাল সিকিউরিটি ১: আপনার Gmail শুধু ইমেইল না, ধাপে ধাপে Google অ্যাকাউন্ট সুরক্ষিত করুন",
+    dek:"Gmail হাতছাড়া হলে বাকি সব অ্যাকাউন্ট ঝুঁকিতে পড়ে। ছবিসহ ৮টি সহজ ধাপ: Security Checkup, রিকভারি ফোন ও ইমেইল, অচেনা ডিভাইস, পুরোনো অ্যাপ, 2-Step Verification, পাসকি, পাসওয়ার্ড ম্যানেজার আর Advanced Protection।",
     date:"22 December 2026",
-    readTime:"৯ মিনিট",
+    readTime:"৭ মিনিট",
     tags:["Cyber Security","Gmail","Google Account","Passkey","Bangladesh"],
     hashtags:["#CyberSecurity","#Gmail","#Passkey","#2FA","#OnlineSafety"],
     shareSummary:[
-      "Gmail হাতছাড়া হলে বাকি সব অ্যাকাউন্টের পাসওয়ার্ড রিসেট করা যায়।",
+      "ডিজিটাল সিকিউরিটি ১: Gmail হাতছাড়া হলে বাকি সব অ্যাকাউন্টও হাতছাড়া।",
       "Security Checkup, রিকভারি, ডিভাইস আর থার্ড-পার্টি অ্যাপ দিয়ে শুরু করুন।",
       "ছবিসহ ৮ ধাপ: 2-Step Verification, পাসকি, পাসওয়ার্ড ম্যানেজার আর Advanced Protection"
     ],
@@ -6649,96 +6649,110 @@ const BLOG_POSTS = [
     metaDesc:"An illustrated Bangla guide to securing a Gmail and Google Account: Security Checkup, recovery phone, email and contacts, signing out unknown devices, removing third-party app access, 2-Step Verification beyond SMS, passkeys, password managers, and who Advanced Protection is for.",
     summary:"Hadi Bhuiyan walks readers through securing a Gmail account in eight illustrated steps, checked against Google's own help pages: start with Security Checkup, fix recovery phone, recovery email and recovery contacts, sign out of unknown devices before changing the password, remove old third-party app access, turn on 2-Step Verification with stronger options than SMS codes, add passkeys, use a password manager with Password Checkup, and consider the Advanced Protection Program only if at elevated risk, with its trade-offs explained.",
     body:`
-<style>.gs-step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:22px;align-items:start;background:#fff;border:3px solid var(--ev-green);border-radius:28px;padding:26px 28px 10px;margin:30px 0}.gs-num{width:64px;height:64px;border-radius:50%;background:var(--ev-yellow);border:3px solid var(--ev-navy);color:var(--ev-navy);display:grid;place-items:center;font-family:"Hind Siliguri",var(--sans);font-size:34px;font-weight:700;line-height:1}.gs-num-word{font-size:19px}.gs-step-body a{color:#0e7a4a;text-decoration:underline;text-underline-offset:3px}.gs-step-body a:hover{color:var(--ev-navy)}.gs-step .gs-step-body h2{margin:10px 0 14px}@media(max-width:600px){.gs-step{grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 18px 6px;border-radius:22px}.gs-num{width:54px;height:54px;font-size:28px}.gs-num-word{font-size:16px}}</style>
-<p>কেউ যদি আপনার Gmail-এ ঢুকে পড়ে, তার আর আপনার অন্য কোনো পাসওয়ার্ড জানার দরকার নেই। ব্যাংক, ফেসবুক, অফিসের সফটওয়্যার, অনলাইন কেনাকাটা, প্রায় সব জায়গার “Forgot password” লিংক আসে এই একটা ইনবক্সে। মানে Gmail হাতছাড়া হলে বাকি সবও হাতছাড়া।</p>
-<p>ভালো খবর হলো, অ্যাকাউন্টটা সুরক্ষিত করতে বড়জোর ২০-৩০ মিনিট লাগে। নিচের ধাপগুলো একটা একটা করে করে ফেলুন। কম্পিউটারে করলে সহজ, তবে ফোনেও করা যায়।</p>
+<style>.gs-step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:22px;align-items:start;background:#fff;border:3px solid var(--ev-green);border-radius:28px;padding:26px 28px 10px;margin:30px 0}.gs-num{width:64px;height:64px;border-radius:50%;background:var(--ev-yellow);border:3px solid var(--ev-navy);color:var(--ev-navy);display:grid;place-items:center;font-family:"Hind Siliguri",var(--sans);font-size:34px;font-weight:700;line-height:1}.gs-num-word{font-size:19px}.gs-step-body a{color:#0e7a4a;text-decoration:underline;text-underline-offset:3px}.gs-step-body a:hover{color:var(--ev-navy)}.gs-step .gs-step-body h2{margin:10px 0 14px}.gs-note{margin:6px 0 14px;padding:12px 16px;border-radius:16px;background:#f2f3f5;font-size:16px;line-height:1.6}.gs-series{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 26px;padding:14px 18px;border:2.5px solid var(--ev-navy,#0f2a3a);border-radius:20px;background:var(--ev-cream,#faf6ec);font-size:16px}.gs-series b{background:var(--ev-navy,#0f2a3a);color:var(--ev-yellow,#f9c74f);border-radius:999px;padding:5px 14px;font-size:15px}.gs-series a{color:#0e7a4a;text-decoration:underline;text-underline-offset:3px}.gs-step-body li{line-height:1.65;margin-bottom:6px}@media(max-width:600px){.gs-step{grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 18px 6px;border-radius:22px}.gs-num{width:54px;height:54px;font-size:28px}.gs-num-word{font-size:16px}}</style>
+<div class="gs-series"><b>ডিজিটাল সিকিউরিটি · ১</b><span>পরের পর্ব: <a href="/thoughts/facebook-security-settings" onclick="showPage('blog-facebook-security-settings');return false">ডিজিটাল সিকিউরিটি ২: ফেসবুক যেন আপনার ফোনের সব ছবি না দেখে</a></span></div>
+<p>ব্যাংক, ফেসবুক, অনলাইন কেনাকাটা, প্রায় সব জায়গায় পাসওয়ার্ড ভুলে গেলে নতুন পাসওয়ার্ডের লিংক আসে আপনার Gmail-এ।</p>
+<p>তাই কেউ আপনার Gmail-এ ঢুকে গেলে সে বাকি সব অ্যাকাউন্টেও ঢুকে যেতে পারে। Gmail হাতছাড়া মানে সবই হাতছাড়া।</p>
+<p>নিচের ধাপগুলো একটা একটা করে করুন। পুরো কাজে ২০-৩০ মিনিট লাগে। কম্পিউটারে করা সহজ, তবে ফোনেও করা যায়।</p>
 <blockquote>
-<p>ছোট্ট একটা কথা: ছবিগুলো বোঝানোর জন্য বানানো। আপনার স্ক্রিন দেখতে একটু আলাদা হতে পারে, কিন্তু মেনুর নামগুলো একই পাবেন।</p>
+<p>ছবিগুলো বোঝানোর জন্য বানানো। আপনার স্ক্রিন একটু আলাদা দেখাতে পারে, কিন্তু লেখাগুলো একই পাবেন। লাল দাগ দেওয়া জায়গায় ক্লিক করতে হবে, লাল গোলের নম্বর দেখে ক্রম মেলান।</p>
 </blockquote>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">১</div><div class="gs-step-body"><h2 id="শর-security-checkup-দয-দখ-নন-কথয-ক-বক">ধাপ ১: Security Checkup দিয়ে দেখে নিন কোথায় কী বাকি</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/01-security-checkup.png" alt="Security Checkup পাতার উদাহরণ-চিত্র: Recent security activity আর Third-party access চিহ্নিত" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>Google নিজেই একটা চেকলিস্ট দেয়, নাম Security Checkup। এখান থেকে শুরু করলে এক নজরে বোঝা যায় কোথায় কাজ বাকি।</p>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">১</div><div class="gs-step-body"><h2 id="gs-1">ধাপ ১: Security Checkup দিয়ে শুরু করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/01-security-checkup.png" alt="Security Checkup পাতার উদাহরণ-চিত্র: Recent security activity আর Third-party access চিহ্নিত" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>Security Checkup হলো Google-এর দেওয়া একটা চেকলিস্ট। এক নজরে দেখায় কোথায় কাজ বাকি।</p>
 <ol type="1">
-<li>ব্রাউজারে খুলুন: <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener"><strong>myaccount.google.com/security-checkup</strong></a></li>
-<li>সবুজ টিক মানে সব ঠিক আছে। হলুদ বা লাল চিহ্ন মানে Google আপনাকে কিছু একটা দেখতে বলছে।</li>
-<li><strong>Recent security activity</strong>-তে দেখুন, অচেনা কোনো সাইন-ইন বা পরিবর্তন হয়েছে কিনা।</li>
-<li>প্রতিটা হলুদ লাইনে ক্লিক করুন আর Google যা বলে সেটা করে ফেলুন।</li>
-</ol>
-<p>নিচের ধাপগুলো আসলে এই চেকআপেরই একটু বিস্তারিত রূপ।</p></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">২</div><div class="gs-step-body"><h2 id="ধপ-১-রকভর-ফন-রকভর-ইমইল-আর-রকভর-কনটকট-ঠক-করন">ধাপ ২: রিকভারি ফোন, রিকভারি ইমেইল আর রিকভারি কন্টাক্ট ঠিক করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/02-recovery.png" alt="Security & sign-in পাতার উদাহরণ-চিত্র: Recovery phone, Recovery email আর Recovery contacts" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>হ্যাকাররা অনেক সময় পাসওয়ার্ড ভাঙে না, সোজা “Forgot password” চেপে ঢুকে পড়ে। তখন কোড যায় আপনার রিকভারি ফোন বা ইমেইলে। সেখানে পুরোনো বা অচেনা নম্বর থাকা মানে পেছনের দরজা খোলা রেখে দেওয়া।</p>
-<ol type="1">
-<li><a href="https://myaccount.google.com" target="_blank" rel="noopener"><strong>myaccount.google.com</strong></a> খুলে বাঁ দিকের <strong>Security &amp; sign-in</strong>-এ যান।</li>
-<li><strong>How you sign in to Google</strong> অংশে <strong>Recovery phone</strong> খুলুন। নম্বরটা যেন আপনার নিজের হয় আর সবসময় সাথে থাকে। পুরোনো নম্বর থাকলে <strong>Edit</strong> বা <strong>Delete</strong> করুন।</li>
-<li>একই জায়গায় <strong>Recovery email</strong> খুলুন। যে ঠিকানা দিয়ে সাইন-ইন করেন সেটা না দিয়ে অন্য একটা ঠিকানা দিন, যেটা নিয়মিত দেখেন। পারলে অন্য কোনো সার্ভিসের ইমেইল দিন, যেমন Outlook বা Proton Mail। তাহলে Google অ্যাকাউন্টে ঝামেলা হলেও ফেরার রাস্তা থাকবে।</li>
-<li>নতুন একটা সুবিধাও আছে: <strong>Recovery contacts</strong>। বিশ্বস্ত কাউকে যোগ করে রাখলে আপনি কখনো লক হয়ে গেলে তিনি একটা কোড মিলিয়ে আপনাকে ফিরতে সাহায্য করবেন। ১০ জন পর্যন্ত রাখা যায়। তাঁকে অনুরোধটা গ্রহণ করতে হবে, আর গ্রহণের ৭ দিন পর থেকে এটা কাজ করবে।</li>
-</ol>
-<p>মনে রাখবেন: নতুন রিকভারি ফোন পুরোপুরি চালু হতে ৭ দিন পর্যন্ত লাগতে পারে। অফিসের অ্যাকাউন্টে এসব অপশন না পেলে আপনার IT টিমকে জিজ্ঞেস করুন।</p></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৩</div><div class="gs-step-body"><h2 id="ধপ-২-অচন-ডভইস-থক-সইন-আউট-করন-তরপর-পসওযরড-বদলন">ধাপ ৩: অচেনা ডিভাইস থেকে সাইন আউট করুন, তারপর পাসওয়ার্ড বদলান</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/03-devices.png" alt="Manage all devices পাতার উদাহরণ-চিত্র: অচেনা ডিভাইস থেকে Sign out" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<ol type="1">
-<li>খুলুন <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener"><strong>myaccount.google.com/device-activity</strong></a>। অথবা <strong>Security &amp; sign-in</strong>-এ গিয়ে <strong>Your devices</strong> অংশে <strong>Manage all devices</strong>।</li>
-<li>এখানে দেখাবে এখন কোন কোন ডিভাইসে আপনার অ্যাকাউন্ট খোলা আছে, আর গত কয়েক সপ্তাহে কোথায় খোলা হয়েছিল।</li>
-<li>যে ডিভাইস, ব্রাউজার বা জায়গা চেনেন না, সেটায় ক্লিক করে <strong>Sign out</strong> চাপুন।</li>
-<li>একই নামে কয়েকটা সেশন দেখালে সবগুলো থেকেই সাইন আউট করুন।</li>
-<li>অচেনা কিছু পেলে সাইন আউটের পরপরই পাসওয়ার্ড বদলে ফেলুন। আগে অচেনা মানুষটাকে বের করুন, তারপর পাসওয়ার্ড বদলান।</li>
+<li>এই লিংকে যান: <a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener"><strong>myaccount.google.com/security-checkup</strong></a></li>
+<li>সবুজ টিক থাকলে সব ঠিক আছে।</li>
+<li>হলুদ বা লাল চিহ্ন থাকলে সেই লাইনে ক্লিক করুন।</li>
+<li>Google যা করতে বলে, সেটা করুন।</li>
+<li><strong>Recent security activity</strong>-তে দেখুন, অচেনা কিছু আছে কিনা।</li>
 </ol></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৪</div><div class="gs-step-body"><h2 id="ধপ-৩-পরন-অযপগলর-অনমত-তল-নন">ধাপ ৪: পুরোনো অ্যাপগুলোর অনুমতি তুলে নিন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/04-third-party-apps.png" alt="Third-party apps পাতার উদাহরণ-চিত্র: পুরোনো অ্যাপের Remove access" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>কয়েক বছর আগে হয়তো কোনো কুইজ অ্যাপ, ছবি প্রিন্টের সাইট বা কোনো “ফ্রি” টুলকে Gmail দেখার অনুমতি দিয়েছিলেন, এখন আর মনেও নেই। সেই অ্যাপ হ্যাক হলে আপনার মেইলও বিপদে পড়ে।</p>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">২</div><div class="gs-step-body"><h2 id="gs-2">ধাপ ২: রিকভারি ফোন আর ইমেইল ঠিক করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/02-recovery.png" alt="Security &amp; sign-in পাতার উদাহরণ-চিত্র: Recovery phone, Recovery email আর Recovery contacts" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>পাসওয়ার্ড ভুলে গেলে Google একটা কোড পাঠায় আপনার রিকভারি ফোনে বা রিকভারি ইমেইলে। সেখানে পুরোনো বা অন্য কারও নম্বর থাকলে বিপদ।</p>
 <ol type="1">
-<li>খুলুন <a href="https://myaccount.google.com/linkedapps" target="_blank" rel="noopener"><strong>myaccount.google.com/linkedapps</strong></a>।</li>
-<li><strong>Access to your Google Account</strong> অংশে দেখুন কোন অ্যাপ কী কী দেখতে পারে।</li>
-<li>যেটা আর ব্যবহার করেন না, সেটায় ক্লিক করে <strong>See details</strong>, তারপর <strong>Remove access</strong> আর <strong>Confirm</strong>।</li>
-<li>যেসব অ্যাপ Gmail পড়তে বা মেইল পাঠাতে পারে, সেগুলো আগে দেখুন। এগুলোই সবচেয়ে ঝুঁকির।</li>
-<li><strong>Sign in with Google</strong> অংশেও পুরোনো সাইট থাকলে <strong>Stop using Sign in with Google</strong> চেপে সরিয়ে দিন।</li>
+<li><a href="https://myaccount.google.com" target="_blank" rel="noopener"><strong>myaccount.google.com</strong></a> খুলুন।</li>
+<li><strong>Security &amp; sign-in</strong>-এ ক্লিক করুন।</li>
+<li><strong>Recovery phone</strong>-এ ক্লিক করুন। নম্বরটা আপনার নিজের কিনা দেখুন। পুরোনো নম্বর হলে <strong>Edit</strong> বা <strong>Delete</strong> করুন। (ছবির লাল ১)</li>
+<li><strong>Recovery email</strong>-এ ক্লিক করুন। আরেকটা ইমেইল দিন, যেটা আপনি নিয়মিত দেখেন। (ছবির লাল ২)</li>
+<li><strong>Recovery contacts</strong>-এ একজন বিশ্বস্ত মানুষ যোগ করুন, যেমন বাবা-মা বা ভাই-বোন। ১০ জন পর্যন্ত রাখা যায়। (ছবির লাল ৩)</li>
 </ol>
-<p>অনুমতি তুলে নিলে ওই অ্যাপে রাখা আপনার তথ্য মুছে যায় না। শুধু অ্যাপটা আর আপনার Google অ্যাকাউন্টে ঢুকতে পারে না।</p></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৫</div><div class="gs-step-body"><h2 id="ধপ-৪-2-step-verification-চল-করন-শধ-sms-এর-ওপর-ভরস-করবন-ন">ধাপ ৫: 2-Step Verification চালু করুন, শুধু SMS-এর ওপর ভরসা করবেন না</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/05-2sv-ladder.png" alt="2-Step Verification-এর পদ্ধতিগুলো, বেশি নিরাপদ থেকে কম নিরাপদ" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>শুধু পাসওয়ার্ড দিয়ে এখন আর নিরাপদ থাকা যায় না। 2-Step Verification চালু থাকলে পাসওয়ার্ড ফাঁস হয়ে গেলেও দ্বিতীয় ধাপ ছাড়া কেউ ঢুকতে পারবে না।</p>
+<p class="gs-note">নতুন রিকভারি ফোন পুরোপুরি কাজ করতে ৭ দিন পর্যন্ত লাগতে পারে। Recovery contact-কে অনুরোধটা গ্রহণ করতে হয়, আর গ্রহণের ৭ দিন পর থেকে এটা কাজ করে। অফিসের অ্যাকাউন্টে এসব না পেলে অফিসের IT টিমকে জিজ্ঞেস করুন।</p></div></section>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৩</div><div class="gs-step-body"><h2 id="gs-3">ধাপ ৩: অচেনা ডিভাইস থেকে বের করে দিন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/03-devices.png" alt="Manage all devices পাতার উদাহরণ-চিত্র: অচেনা ডিভাইস থেকে Sign out" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
 <ol type="1">
-<li><strong>Security &amp; sign-in</strong>-এ গিয়ে <strong>How you sign in to Google</strong> অংশে <strong>2-Step Verification</strong> চালু করুন।</li>
-<li>দ্বিতীয় ধাপ হিসেবে কী রাখবেন, ওপরের ছবিতে সবচেয়ে শক্ত থেকে দুর্বল ক্রমে সাজানো আছে:
+<li>এই লিংকে যান: <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener"><strong>myaccount.google.com/device-activity</strong></a></li>
+<li>এখানে দেখাবে কোন কোন ফোন বা কম্পিউটারে আপনার অ্যাকাউন্ট খোলা আছে।</li>
+<li>যেটা চেনেন না, সেটায় ক্লিক করুন। (ছবির লাল ১)</li>
+<li><strong>Sign out</strong> চাপুন। (ছবির লাল ২)</li>
+<li>একই নামে কয়েকটা থাকলে সবগুলো থেকেই Sign out করুন।</li>
+<li>তারপর পাসওয়ার্ড বদলান।</li>
+</ol>
+<p class="gs-note">ক্রমটা মনে রাখুন: আগে অচেনা ডিভাইস থেকে Sign out, তারপর পাসওয়ার্ড বদল।</p></div></section>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৪</div><div class="gs-step-body"><h2 id="gs-4">ধাপ ৪: পুরোনো অ্যাপের অনুমতি বাতিল করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/04-third-party-apps.png" alt="Third-party apps পাতার উদাহরণ-চিত্র: পুরোনো অ্যাপের Remove access" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>আগে হয়তো কোনো গেম, কুইজ বা “ফ্রি” অ্যাপকে আপনার Google অ্যাকাউন্ট দেখার অনুমতি দিয়েছিলেন। সেই অ্যাপ হ্যাক হলে আপনার মেইলও বিপদে পড়ে।</p>
+<ol type="1">
+<li>এই লিংকে যান: <a href="https://myaccount.google.com/linkedapps" target="_blank" rel="noopener"><strong>myaccount.google.com/linkedapps</strong></a></li>
+<li>যে অ্যাপ আর ব্যবহার করেন না, সেটায় ক্লিক করুন।</li>
+<li><strong>See details</strong> চাপুন।</li>
+<li><strong>Remove access</strong> চাপুন।</li>
+<li><strong>Confirm</strong> চাপুন।</li>
+</ol>
+<p class="gs-note">যেসব অ্যাপ Gmail পড়তে বা মেইল পাঠাতে পারে, সেগুলো আগে দেখুন। অনুমতি বাতিল করলে অ্যাপে রাখা আপনার তথ্য মুছে যায় না, শুধু অ্যাপটা আর আপনার অ্যাকাউন্টে ঢুকতে পারে না। <strong>Sign in with Google</strong> অংশে পুরোনো সাইট থাকলে <strong>Stop using Sign in with Google</strong> চাপুন।</p></div></section>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৫</div><div class="gs-step-body"><h2 id="gs-5">ধাপ ৫: 2-Step Verification চালু করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/05-2sv-ladder.png" alt="2-Step Verification-এর পদ্ধতিগুলো, বেশি নিরাপদ থেকে কম নিরাপদ" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>এটা চালু থাকলে ঢোকার সময় পাসওয়ার্ডের সাথে আরও একটা প্রমাণ লাগে। কেউ পাসওয়ার্ড জেনে গেলেও সেই প্রমাণ ছাড়া ঢুকতে পারবে না।</p>
+<ol type="1">
+<li><strong>Security &amp; sign-in</strong>-এ যান।</li>
+<li><strong>2-Step Verification</strong>-এ ক্লিক করুন আর চালু করুন।</li>
+<li>দ্বিতীয় প্রমাণ হিসেবে কী রাখবেন, ছবিতে ওপর থেকে নিচে ভালো থেকে কম ভালো সাজানো:
 <ul>
-<li><strong>Passkey বা Security key:</strong> সবচেয়ে নিরাপদ। ভুয়া লগইন পেজে ধরা খাওয়ার সুযোগই থাকে না। ধাপ ৫ দেখুন।</li>
-<li><strong>Google prompt:</strong> ফোনে একটা নোটিফিকেশন আসে, আপনি “হ্যাঁ, আমিই” চাপেন। কেউ আপনার নামে সিম তুলে নিলেও (SIM swap) এটা দিয়ে ঢুকতে পারবে না।</li>
-<li><strong>Authenticator app:</strong> Google Authenticator-এর মতো অ্যাপে ৬ অঙ্কের কোড আসে। ইন্টারনেট ছাড়াও চলে।</li>
-<li><strong>Text বা voice code (SMS):</strong> সবচেয়ে দুর্বল। কেউ আপনার নামে সিম তুলে নিলে কোডটা তার কাছে চলে যাবে।</li>
+<li><strong>Passkey বা Security key:</strong> সবচেয়ে ভালো। (ধাপ ৬ দেখুন)</li>
+<li><strong>Google prompt:</strong> ফোনে একটা বার্তা আসে, আপনি <strong>Yes, it's me</strong> চাপেন।</li>
+<li><strong>Authenticator app:</strong> অ্যাপে ৬ অঙ্কের কোড আসে। ইন্টারনেট ছাড়াও চলে।</li>
+<li><strong>SMS কোড:</strong> সবচেয়ে দুর্বল। কেউ আপনার নামে সিম তুলে নিলে কোড তার কাছে চলে যায়।</li>
 </ul></li>
-<li><strong>Backup codes</strong> বানিয়ে কাগজে লিখে কোথাও নিরাপদে রাখুন। ফোন হারালে এগুলোই কাজে আসবে।</li>
+<li><strong>Backup codes</strong> বানান। কাগজে লিখে লুকিয়ে রাখুন। ফোন হারালে এগুলো কাজে আসবে।</li>
 </ol>
-<p>একটা কথা পরিষ্কার করে রাখি: রিকভারি ফোন নম্বর সরানোর দরকার নেই, অ্যাকাউন্ট ফেরত পেতে ওটা লাগে। শুধু সাইন-ইনের দ্বিতীয় ধাপে SMS-এর চেয়ে শক্ত কিছু রাখুন।</p></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৬</div><div class="gs-step-body"><h2 id="ধপ-৫-পসক-passkey-যগ-করন">ধাপ ৬: পাসকি (Passkey) যোগ করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/06-passkey.png" alt="Passkeys and security keys পাতার উদাহরণ-চিত্র: Create passkey" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>পাসকি মানে পাসওয়ার্ড টাইপ না করে ফোন বা ল্যাপটপের আঙুলের ছাপ, ফেস বা স্ক্রিন লক দিয়ে ঢোকা। পাসকি আপনার ডিভাইসেই থাকে, তাই ভুয়া সাইটে ভুল করে টাইপ করে দিয়ে আসার মতো কিছু থাকে না।</p>
+<p class="gs-note">রিকভারি ফোন নম্বর সরাবেন না, অ্যাকাউন্ট ফেরত পেতে ওটা লাগে। শুধু ঢোকার দ্বিতীয় প্রমাণ হিসেবে SMS-এর চেয়ে ভালো কিছু রাখুন।</p></div></section>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৬</div><div class="gs-step-body"><h2 id="gs-6">ধাপ ৬: পাসকি (Passkey) যোগ করুন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/06-passkey.png" alt="Passkeys and security keys পাতার উদাহরণ-চিত্র: Create passkey" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>পাসকি মানে পাসওয়ার্ড টাইপ না করে আঙুলের ছাপ, মুখ বা ফোনের স্ক্রিন লক দিয়ে ঢোকা। ভুয়া সাইটে ভুল করে পাসওয়ার্ড দিয়ে আসার ভয় থাকে না।</p>
 <ol type="1">
-<li><strong>Security &amp; sign-in</strong> থেকে <strong>Passkeys and security keys</strong> খুলুন।</li>
+<li><strong>Security &amp; sign-in</strong>-এ যান।</li>
+<li><strong>Passkeys and security keys</strong>-এ ক্লিক করুন।</li>
 <li><strong>Create passkey</strong> চাপুন।</li>
-<li>আঙুলের ছাপ, ফেস বা স্ক্রিন লক দিয়ে নিশ্চিত করুন।</li>
-<li>অন্তত দুটো ডিভাইসে পাসকি রাখুন, যাতে একটা হারালেও ঢুকতে পারেন।</li>
+<li>আঙুলের ছাপ, মুখ বা স্ক্রিন লক দিয়ে নিশ্চিত করুন।</li>
 </ol>
-<p>ছোট্ট সতর্কতা: পাসকি যেখানে জমা থাকে (ফোনের লক, iCloud বা Google Password Manager), সেটাও শক্ত পাসওয়ার্ড আর 2-Step Verification দিয়ে সুরক্ষিত রাখুন।</p></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৭</div><div class="gs-step-body"><h2 id="ধপ-৬-পরতট-সইট-আলদ-পসওযরড-দন-পসওযরড-মযনজর-দয">ধাপ ৭: প্রতিটা সাইটে আলাদা পাসওয়ার্ড দিন, পাসওয়ার্ড ম্যানেজার দিয়ে</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/07-password-manager.png" alt="এক পাসওয়ার্ড সব সাইটে বনাম পাসওয়ার্ড ম্যানেজারে আলাদা পাসওয়ার্ড" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>দশটা সাইটে একই পাসওয়ার্ড থাকলে যেকোনো একটা সাইট থেকে তথ্য ফাঁস হলেই দশটাই খোলা। হ্যাকাররা ফাঁস হওয়া পাসওয়ার্ড নিয়ে সবার আগে Gmail-এ চেষ্টা করে।</p>
+<p class="gs-note">অন্তত দুটো ডিভাইসে পাসকি রাখুন, যাতে একটা হারালেও অন্যটা দিয়ে ঢুকতে পারেন। ফোনের স্ক্রিন লকও শক্ত রাখুন।</p></div></section>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৭</div><div class="gs-step-body"><h2 id="gs-7">ধাপ ৭: প্রতিটা সাইটে আলাদা পাসওয়ার্ড দিন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/07-password-manager.png" alt="এক পাসওয়ার্ড সব সাইটে বনাম পাসওয়ার্ড ম্যানেজারে আলাদা পাসওয়ার্ড" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>সব জায়গায় একই পাসওয়ার্ড থাকলে একটা সাইট থেকে ফাঁস হলেই সবগুলো খুলে যায়।</p>
 <ol type="1">
-<li>একটা পাসওয়ার্ড ম্যানেজার বেছে নিন। Google Password Manager (Chrome আর Android-এ আগে থেকেই আছে), Bitwarden বা 1Password, যেকোনোটা চলবে।</li>
-<li>প্রতিটা সাইটের জন্য ম্যানেজারকে লম্বা, এলোমেলো পাসওয়ার্ড বানাতে দিন। আপনাকে মনে রাখতে হবে শুধু একটা শক্ত মাস্টার পাসওয়ার্ড।</li>
-<li><a href="https://passwords.google.com" target="_blank" rel="noopener"><strong>passwords.google.com</strong></a>-এ গিয়ে <strong>Password Checkup</strong> চালান। দুর্বল, একাধিক জায়গায় ব্যবহৃত বা ফাঁস হওয়া পাসওয়ার্ড দেখিয়ে দেবে। সেগুলো আগে বদলান, শুরু করুন Gmail আর ব্যাংক দিয়ে।</li>
+<li>একটা পাসওয়ার্ড ম্যানেজার নিন: Google Password Manager (Chrome আর Android-এ আগে থেকেই আছে), Bitwarden বা 1Password।</li>
+<li>প্রতিটা সাইটের পাসওয়ার্ড ম্যানেজারকে বানাতে দিন। আপনাকে মনে রাখতে হবে শুধু একটা শক্ত পাসওয়ার্ড।</li>
+<li>এই লিংকে যান: <a href="https://passwords.google.com" target="_blank" rel="noopener"><strong>passwords.google.com</strong></a></li>
+<li><strong>Password Checkup</strong> চালান।</li>
+<li>দুর্বল বা ফাঁস হওয়া পাসওয়ার্ড দেখালে বদলে দিন। আগে Gmail আর ব্যাংকেরটা।</li>
 </ol></div></section>
-<section class="gs-step"><div class="gs-num" aria-hidden="true">৮</div><div class="gs-step-body"><h2 id="ধপ-৭-advanced-protection-program-যদ-আপন-বশ-ঝকত-থকন">ধাপ ৮: Advanced Protection Program, যদি আপনি বেশি ঝুঁকিতে থাকেন</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/08-advanced-protection.png" alt="Advanced Protection Program কাদের জন্য আর চালু করলে কী বদলায়" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
-<p>এটা Google-এর সবচেয়ে কড়া সুরক্ষা, তবে সবার জন্য দরকার নেই। Google এটা তাদের জন্য সুপারিশ করে, যাদের টার্গেট করে আলাদাভাবে হ্যাকের চেষ্টা হতে পারে: সাংবাদিক, অ্যাক্টিভিস্ট, রাজনৈতিক কর্মী, কোম্পানির IT অ্যাডমিন, বড় সিদ্ধান্ত নেন এমন মানুষ।</p>
-<p><strong>চালু করতে যা লাগবে:</strong> - পাসকি অথবা হার্ডওয়্যার সিকিউরিটি কী। এখন আর হার্ডওয়্যার কী বাধ্যতামূলক না, পাসকি দিয়েও চালু করা যায়। হার্ডওয়্যার কী নিলে একটা মূল আর অন্তত একটা বাড়তি কী রাখুন। - আগে থেকে রিকভারি ফোন, রিকভারি ইমেইল আর 2-Step Verification চালু থাকতে হবে।</p>
-<p><strong>চালু করলে যা বদলাবে:</strong> - নতুন ডিভাইসে প্রথমবার ঢুকতে পাসকি বা সিকিউরিটি কী লাগবেই। কেউ পাসওয়ার্ড জেনে গেলেও শুধু তা দিয়ে ঢুকতে পারবে না। - শুধু Google-এর যাচাই করা অ্যাপ Gmail, Drive-এর মতো জায়গায় ঢুকতে পারবে। কিছু পুরোনো অ্যাপ হয়তো আর চলবে না। - আগের সব App password বাতিল হয়ে যাবে। - ডাউনলোড করা ফাইলে বাড়তি পরীক্ষা হবে। - লক হয়ে গেলে অ্যাকাউন্ট ফেরত পেতে কয়েক দিন লাগতে পারে, কারণ Google বাড়তি যাচাই করে। - Recovery contacts রাখা যাবে না।</p>
-<p>নিজেকে এই তালিকায় মনে হলে Google-এর Advanced Protection পাতায় (<a href="https://landing.google.com/advancedprotection/" target="_blank" rel="noopener"><strong>landing.google.com/advancedprotection</strong></a>) গিয়ে স্ক্রিনের নির্দেশনা মেনে চালু করুন। পরে চাইলে <strong>Security &amp; sign-in</strong> থেকে <strong>Unenroll</strong> করে বেরিয়েও আসা যায়। আর এই তালিকায় না পড়লে চিন্তার কিছু নেই, ধাপ ১ থেকে ৭ করলেই বেশিরভাগ মানুষের জন্য যথেষ্ট।</p></div></section>
-<h2 id="শষ-কথ-য-ভল-কন-সট-আটকত-পর-ন">শেষ কথা: যে ভুল কোনো সেটিং আটকাতে পারে না</h2>
-<p>সব সেটিং ঠিক থাকলেও নিজের হাতে পাসওয়ার্ড বা কোড কাউকে দিয়ে দিলে কিছুই কাজ করে না। তাই মনে রাখুন:</p>
+<section class="gs-step"><div class="gs-num" aria-hidden="true">৮</div><div class="gs-step-body"><h2 id="gs-8">ধাপ ৮: Advanced Protection (বেশিরভাগ মানুষের লাগবে না)</h2><figure style="margin:24px 0"><img src="/assets/blog/gmail-security/08-advanced-protection.png" alt="Advanced Protection Program কাদের জন্য আর চালু করলে কী বদলায়" width="1600" height="804" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/></figure>
+<p>এটা Google-এর সবচেয়ে কড়া সুরক্ষা। এটা তাঁদের জন্য, যাঁদের ওপর আলাদা করে হ্যাকের চেষ্টা হতে পারে: সাংবাদিক, রাজনৈতিক কর্মী, অ্যাক্টিভিস্ট, কোম্পানির IT অ্যাডমিন, বড় পদের মানুষ।</p>
+<ol type="1">
+<li>চালু করতে লাগে পাসকি বা সিকিউরিটি কী। আগে থেকে রিকভারি ফোন, রিকভারি ইমেইল আর 2-Step Verification চালু থাকতে হয়।</li>
+<li>চালু করলে কিছু পুরোনো অ্যাপ আর চলবে না।</li>
+<li>লক হয়ে গেলে অ্যাকাউন্ট ফেরত পেতে কয়েক দিন লাগতে পারে।</li>
+<li>Recovery contacts রাখা যায় না।</li>
+<li>দরকার মনে হলে এখানে যান: <a href="https://landing.google.com/advancedprotection/" target="_blank" rel="noopener"><strong>landing.google.com/advancedprotection</strong></a></li>
+</ol>
+<p class="gs-note">এই তালিকায় না পড়লে চিন্তার কিছু নেই। ধাপ ১ থেকে ৭ করলেই যথেষ্ট।</p></div></section>
+<h2 id="gs-end">শেষ কথা</h2>
 <ul>
-<li>Google কখনো ইমেইল, মেসেজ বা ফোনে আপনার পাসওয়ার্ড বা ভেরিফিকেশন কোড চায় না।</li>
-<li>কেউ ফোন করে বলল “আপনার কাছে একটা কোড গেছে, একটু বলেন তো”, বুঝবেন এটাই হ্যাকের চেষ্টা।</li>
-<li>সন্দেহজনক মেইলের লিংকে ক্লিক করবেন না, Gmail-এ <strong>Report phishing</strong> করে দিন।</li>
+<li>Google কখনো আপনার পাসওয়ার্ড বা কোড চায় না।</li>
+<li>কেউ ফোন করে “আপনার কাছে একটা কোড গেছে, বলেন তো” বললে কোড দেবেন না। এটাই হ্যাকের চেষ্টা।</li>
+<li>সন্দেহজনক মেইলের লিংকে ক্লিক করবেন না। Gmail-এ <strong>Report phishing</strong> করে দিন।</li>
 <li>ফোন, ব্রাউজার আর অ্যাপ সবসময় আপডেট রাখুন।</li>
 </ul>
-<p>আজকেই অন্তত ধাপ ১ থেকে ৪ করে ফেলুন। দশ মিনিটের কাজ, কিন্তু অনেক বড় ঝামেলা থেকে বাঁচিয়ে দিতে পারে। লেখাটা কাজে লাগলে বাসার বড়দের পাশে বসে তাঁদের অ্যাকাউন্টেও একবার করে দিন।</p>
+<p>আজই অন্তত ধাপ ১ থেকে ৪ করে ফেলুন, দশ মিনিটের কাজ। বাসার বড়দের পাশে বসে তাঁদের অ্যাকাউন্টেও একবার করে দিন।</p>
+<div class="gs-series"><b>পরের পর্ব</b><span><a href="/thoughts/facebook-security-settings" onclick="showPage('blog-facebook-security-settings');return false">ডিজিটাল সিকিউরিটি ২: ফেসবুক যেন আপনার ফোনের সব ছবি না দেখে</a></span></div>
 <style>.gs-fb{margin:40px 0 8px;padding:22px clamp(16px,3vw,26px);border:2.5px solid var(--ev-navy);border-radius:24px;background:var(--ev-cream)}.gs-fb h3{margin:0 0 12px!important;font-size:22px!important}.gs-fb textarea{display:block;width:100%;min-height:96px;resize:vertical;padding:14px 16px;border:2px solid var(--ev-navy);border-radius:18px;background:#fff;font:inherit;font-size:16px;line-height:1.5;color:var(--ev-navy)}.gs-fb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin-top:12px}.gs-fb input{width:100%;min-width:0;height:46px;padding:0 14px;border:2px solid var(--ev-navy);border-radius:999px;background:#fff;font:inherit;font-size:16px;color:var(--ev-navy)}.gs-fb textarea:focus,.gs-fb input:focus{outline:3px solid var(--ev-green);outline-offset:1px}.gs-fb button{height:46px;padding:0 24px;border:none;border-radius:999px;background:var(--ev-green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.gs-fb button:hover{background:#12925a}.gs-fb-msg{margin:12px 0 0;font-size:15px;color:var(--ev-navy)}@media(max-width:700px){.gs-fb-row{grid-template-columns:minmax(0,1fr)}.gs-fb button{width:100%}}</style>
-<form class="gs-fb" onsubmit="event.preventDefault();var f=this,n=String.fromCharCode(10),d=new FormData(f);var b='মতামত: '+d.get('m')+n+n+'নাম: '+d.get('name')+n+'ফোন: '+(d.get('phone')||'-')+n+'ইমেইল: '+(d.get('email')||'-');window.location.href='mailto:bhuiyan.hadi@gmail.com?subject='+encodeURIComponent('Gmail সুরক্ষা লেখা নিয়ে মতামত')+'&amp;body='+encodeURIComponent(b);f.querySelector('.gs-fb-msg').hidden=false;"><h3>ধাপগুলো করেছেন? আপনার মতামত জানান</h3><textarea name="m" required aria-label="আপনার মতামত" placeholder="কোন ধাপগুলো করলেন, কোথাও আটকে গেলেন কিনা, বা যেকোনো মতামত লিখুন..."></textarea><div class="gs-fb-row"><input name="name" required aria-label="নাম" placeholder="নাম" autocomplete="name"/><input name="phone" type="tel" aria-label="ফোন" placeholder="ফোন" autocomplete="tel"/><input name="email" type="email" aria-label="ইমেইল" placeholder="ইমেইল" autocomplete="email"/><button type="submit">পাঠান</button></div><p class="gs-fb-msg" hidden>আপনার ইমেইল অ্যাপে মতামতটা তৈরি হয়েছে, সেখান থেকে Send চাপলেই আমাদের কাছে পৌঁছাবে। ধন্যবাদ!</p></form>
+<form class="gs-fb" onsubmit="event.preventDefault();var f=this,n=String.fromCharCode(10),d=new FormData(f);var b='মতামত: '+d.get('m')+n+n+'নাম: '+d.get('name')+n+'ফোন: '+(d.get('phone')||'-')+n+'ইমেইল: '+(d.get('email')||'-');window.location.href='mailto:bhuiyan.hadi@gmail.com?subject='+encodeURIComponent('Gmail সুরক্ষা লেখা নিয়ে মতামত')+'&amp;body='+encodeURIComponent(b);f.querySelector('.gs-fb-msg').hidden=false;"><h3>ধাপগুলো করেছেন? আপনার মতামত জানান</h3><textarea name="m" required aria-label="আপনার মতামত" placeholder="কোন ধাপগুলো করলেন, কোথাও আটকে গেলেন কিনা, বা যেকোনো মতামত লিখুন..."></textarea><div class="gs-fb-row"><input name="name" required aria-label="নাম" placeholder="নাম" autocomplete="name"/><input name="phone" type="tel" aria-label="ফোন" placeholder="ফোন" autocomplete="tel"/><input name="email" type="email" aria-label="ইমেইল" placeholder="ইমেইল" autocomplete="email"/><button type="submit">পাঠান</button></div><p class="gs-fb-msg" hidden>আপনার ইমেইল অ্যাপে মতামতটা তৈরি হয়েছে, সেখান থেকে Send চাপলেই পৌঁছে যাবে। ধন্যবাদ!</p></form>
 `,
     related:[
+      {label:"ডিজিটাল সিকিউরিটি ২: ফেসবুক →",page:"blog-facebook-security-settings"},
       {label:"All thoughts →",page:"thoughts"}
     ]
   },
