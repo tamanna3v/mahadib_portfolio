@@ -2733,6 +2733,10 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 .cons-cl-row{border-radius:12px!important}
 .exp-role{font-size:13px!important}
 #sections-panel .sp-card.active .sp-num{background:var(--ev-green)!important;border-color:var(--ev-green)!important;color:#fff!important}
+/* Section names show while scrolling (Dec 2026) */
+#sections-panel.sp-scrolling .sp-info{opacity:1!important;transform:none!important}
+#sections-panel .sp-info{background:var(--ev-navy)!important;border-radius:999px!important}
+#sections-panel .sp-card.active .sp-info{background:var(--ev-green)!important}
 @media(prefers-reduced-motion:reduce),(max-width:640px){
   .research-card,.cert-card,.cons-card,.contact-card,.writing-card,.pf-glance,.lg-session,.prod-card,
   .research-card:nth-child(even),.cert-card:nth-child(even),.cons-card:nth-child(even),.contact-card:nth-child(even),.writing-card:nth-child(even),.pf-glance:nth-child(even),.lg-session:nth-child(even),.prod-card:nth-child(even){transform:none!important}
@@ -2874,6 +2878,20 @@ body.deck-mode .visit-counter{display:none}
 /* Products: programmes */
 .prod-card .prod-card-name{color:#fff!important}
 .prod-card:hover .prod-card-name{color:var(--ev-navy)!important}
+/* Products: five tall coloured boxes (Dec 2026) */
+.prod-cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+@media(min-width:980px){.prod-cards{grid-template-columns:repeat(5,1fr)}}
+.prod-card.prod-yellow,.prod-card.prod-green,.prod-card.prod-grey{min-height:300px;color:var(--ev-navy)!important;border:2.5px solid var(--ev-navy)!important}
+.prod-card.prod-yellow{background:#f9c74f!important}
+.prod-card.prod-green{background:#d3f0de!important}
+.prod-card.prod-grey{background:#e2e2de!important}
+.prod-card.prod-yellow:hover,.prod-card.prod-green:hover,.prod-card.prod-grey:hover{color:var(--ev-navy)!important;box-shadow:6px 6px 0 var(--ev-navy)}
+.prod-card.prod-yellow:hover{background:#f9c74f!important}
+.prod-card.prod-green:hover{background:#d3f0de!important}
+.prod-card.prod-grey:hover{background:#e2e2de!important}
+.prod-card[class*="prod-"] .prod-card-name{color:var(--ev-navy)!important}
+.prod-card[class*="prod-"] .prod-card-cap{opacity:.85}
+.prod-card[class*="prod-"] .prod-card-cta{margin-top:auto}
 .prog-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .prog-card{background:#fff;border:2.5px solid var(--ev-navy);border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transform:rotate(-.6deg);transition:transform .2s ease}
 .prog-card:nth-child(even){transform:rotate(.6deg)}
@@ -2920,15 +2938,20 @@ body.deck-mode .visit-counter{display:none}
   <button class="sp-card" data-sec="awards" onclick="scrollToSection('awards',this)">
     <span class="sp-num">3</span>
     <span class="sp-icon">🏆</span>
-    <span class="sp-info"><span class="sp-title">Honours</span><span class="sp-sub">Awards &amp; contribution</span></span>
+    <span class="sp-info"><span class="sp-title">Honours &amp; Contribution</span><span class="sp-sub">Awards &amp; contribution</span></span>
   </button>
   <button class="sp-card" data-sec="certifications" onclick="scrollToSection('certifications',this)">
     <span class="sp-num">4</span>
     <span class="sp-icon">🎓</span>
-    <span class="sp-info"><span class="sp-title">Credentials</span><span class="sp-sub">Education, certification &amp; skills</span></span>
+    <span class="sp-info"><span class="sp-title">Education &amp; Certification</span><span class="sp-sub">Education, certification &amp; skills</span></span>
+  </button>
+  <button class="sp-card" data-sec="competence" onclick="scrollToSection('competence',this)">
+    <span class="sp-num">5</span>
+    <span class="sp-icon">🧭</span>
+    <span class="sp-info"><span class="sp-title">Competence</span><span class="sp-sub">Skills</span></span>
   </button>
   <button class="sp-card" data-sec="profile" onclick="scrollToSection('profile',this)">
-    <span class="sp-num">5</span>
+    <span class="sp-num">6</span>
     <span class="sp-icon">📄</span>
     <span class="sp-info"><span class="sp-title">Profile</span><span class="sp-sub">AI Transformation Proposal</span></span>
   </button>
@@ -3946,10 +3969,12 @@ function pageProduct(id){
 
 // Order of the product sub-tabs: EasyFlow, EasyDo, then the rest.
 const PRODUCT_ORDER = ['easyflow','easydo','commengine','jachai','swachho'];
+// Card colours on the Products page: EasyFlow and EasyDo yellow, CommEngine light green, the rest grey.
+const PRODUCT_TONE = {easyflow:'yellow', easydo:'yellow', commengine:'green', jachai:'grey', swachho:'grey'};
 
 function pageProducts(){
   const cards = PRODUCT_ORDER.map(id=>PRODUCT_STARS.find(p=>p.id===id)).map(p=>`
-    <a href="/${productPageId(p)}" onclick="showPage('${productPageId(p)}');return false" class="prod-card">
+    <a href="/${productPageId(p)}" onclick="showPage('${productPageId(p)}');return false" class="prod-card prod-${PRODUCT_TONE[p.id]||'grey'}">
       <span class="prod-card-emoji">${p.emoji}</span>
       <span class="prod-card-name">${p.name}</span>
       <span class="prod-card-cap">${p.cap}</span>
@@ -5340,7 +5365,8 @@ function updateSectionsPanelVisibility(pageId){
 }
 
 (function initScrollSpy(){
-  const SECS = ['intro','experience','awards','certifications','profile'];
+  const SECS = ['intro','experience','awards','certifications','competence','profile'];
+  let spHide = null;
   let ticking = false;
   window.addEventListener('scroll', ()=>{
     if(ticking) return;
@@ -5355,6 +5381,9 @@ function updateSectionsPanelVisibility(pageId){
       document.querySelectorAll('#sections-panel .sp-card').forEach(b=>{
         b.classList.toggle('active', b.dataset.sec === active);
       });
+      // Show the section names while the reader scrolls, then fade them out.
+      const sp = document.getElementById('sections-panel');
+      if(sp){ sp.classList.add('sp-scrolling'); clearTimeout(spHide); spHide = setTimeout(()=>sp.classList.remove('sp-scrolling'), 1400); }
       ticking = false;
     });
   },{passive:true});
