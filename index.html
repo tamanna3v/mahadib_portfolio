@@ -2900,6 +2900,26 @@ body.deck-mode .visit-counter{display:none}
 .hm-photo{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--n,#0f2a3a);background:#fff;margin:0 0 18px}
 @media(max-width:600px){.hm-photo{width:88px;height:88px;margin-bottom:14px}}
 .hm-logo img[src$="buildnation.png"]{width:44px;height:44px}
+/* ── Thoughts page (Dec 2026): each post in its own coloured box, topic buttons on top ── */
+.blog-topics{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+.blog-topic{font:600 14px/1 var(--sans);color:#0f2a3a;background:#fff;border:2px solid #0f2a3a;border-radius:999px;padding:9px 14px;cursor:pointer}
+.blog-topic span{font-weight:500;opacity:.7;margin-left:4px}
+.blog-topic:hover{background:#e3f5ea}
+.blog-topic.active{background:#0f2a3a;color:#fff}
+.blog-topic.active span{opacity:.85}
+.blog-topic:focus-visible{outline:3px solid #f9c74f;outline-offset:2px}
+.blog-topic-count{font:500 13px var(--sans);color:#2d4250;margin-left:auto}
+.blog-list .blog-card{border:2px solid #0f2a3a!important;border-radius:20px;padding:26px}
+.blog-list .blog-card[hidden]{display:none!important}
+.blog-list .blog-card.bc-c0{background:#f9c74f}
+.blog-list .blog-card.bc-c1{background:#e3f5ea}
+.blog-list .blog-card.bc-c2{background:#ffffff}
+.blog-list .blog-card.bc-c3{background:#fdf2d2}
+.blog-list .blog-card .blog-card-meta,.blog-list .blog-card .blog-card-sub{color:#2d4250}
+.blog-list .blog-card .blog-card-sum{border-top-color:rgba(15,42,58,.18)}
+.blog-list .blog-card .blog-card-cta{color:#0f2a3a}
+.blog-list .blog-card .chip{background:#fff!important;color:#0f2a3a!important;border:1px solid rgba(15,42,58,.25)!important}
+@media(max-width:600px){.blog-topic-count{width:100%;margin-left:0}}
 </style>
 </head>
 <body>
@@ -7332,9 +7352,37 @@ agents-repository/
   }
 ];
 
+// Topic filter for the Thoughts page: broad topics built from each post's tags.
+const THOUGHT_TOPICS = [
+  {key:'cyber',    label:'#CyberSecurity', tags:['Cyber Security','Post-Quantum Cryptography','Passkey','Gmail','Google Account']},
+  {key:'agents',   label:'#AIAgents',      tags:['AI Agents','AI Skills','Institutional AI','RAG','Tools','Developer Tools','Free Tools']},
+  {key:'training', label:'#AITraining',    tags:['AI Training','Learning and Development','Education','Memory Management']},
+  {key:'responsible', label:'#ResponsibleAI', tags:['Responsible AI','AI Ethics','AI Governance','Copyright','AI & Children','Parenting']},
+  {key:'policy',   label:'#PublicPolicy',  tags:['Public Policy','Governance','Society','Public Sector Innovation','Consumer Protection','BSTI','4IR']},
+  {key:'research', label:'#Research',      tags:['Bio-AI','Open Models','Local AI','Pharma']}
+];
+function thoughtTopics(b){ return THOUGHT_TOPICS.filter(t=>(b.tags||[]).some(x=>t.tags.includes(x))).map(t=>t.key); }
+function filterThoughts(key){
+  document.querySelectorAll('.blog-topics .blog-topic').forEach(el=>{
+    const on = el.dataset.topic === key; el.classList.toggle('active', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  let n = 0;
+  document.querySelectorAll('.blog-list .blog-card').forEach(el=>{
+    const show = key === 'all' || (el.dataset.topics || '').split(' ').includes(key);
+    el.hidden = !show; if(show) n++;
+  });
+  const c = document.getElementById('blog-topic-count'); if(c) c.textContent = n + (n === 1 ? ' post' : ' posts');
+}
 function pageBlog(){
-  const cards = BLOG_POSTS.map(b=>`
-    <button type="button" class="blog-card" onclick="showPage('${b.id}')">
+  const topicCount = k => BLOG_POSTS.filter(b=>thoughtTopics(b).includes(k)).length;
+  const topicBar = `
+    <div class="blog-topics" role="toolbar" aria-label="Filter by topic">
+      <button type="button" class="blog-topic active" data-topic="all" aria-pressed="true" onclick="filterThoughts('all')">All <span>${BLOG_POSTS.length}</span></button>
+      ${THOUGHT_TOPICS.filter(t=>topicCount(t.key)).map(t=>`<button type="button" class="blog-topic" data-topic="${t.key}" aria-pressed="false" onclick="filterThoughts('${t.key}')">${t.label} <span>${topicCount(t.key)}</span></button>`).join('')}
+      <span id="blog-topic-count" class="blog-topic-count" aria-live="polite">${BLOG_POSTS.length} posts</span>
+    </div>`;
+  const cards = BLOG_POSTS.map((b,i)=>`
+    <button type="button" class="blog-card bc-c${i%4}" data-topics="${thoughtTopics(b).join(' ')}" onclick="showPage('${b.id}')">
       <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
       <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
       <div class="blog-card-sub" lang="${b.lang}">${b.dek}</div>
@@ -7345,6 +7393,7 @@ function pageBlog(){
   return `
     <h2 class="section-title">Thoughts</h2>
     <p class="section-sub">Field notes and reflections from consulting, innovation design and AI work.</p>
+    ${topicBar}
     <div class="blog-list">${cards}</div>`;
 }
 
