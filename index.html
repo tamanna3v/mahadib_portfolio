@@ -2617,6 +2617,14 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .ao-yellow .ao-n{color:#0f2a3a}
 .ao-list b{display:block;font-family:var(--sans);font-size:15px;font-weight:700;color:#0f2a3a;line-height:1.35}
 .ao-list small{display:block;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#2b4250}
+.ao-duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.ao-box{display:flex;flex-direction:column;gap:16px;background:rgba(255,255,255,.6);border:2.5px dashed #0f2a3a;border-radius:28px;padding:18px}
+.ao-box-aisa .ao-card{flex:1}
+.ao .ao-head h2{font-size:clamp(20px,1.9vw,26px)!important;line-height:1.2!important;margin:0!important;max-width:none!important}
+.ao .ao-card h3{font-size:20px!important;line-height:1.3!important;margin:0!important;max-width:none!important}
+.ao-lilac{background:#e9e1f7}
+.ao-lilac .ao-n{color:#5b3f9e}
+@media (max-width:1100px){.ao-duo{grid-template-columns:1fr}}
 .ao-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:2px solid #0f2a3a;border-radius:20px;padding:14px 18px;font-family:var(--sans);font-size:15px;line-height:1.6;color:#2b4250}
 .ao-strip .ao-pill-dark{margin-right:10px}
 .ao-strip b{color:#0f2a3a}
@@ -4652,7 +4660,9 @@ function aipaOptionsHTML(){
   return `
   <section class="ao" id="aipa-options">
     <div class="ao-wrap">
-      <div class="ao-head"><span class="ao-pill ao-pill-dark">AIPA · 12 sessions</span><h2>Three tiers, four sessions each</h2></div>
+      <div class="ao-duo">
+      <div class="ao-box">
+      <div class="ao-head"><span class="ao-pill ao-pill-dark">AIPA · 12 sessions</span><h2>AI Proficiency Accelerator: three tiers, four sessions each</h2></div>
       <div class="ao-grid">${AIPA_TIERS.map(t=>`
         <article class="ao-card ao-${t.tone}">
           <div class="ao-top"><span class="ao-tag">${t.tag}</span><span class="ao-pill">${t.range}</span></div>
@@ -4660,6 +4670,21 @@ function aipaOptionsHTML(){
           <p>${t.sub}</p>
           <ol class="ao-list">${t.sessions.map(([h,d])=>`<li><span class="ao-n">${String(++n).padStart(2,'0')}</span><div><b>${h}</b><small>${d}</small></div></li>`).join('')}</ol>
         </article>`).join('')}
+      </div>
+      </div>
+      <div class="ao-box ao-box-aisa">
+        <div class="ao-head"><span class="ao-pill ao-pill-dark">AISA · 2 sessions</span><h2>AI Strategy Accelerator</h2></div>
+        <article class="ao-card ao-lilac">
+          <div class="ao-top"><span class="ao-tag">LEADERSHIP</span><span class="ao-pill">2 days</span></div>
+          <h3>For the people who have to decide</h3>
+          <p>For CxOs, heads of department and senior management. Ends in a draft AI transformation strategy and action plan that leadership can own.</p>
+          <ol class="ao-list">
+            <li><span class="ao-n">S1</span><div><b>Common picture and opportunities</b><small>A shared understanding of AI, its limits and implications; where AI may matter across functions</small></div></li>
+            <li><span class="ao-n">S2</span><div><b>Priorities and roadmap</b><small>Value, feasibility, risk, people and sequencing; a draft strategy and practical action plan</small></div></li>
+          </ol>
+          <a class="ao-go" href="/management-aisa" onclick="showPage('management-aisa');return false">AISA in detail →</a>
+        </article>
+      </div>
       </div>
       <div class="ao-strip">
         <div><span class="ao-pill ao-pill-dark">AIBS · 1 day</span><b>Not ready for 12 sessions? Start with the AI Briefing Session:</b> a complete, practical picture of AI in a single day, 4 or 8 hours, no prerequisite.</div>
