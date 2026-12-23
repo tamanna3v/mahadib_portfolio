@@ -2659,7 +2659,7 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .iv-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.7;color:#0f2a3a}
 .iv-steps b{font-weight:700}
 .iv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:4px}
-.iv-start{font-family:"Hind Siliguri",var(--sans);font-size:20px;font-weight:700;background:#0f9455;color:#fff;border:2.5px solid #0f2a3a;border-radius:999px;padding:14px 30px;cursor:pointer}
+.iv-start{display:inline-block;text-decoration:none;font-family:"Hind Siliguri",var(--sans);font-size:20px;font-weight:700;background:#0f9455;color:#fff;border:2.5px solid #0f2a3a;border-radius:999px;padding:14px 30px;cursor:pointer}
 .iv-start:hover{background:#0b6e3f}
 .iv-note{margin:0;font-size:14.5px;color:#2b4250}
 .iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
@@ -6041,8 +6041,15 @@ function edgeHowSlide(){
       <p class="eh-note">প্রশিক্ষণ দপ্তরের কাজে কতটা বদল আনছে, সেটা এখনো মাপা হয়নি; অনুশীলনের সব নথি কাল্পনিক নমুনা।</p>
     </div>`;
 }
-// AIPA Survey tab (23 Dec 2026; was "AI Interview"): the FFL Avatar voice survey embedded on the page, with Bangla instructions.
+// AIPA Survey tab (23 Dec 2026; was "AI Interview"): the FFL Avatar voice survey with Bangla instructions.
+// The avatar cannot run inside an iframe here: it reads its sign-in from its own cookie, which Chrome treats as a
+// third-party cookie inside our page, so the call fails ("Connection failed"). It opens in its own window instead.
 const AIPA_SURVEY_URL = "https://agentic.easydo.ai/view/V1M9EhdnCkVrChpaMxR0RDRQSWZFQT1GRSVTEVg1XHkXYlMF/ffl_avatar";
+function openAIPASurvey(ev){
+  const w = Math.min(1200, screen.availWidth - 40), h = Math.min(820, screen.availHeight - 60);
+  const win = window.open(AIPA_SURVEY_URL, 'aipa_survey', `popup=yes,width=${w},height=${h},left=${Math.max(0,(screen.availWidth-w)/2)},top=${Math.max(0,(screen.availHeight-h)/2)}`);
+  if(win){ if(ev) ev.preventDefault(); try{ win.focus(); }catch(e){} }
+}
 function pageAIPASurvey(){
   return `
     <h2 class="section-title iv-title">AIPA সার্ভে<span>AIPA Survey</span></h2>
@@ -6051,13 +6058,16 @@ function pageAIPASurvey(){
         <span class="ao-pill ao-pill-dark">শুরু করার আগে</span>
         <ol class="iv-steps">
           <li><b>শান্ত জায়গা বেছে নিন।</b> আশেপাশে শব্দ বা কোলাহল না থাকলে ভালো হয়।</li>
-          <li><b>নিচের অ্যাভাটারে "Call" বোতাম চাপুন।</b> ব্রাউজার মাইক্রোফোন ব্যবহারের অনুমতি চাইলে Allow দিন।</li>
+          <li><b>নিচের "সার্ভে শুরু করুন" বোতামে চাপুন।</b> অ্যাভাটার আলাদা একটা উইন্ডোতে খুলবে।</li>
+          <li><b>সেখানে অ্যাভাটারের "Call" বোতাম চাপুন।</b> ব্রাউজার মাইক্রোফোন ব্যবহারের অনুমতি চাইলে Allow দিন।</li>
           <li><b>প্রশ্ন শুনে স্বাভাবিকভাবে উত্তর দিন।</b> কোনো প্রশ্ন বোঝা না গেলে আবার জিজ্ঞেস করা যাবে।</li>
           <li><b>হেডফোন থাকলে ব্যবহার করুন।</b> এতে কথা আরও পরিষ্কার শোনা যায়।</li>
         </ol>
+        <div class="iv-actions">
+          <a class="iv-start" href="${AIPA_SURVEY_URL}" target="_blank" rel="noopener" onclick="openAIPASurvey(event)">সার্ভে শুরু করুন →</a>
+        </div>
+        <p class="iv-note">উইন্ডো না খুললে বোতামটা আবার চাপুন, বা ব্রাউজারে পপ-আপের অনুমতি দিন। সার্ভে শেষ হলে উইন্ডোটা বন্ধ করে এই পাতায় ফিরে আসতে পারেন।</p>
       </section>
-      <div class="iv-frame" id="iv-frame"><iframe src="${AIPA_SURVEY_URL}" title="AIPA Survey" allow="microphone; camera; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe></div>
-      <p class="iv-note">অ্যাভাটার এখানে না দেখা গেলে <a class="ao-go" href="${AIPA_SURVEY_URL}" target="_blank" rel="noopener">নতুন ট্যাবে খুলুন →</a></p>
     </div>`;
 }
 // Cohort cards for the Government Officials page: compact, poster-style (23 Dec 2026).
