@@ -2662,6 +2662,11 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .iv-start{display:inline-block;text-decoration:none;font-family:"Hind Siliguri",var(--sans);font-size:20px;font-weight:700;background:#0f9455;color:#fff;border:2.5px solid #0f2a3a;border-radius:999px;padding:14px 30px;cursor:pointer}
 .iv-start:hover{background:#0b6e3f}
 .iv-note{margin:0;font-size:14.5px;color:#2b4250}
+#pg-aipa-survey .iv-alt{margin:14px 0 0;font-size:16px;line-height:1.6;color:#0f2a3a}
+#pg-aipa-survey .iv-form-btn{margin-left:6px;font:inherit;font-weight:700;color:#0f9455;background:none;border:0;border-bottom:2px solid #0f9455;padding:0;cursor:pointer}
+#pg-aipa-survey .iv-form{margin-top:16px;display:block}
+#pg-aipa-survey .iv-form[hidden]{display:none}
+#pg-aipa-survey .iv-form iframe{display:block;width:100%;height:min(85vh,900px);border:0}
 #pg-aipa-survey .iv-note{font-size:18px;line-height:1.7;color:#0f2a3a;background:#f9c74f;border:1.5px solid #0f2a3a;border-radius:14px;padding:10px 16px;margin-top:16px;display:inline-block}
 .iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
 .iv-frame p{margin:0;padding:24px;font-size:16px;color:#2b4250;text-align:center}
@@ -4661,9 +4666,9 @@ function aiaccClients(mint){
 
 // AIPA page clients (23 Dec 2026): grouped under the programme each organisation took, in small boxes.
 const AIPA_CLIENT_GROUPS = [
-  {prog:"AISA", full:"AI Strategy Accelerator", items:["Beximco Pharma","Dhaka Icecream Industries (Polar)","Dhaka Bank Limited"]},
-  {prog:"AIPA", full:"AI Proficiency Accelerator", items:["Beximco Pharma","Dhaka Bank (multiple cohorts)","Japan Solartech","Ispahani Group","ABC Real Estate","ICMAB"]},
-  {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:["ABC Real Estate","Grameen Danone"]}
+  {prog:"AISA", full:"AI Strategy Accelerator", items:["Beximco Pharma","Dhaka Icecream Industries (Polar)","Dhaka Bank Limited","Rahimafrooz","Ispahani Group","LafargeHolcim"]},
+  {prog:"AIPA", full:"AI Proficiency Accelerator", items:["Beximco Pharma (multiple cohorts)","Dhaka Bank (multiple cohorts)","Japan Solartech","Ispahani Group","ABC Real Estate","ICMAB"]},
+  {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:["ABC Real Estate","Grameen Danone","Rethinking Leadership 5 (Banking)","Rethinking Leadership 6 (Insurance)","Nitol Niloy","BSRM"]}
 ];
 function aipaClientsByProgramme(){
   return `
@@ -6088,24 +6093,36 @@ function openAIPASurvey(ev){
   const win = window.open(AIPA_SURVEY_URL, 'aipa_survey', `popup=yes,width=${w},height=${h},left=${Math.max(0,(screen.availWidth-w)/2)},top=${Math.max(0,(screen.availHeight-h)/2)}`);
   if(win){ if(ev) ev.preventDefault(); try{ win.focus(); }catch(e){} }
 }
+const AIPA_SURVEY_FORM_URL = "https://docs.google.com/forms/d/1u5cazX24m0y7QnXAWKeW8xOpl5kJM5YAaNvVjyDyveA/viewform?embedded=true";
+function toggleAIPASurveyForm(){
+  const box = document.getElementById('iv-form'); if(!box) return;
+  const open = box.hasAttribute('hidden');
+  if(open){
+    if(!box.querySelector('iframe')) box.innerHTML = `<iframe src="${AIPA_SURVEY_FORM_URL}" title="AIPA Survey form" loading="lazy">Loading…</iframe>`;
+    box.removeAttribute('hidden');
+  } else box.setAttribute('hidden','');
+  const t = document.getElementById('iv-form-toggle'); if(t) t.textContent = open ? 'Hide the form' : 'Answer through the Google Form';
+}
 function pageAIPASurvey(){
   return `
-    <h2 class="section-title iv-title">AIPA সার্ভে<span>AIPA Survey (Fakir Fashions Limited)</span></h2>
+    <h2 class="section-title iv-title iv-title-en">AIPA Survey<span>Fakir Fashions Limited</span></h2>
     <div class="iv">
       <section class="iv-card">
-        <span class="ao-pill ao-pill-dark">শুরু করার আগে</span>
+        <span class="ao-pill ao-pill-dark">Before you start</span>
         <ol class="iv-steps">
-          <li><b>শান্ত জায়গা বেছে নিন।</b> আশেপাশে শব্দ বা কোলাহল না থাকলে ভালো হয়।</li>
-          <li><b>নিচের "সার্ভে শুরু করুন" বোতামে চাপুন।</b> অ্যাভাটার আলাদা একটা উইন্ডোতে খুলবে।</li>
-          <li><b>সেখানে অ্যাভাটারের "Call" বোতাম চাপুন।</b> ব্রাউজার মাইক্রোফোন ব্যবহারের অনুমতি চাইলে Allow দিন।</li>
-          <li><b>প্রশ্ন শুনে স্বাভাবিকভাবে উত্তর দিন।</b> কোনো প্রশ্ন বোঝা না গেলে আবার জিজ্ঞেস করা যাবে।</li>
-          <li><b>হেডফোন থাকলে ব্যবহার করুন।</b> এতে কথা আরও পরিষ্কার শোনা যায়।</li>
+          <li><b>Find a quiet place.</b> It works best with little or no noise around you.</li>
+          <li><b>Press the "Start the survey" button below.</b> The avatar opens in a separate window.</li>
+          <li><b>Press the avatar's "Call" button there.</b> If the browser asks to use your microphone, choose Allow.</li>
+          <li><b>Listen to each question and answer naturally.</b> If a question is unclear, you can ask the avatar to repeat it.</li>
+          <li><b>Use headphones if you have them.</b> Your voice comes through more clearly.</li>
         </ol>
         <div class="iv-actions">
-          <a class="iv-start" href="${AIPA_SURVEY_URL}" target="_blank" rel="noopener" onclick="openAIPASurvey(event)">সার্ভে শুরু করুন →</a>
+          <a class="iv-start" href="${AIPA_SURVEY_URL}" target="_blank" rel="noopener" onclick="openAIPASurvey(event)">Start the survey →</a>
         </div>
-        <p class="iv-note">উইন্ডো না খুললে বোতামটা আবার চাপুন, বা ব্রাউজারে পপ-আপের অনুমতি দিন।</p>
+        <p class="iv-note">If the window does not open, press the button again or allow pop-ups in your browser.</p>
+        <p class="iv-alt">If you are unable to talk with the avatar, you can answer through the Google Form instead. <button type="button" class="iv-form-btn" id="iv-form-toggle" onclick="toggleAIPASurveyForm()">Answer through the Google Form</button></p>
       </section>
+      <div class="iv-frame iv-form" id="iv-form" hidden></div>
     </div>`;
 }
 // Cohort cards for the Government Officials page: compact, poster-style (23 Dec 2026).
@@ -8290,7 +8307,7 @@ PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | 
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
-PAGE_META['aipa-survey'] = {t:"AIPA Survey | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, embedded on the page with Bangla instructions."};
+PAGE_META['aipa-survey'] = {t:"AIPA Survey (Fakir Fashions Limited) | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, with a Google Form as an alternative."};
 PAGE_META['gov-aipa'] = {t:"Government Officials · World Bank–EDGE AI Proficiency Accelerator — LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
