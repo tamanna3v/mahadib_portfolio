@@ -2506,6 +2506,24 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .ga-jump a span{font-weight:700;color:var(--accent)}
 .ga-jump a:hover{background:var(--amber);border-color:var(--amber)}
 .ga-deck{display:flex;flex-direction:column;gap:32px}
+.ec-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.ec-grid .ec-chart:first-child{grid-column:1/-1}
+.ec-chart{margin:0;border:1.5px solid var(--ink);background:#fff;padding:18px 18px 14px;view-timeline-name:--ec}
+.ec-title{font-family:var(--sans);font-weight:700;font-size:16px;color:var(--ink);margin:0 0 12px}
+.ec-title span{font-weight:500;font-size:13px;color:var(--muted)}
+.ec-rows{display:flex;flex-direction:column;gap:9px}
+.ec-row{display:grid;grid-template-columns:minmax(0,11.5em) 1fr 2.4em;align-items:center;gap:10px}
+.ec-k{font-family:var(--sans);font-size:13.5px;line-height:1.25;color:var(--ink-2)}
+.ec-track{height:14px;display:block}
+.ec-bar{display:block;height:100%;width:var(--w);background:#0f9455;border-radius:0 4px 4px 0;transform-origin:left center}
+.ec-row:hover .ec-bar{background:#0b6e3f}
+.ec-v{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.ec-src{font-size:13px;color:var(--muted);margin:6px 0 0}
+@keyframes ec-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:view()){.ec-bar{animation:ec-grow linear both;animation-timeline:--ec;animation-range:entry 0% entry 100%}}
+@media (prefers-reduced-motion:reduce){.ec-bar{animation:none!important}}
+@media (max-width:760px){.ec-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.ec-row{grid-template-columns:1fr 2.2em;row-gap:4px}.ec-k{grid-column:1/-1}.ec-chart{padding:14px 12px}}
 .ga-slide{scroll-margin-top:calc(var(--nav-h,64px) + 120px);min-height:min(72vh,720px);border:1.5px solid var(--ink);padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:18px;background:#fff}
 .ga-slide:nth-child(even){background:var(--paper-2)}
 .ga-slide-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px}
@@ -5903,8 +5921,44 @@ function govSlide({id,n,code,title,sub,facts,body}){
       <div class="lg-facts">${facts.map(([k,v])=>`<div class="lg-fact"><div class="lg-fact-k">${k}</div><div class="lg-fact-v">${v}</div></div>`).join('')}</div>`}
   </section>`;
 }
+// EDGE overview chart for the Government Officials AIPA page: aggregate participant counts only.
+const EDGE_STATS = {
+  total:123, batches:7, period:"June – December 2026",
+  charts:[
+    {title:"By batch", note:"in date order", rows:[["NCSA batches 1 & 2 · Jun",40],["Journalists · Aug",12],["Prime Minister's Office · Sep",20],["LGED batch 9 · Dec",20],["LGED batch 11 · Dec",18],["ICT officials, batch 12 · Dec",13]]},
+    {title:"By profession", rows:[["Engineers",38],["Administration & project management",32],["ICT (programmers & analysts)",22],["Revenue & customs",13],["Journalists",12],["Health officers",5],["Other",1]]},
+    {title:"By department", rows:[["LGED",36],["National Board of Revenue",25],["Prime Minister's Office",20],["Media",12],["Department of Youth Development",5],["DG Health Services",5],["Other departments",20]]}
+  ]
+};
+function edgeChartSlide(){
+  const charts = EDGE_STATS.charts.map(c=>{
+    const max = Math.max(...c.rows.map(r=>r[1]));
+    return `<figure class="ec-chart">
+      <figcaption class="ec-title">${c.title}${c.note?` <span>${c.note}</span>`:''}</figcaption>
+      <div class="ec-rows" role="table" aria-label="EDGE participants ${c.title.toLowerCase()}">${c.rows.map(([k,v],i)=>`
+        <div class="ec-row" role="row" title="${k}: ${v} participants">
+          <span class="ec-k" role="cell">${k}</span>
+          <span class="ec-track" aria-hidden="true"><span class="ec-bar" style="--w:${(v/max*100).toFixed(1)}%"></span></span>
+          <span class="ec-v" role="cell">${v}</span>
+        </div>`).join('')}
+      </div>
+    </figure>`;
+  }).join('');
+  return `
+    <h3 class="ga-slide-title">EDGE at a glance</h3>
+    <p class="ga-slide-sub">${EDGE_STATS.total} participants across ${EDGE_STATS.batches} batches in the registration list, ${EDGE_STATS.period}. Aggregate numbers only; no names.</p>
+    <div class="lg-facts">
+      <div class="lg-fact"><div class="lg-fact-k">Participants</div><div class="lg-fact-v">${EDGE_STATS.total}</div></div>
+      <div class="lg-fact"><div class="lg-fact-k">Batches</div><div class="lg-fact-v">${EDGE_STATS.batches}</div></div>
+      <div class="lg-fact"><div class="lg-fact-k">Period</div><div class="lg-fact-v">${EDGE_STATS.period}</div></div>
+      <div class="lg-fact"><div class="lg-fact-k">Under</div><div class="lg-fact-v">${GOV_EDGE}</div></div>
+    </div>
+    <div class="ec-grid">${charts}</div>
+    <p class="ec-src">Source: training registration list as of 22 December 2026. Some batch lists may be incomplete, so read the counts as "recorded in the list".</p>`;
+}
 function pageGovAIPA(){
   const slides = [
+    {id:"edge",n:"00",code:"EDGE · OVERVIEW",body:edgeChartSlide()},
     {id:"lged",n:"01",code:"LGED",body:lgedSlide()},
     {id:"nbr",n:"02",code:"NBR",title:"National Board of Revenue",sub:"AI Proficiency Accelerator (AIPA) cohort for NBR officials",
       facts:[["Organisation","National Board of Revenue (NBR)"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]},
