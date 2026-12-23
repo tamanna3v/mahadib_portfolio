@@ -2671,6 +2671,26 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 #pg-aipa-survey .iv-form[hidden]{display:none}
 #pg-aipa-survey .iv-form iframe{display:block;width:100%;height:min(85vh,900px);border:0}
 #pg-aipa-survey .iv-note{font-size:18px;line-height:1.7;color:#0f2a3a;background:#f9c74f;border:1.5px solid #0f2a3a;border-radius:14px;padding:10px 16px;margin-top:16px;display:inline-block}
+/* Fakir Fashions programme beside the survey (23 Dec 2026) */
+.iv-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.iv-row{grid-template-columns:1fr}}
+.iv-prog{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:12px;font-family:var(--sans)}
+.iv-prog .ao-pill-dark{align-self:flex-start;background:#f9c74f;color:#0f2a3a;border:1.5px solid #0f2a3a}
+.iv-prog h3{margin:0;font-size:clamp(22px,2.2vw,28px);line-height:1.25;color:#0f2a3a}
+.iv-prog-sub{margin:0;font-size:16px;line-height:1.6;color:#2b4250}
+.iv-prog-sub b{color:#0f2a3a}
+.iv-prog-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.iv-prog-list li{border:1.5px solid #0f2a3a;border-radius:16px;padding:10px 14px;background:#fffbea}
+.iv-prog-list li:nth-child(even){background:#eef8f3}
+.iv-prog-list .ps{display:block;font-weight:800;font-size:16px;color:#0f2a3a}
+.iv-prog-list .pp{display:block;font-size:14.5px;line-height:1.55;color:#2b4250;margin-top:3px}
+.iv-prog-list .pp i{font-style:normal;font-weight:700;color:#0f9455}
+.iv-prog-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.iv-dl{display:inline-block;text-decoration:none;font-weight:800;font-size:15.5px;border:2px solid #0f2a3a;border-radius:999px;padding:9px 18px;background:#0f2a3a;color:#fff}
+.iv-dl:hover{background:#24465c}
+.iv-dl.iv-dl-alt{background:#f9c74f;color:#0f2a3a}
+.iv-dl.iv-dl-alt:hover{background:#f2a600}
+.iv-prog-foot{margin:0;font-size:13.5px;color:#4f5b6e}
 .iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
 .iv-frame p{margin:0;padding:24px;font-size:16px;color:#2b4250;text-align:center}
 .iv-frame iframe{display:block;width:100%;height:min(80vh,760px);border:0}
@@ -6200,10 +6220,38 @@ function toggleAIPASurveyForm(){
   } else box.setAttribute('hidden','');
   const t = document.getElementById('iv-form-toggle'); if(t) t.textContent = open ? 'Hide the form' : 'Answer through the Google Form';
 }
+// Fakir Fashions Limited programme: 6 x 2h regrouped into 4 x 3h (two 90-minute parts, 30-minute break), 23 Dec 2026.
+const FAKIR_PROGRAMME = {
+  pdf: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pdf",
+  pptx: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pptx",
+  sessions: [
+    ["Core habits and everyday writing","Getting started and core habits","Everyday office writing"],
+    ["Reusable outputs, numbers and files","Prompt library, reports and your sheets","Files, plans and Claude Projects"],
+    ["DIG+8 and your team assistant","DIG+8 structured prompting","From workflow to team assistant"],
+    ["Apps and automation","Apps with Claude artifacts and Claude Code","Automating regular operations"]
+  ]
+};
+function fakirProgrammeCard(){
+  const P = FAKIR_PROGRAMME;
+  return `<section class="iv-prog" id="fakir-programme">
+        <span class="ao-pill ao-pill-dark">The programme</span>
+        <h3>AI at Work: 10 Commercial Workflows, Live with AI</h3>
+        <p class="iv-prog-sub"><b>4 sessions × 3 hours.</b> Each session is a 90-minute part, a 30-minute break, then a second 90-minute part. Project work on participants' own tasks follows every session.</p>
+        <ol class="iv-prog-list">
+          ${P.sessions.map((x,i)=>`<li><span class="ps">Session ${i+1} · ${x[0]}</span><span class="pp"><i>Part A</i> ${x[1]} · <i>Part B</i> ${x[2]}</span></li>`).join('')}
+        </ol>
+        <div class="iv-prog-acts">
+          <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme (PDF)</a>
+          <a class="iv-dl iv-dl-alt" href="${P.pptx}" download>Download the slides (PPT)</a>
+        </div>
+        <p class="iv-prog-foot">Astha IT &amp; Ulka Ventures · Program Directors: Rezwan Al Islam and Hadi Bhuiyan</p>
+      </section>`;
+}
 function pageAIPASurvey(){
   return `
     <h2 class="section-title iv-title iv-title-en">AIPA Survey<span>Fakir Fashions Limited</span></h2>
     <div class="iv">
+      <div class="iv-row">
       <section class="iv-card">
         <span class="ao-pill ao-pill-dark">Before you start</span>
         <ol class="iv-steps">
@@ -6219,6 +6267,8 @@ function pageAIPASurvey(){
         <p class="iv-note">If the window does not open, press the button again or allow pop-ups in your browser.</p>
         <p class="iv-alt">If you are unable to talk with the avatar, you can answer through the Google Form instead. <button type="button" class="iv-form-btn" id="iv-form-toggle" onclick="toggleAIPASurveyForm()">Answer through the Google Form</button></p>
       </section>
+      ${fakirProgrammeCard()}
+      </div>
       <div class="iv-frame iv-form" id="iv-form" hidden></div>
     </div>`;
 }
