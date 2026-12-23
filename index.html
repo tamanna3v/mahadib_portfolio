@@ -77,7 +77,7 @@
         {
           "@type": "Question",
           "name": "What is the AI Proficiency Accelerator (AIPA)?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AIPA is a 12-session corporate AI training program in three 4-session tiers by BuildNation that builds hands-on AI capability from foundations to agentic automation. It has trained 350+ senior executives across 9 corporate organizations in Bangladesh — including Ispahani, Beximco Pharma, Nuvista Pharma and Japan Solar — with participants achieving up to 40% productivity gains."}
+          "acceptedAnswer": {"@type": "Answer", "text": "AIPA is a 12-session corporate AI training program in three 4-session tiers by BuildNation that builds hands-on AI capability from foundations to agentic automation. It has trained 350+ senior executives across 9 corporate organizations in Bangladesh — including Ispahani, Beximco Pharma, Synovia Pharma, Nuvista Pharma and Japan Solar — with participants achieving up to 40% productivity gains."}
         },
         {
           "@type": "Question",
@@ -2704,7 +2704,11 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .apc-head b{font-family:var(--sans);font-size:20px;font-weight:700;color:#0f2a3a}
 .apc-head span{font-size:12.5px;color:var(--muted)}
 .apc-list{display:flex;flex-wrap:wrap;gap:8px}
-.apc-chip{font-family:var(--sans);font-size:13px;font-weight:500;color:#0f2a3a;background:var(--green-soft);border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:6px 12px;line-height:1.3}
+.apc-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-family:var(--sans);font-size:13px;font-weight:500;color:#0f2a3a;background:var(--green-soft);border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:6px 12px;line-height:1.3}
+.apc-chip.has-logo{padding:4px 12px 4px 4px}
+.apc-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:28px;max-width:84px;padding:3px 6px;background:#fff;border:1px solid rgba(15,42,58,.12);border-radius:999px;overflow:hidden}
+.apc-logo img{display:block;height:100%;width:auto;max-width:72px;object-fit:contain}
+.apc-name{min-width:0}
 /* ── EVENTS page · poster theme (cream, navy, green, yellow; rounded, tilted cards) ── */
 #pg-events{--ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
   font-family:"Hind Siliguri",var(--sans)}
@@ -3437,7 +3441,7 @@ const EVENTS = [
   {type:"LinkedIn Post",title:"AI-PA Completion — Beximco Pharmaceuticals PLC Senior Management",date:"Feb 2025",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"We are proud to announce the successful completion of all six sessions of the AI-PA Training Program for Beximco Pharmaceuticals PLC's Senior Management. Led by expert facilitators Hadi Bhuiyan and Munaf Mojib Chowdhury, the program enabled senior leaders to gain practical, strategic insights into AI-driven decision-making and real-world applications within the pharmaceutical landscape. At BuildNation, we continue to serve as the Bridge to a Brighter Tomorrow by empowering organizations with future-ready capabilities.",tags:["BuildNation","AIPA","BeximcoPharma","SeniorLeadership","AIinPharma","DIG8Framework"],img:"assets/events/beximco-aipa.jpg",url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"Panel / Speaker",title:"Microsoft for Startups Founders Hub — Bangladesh Launch",date:"August 12, 2022",org:"Microsoft Bangladesh",location:"Dhaka, Bangladesh",desc:"Joined as Co-founder & Lead of CommEngine on a panel discussing AI startup ecosystems, enterprise B2B SaaS, and the role of Microsoft Founders Hub in empowering Bangladeshi tech entrepreneurs. The event launched $300,000+ in benefits for startups.",tags:["Microsoft","Startups","AI","SaaS"],url:"https://news.microsoft.com/apac/2022/08/12/microsoft-for-startups-founders-hub-to-harness-the-power-of-startups-in-bangladesh/",btnLabel:"Read Story →"},
   {type:"Policy",title:"National Blockchain Policy Forum",date:"2021–2022",org:"Government of Bangladesh",location:"Dhaka, Bangladesh",desc:"Contributed as a subject matter expert to Bangladesh's National Blockchain Policy Forum and SME Digitization Policy, helping shape the country's 4IR digital infrastructure roadmap. Also contributed to the Consumer Protection Digital System for BSTI.",tags:["Blockchain","Policy","4IR","Government"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
-  {type:"Program Launch",title:"AI-Proficiency Accelerator (AI-PA) — Corporate Cohort",date:"2023 – Dec 2025",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"Led the AI-PA program across 9 corporate organizations — including Ispahani, Beximco Pharma, Nuvista Pharma, Japan Solar and more — training 350+ senior executives. Participants achieved up to 40% productivity gains.",tags:["AI Training","Corporate","Leadership","BuildNation"],url:"https://buildnation.com.bd/aipa/",btnLabel:"Learn More →"},
+  {type:"Program Launch",title:"AI-Proficiency Accelerator (AI-PA) — Corporate Cohort",date:"2023 – Dec 2025",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"Led the AI-PA program across 9 corporate organizations — including Ispahani, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Japan Solar and more — training 350+ senior executives. Participants achieved up to 40% productivity gains.",tags:["AI Training","Corporate","Leadership","BuildNation"],url:"https://buildnation.com.bd/aipa/",btnLabel:"Learn More →"},
   {type:"Certification",title:"CxO Conclave — IBA, University of Dhaka",date:"2024",org:"IBA – University of Dhaka",location:"Dhaka, Bangladesh",desc:"Completed the CxO Conclave executive leadership certification — a prestigious program for C-suite executives covering advanced strategy, digital leadership, and organizational transformation.",tags:["Leadership","Executive","Certification","IBA-DU"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"Award Ceremony",title:"BASIS National ICT Award — CommEngine",date:"2019",org:"BASIS Bangladesh",location:"Dhaka, Bangladesh",desc:"CommEngine was recognized with Bangladesh's most prestigious tech innovation award. BASIS President Syed Almas Kabir and Microsoft Bangladesh's MD Sonia Bashir Kabir attended as special guests.",tags:["Award","CommEngine","SaaS","Innovation"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"Social Initiative",title:"Amra Khati Gorib — Youth Volunteer Platform",date:"2009 – Present",org:"Amra Khati Gorib (আমরা খাঁটি গরিব)",location:"Bangladesh (Nationwide)",desc:"A prominent youth-driven Facebook volunteer organization founded Nov 27, 2009. Signature project: annual Mango Festival for Street Children distributing thousands of kg of mangoes across 6 divisions. Provided winter clothing to 15,000+ individuals. Crowdfunded crisis relief with full transparency. Collaborated with Aparajeyo Bangla, Bidyanondo, and renowned singer Kanak Chapa.",tags:["SocialWelfare","StreetChildren","YouthVolunteer","Bangladesh"],url:"https://www.youtube.com/watch?v=yUeT6DYKZy8&t=10s",btnLabel:"Watch Video →"},
@@ -3497,7 +3501,7 @@ const CONSULTING = [
     desc:"Executive AI strategy and roadmapping engagements — helping leadership teams move from broad AI interest to a defensible, phased implementation roadmap grounded in real, sector-specific use cases.",
     clients:[
       {name:"Dhaka Bank PLC",sector:"Financial Services"},
-      {name:"Beximco Pharma",sector:"Pharmaceuticals"},
+      {name:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",sector:"Pharmaceuticals"},
       {name:"Ispahani Group",sector:"Conglomerate"},
       {name:"Rahimafrooz Group",sector:"Conglomerate"},
       {name:"AI Strategy Accelerator — Dhaka Ice Cream Industries Limited",sector:"FMCG · Polar",link:"management-aisa"}
@@ -3569,9 +3573,9 @@ const PROFILE_PDF = "assets/hadi-bhuiyan-ai-transformation-proposal-2026.pdf";
 
 const PF_GLANCE = [
   {n:"01", stat:"350+", unit:"Senior managers joined", title:"Digital and AI transformation experience", items:[
-    "<b>AI strategy</b> through the AI Strategy Accelerator for Dhaka Bank, Beximco Pharma Group and Polar, with Mahtab Uddin Ahmed and Munaf Mojib Chowdhury",
+    "<b>AI strategy</b> through the AI Strategy Accelerator for Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma and Polar, with Mahtab Uddin Ahmed and Munaf Mojib Chowdhury",
     "<b>AI Proficiency Accelerator:</b> 16 cohorts run; <b>350+ senior management</b> joined, up to ManCom",
-    "Dhaka Bank, Beximco Pharma Group, Japan Solartech, Ispahani, NBR, DGHS and the National Cyber Security Agency (NCSA)",
+    "Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Japan Solartech, Ispahani, NBR, DGHS and the National Cyber Security Agency (NCSA)",
     "<b>ICMAB:</b> curriculum programme “Transforming Accounts &amp; Finance with AI”"]},
   {n:"02", stat:"8", unit:"Quarters", title:"Business first: an 8-quarter transformation roadmap", items:[
     "Start with small, safe wins","Fix the process before adding AI","People make the final call",
@@ -3617,7 +3621,7 @@ const PF_RECOGNITION = [
 
 const PF_CUSTOMERS = {
   stats:[["20+","years in digital &amp; AI transformation"],["350+","senior managers &amp; CxOs trained · 16 cohorts"],["1,200+","enterprise use cases built by alumni"],["4","industries with AI strategy roadmaps"]],
-  aipa:["Ispahani","Dhaka Bank","Beximco Pharma Group","Japan Solartech","ICMAB"],
+  aipa:["Ispahani","Dhaka Bank","Beximco Pharma","Synovia Pharma","Nuvista Pharma","Japan Solartech","ICMAB"],
   integrated:["BSRM","Rahimafrooz","Nitol Niloy"],
   public:["Prime Minister's Office","NCSA","NBR","DGHS","Grameen Danone","AI for Teachers"]
 };
@@ -3657,7 +3661,7 @@ const PF_CV = [
     "Built BI &amp; CRM from scratch; raised seed funding from employer Robi Axiata (2018) and built the business, product and engineering teams. Repositioned from 2023 as product, BI &amp; AI consulting, serving Singer, Transcom, Suzuki, Walton, Danone, Asiatic and others.",
     "Launched CommEngine.xyz, a B2B SocialCRM and BI SaaS for electronics, automotive, e-commerce and FinTech brands — 20M+ customer profiles; built Zachai, a blockchain-based product-authentication platform (Retail Innovation Award 2021).",
     "Lead product for EasyFlow, an AI-Core inference platform that turns business workflows into deployable AI agents — LLM inference routing, RAG over enterprise data, the no-code flow builder EasyDO, and the “Recruit AI” manager and Learning Agent.",
-    "Founded and led AIPA (AI Proficiency Accelerator): AI upskilling for 350+ senior managers, directors and CxOs across 16+ cohorts — Dhaka Bank, Ispahani, ICMAB, Japan Solartech, Beximco Pharma group, Polar, BSRM and more; public-sector cohorts (Prime Minister's Office, NBR, NCSA, DGHS) under the World Bank EDGE project.",
+    "Founded and led AIPA (AI Proficiency Accelerator): AI upskilling for 350+ senior managers, directors and CxOs across 16+ cohorts — Dhaka Bank, Ispahani, ICMAB, Japan Solartech, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Polar, BSRM and more; public-sector cohorts (Prime Minister's Office, NBR, NCSA, DGHS) under the World Bank EDGE project.",
     "AI strategy consultation and transformation roadmaps across four industries — banking, pharma, FMCG and distribution: Polar Ice Cream, Rahimafrooz Group, Beximco Pharma/Synovia/Nuvista and Ispahani Group; public-sector engagements with the National Cyber Security Agency, NBR and the Prime Minister's Office."]},
   {role:"Consultant CPO — BuildNation Limited &amp; BuildCon Consultancies Limited", when:"Aug 2022 – Present", pts:[
     "Designed, built and delivered an AI-augmented Learning Management Solution (BuildNation LMS) and an HR-tech dashboard (organisation-wide, real-time KPI marker for performance governance).",
@@ -3744,7 +3748,7 @@ function pageProfile(){
         <p>Executive AI strategy and roadmapping — helping leadership teams move from broad AI interest to a defensible, phased implementation roadmap grounded in real, sector-specific use cases. Currently advising a bank, a large pharma group and a conglomerate.</p>
         <div class="pf-clients">
           <span><b>Dhaka Bank PLC</b>Financial services</span>
-          <span><b>Beximco Pharma Group</b>Pharmaceuticals</span>
+          <span><b>Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma</b>Pharmaceuticals</span>
           <span><b>Ispahani Group</b>Conglomerate</span>
           <span><b>BuildNation Limited</b>Consulting &amp; training</span>
         </div>
@@ -4688,10 +4692,30 @@ function aiaccClients(mint){
 }
 
 // AIPA page clients (23 Dec 2026): grouped under the programme each organisation took, in small boxes.
+// Logos (assets/logos/clients) come from the AIPA brochure, Drive brand files or the organisation's own site; no logo = name only.
+const APC_LOGO = "assets/logos/clients/";
 const AIPA_CLIENT_GROUPS = [
-  {prog:"AISA", full:"AI Strategy Accelerator", items:["Beximco Pharma","Dhaka Icecream Industries (Polar)","Dhaka Bank Limited","Rahimafrooz","Ispahani Group","LafargeHolcim"]},
-  {prog:"AIPA", full:"AI Proficiency Accelerator", items:["Beximco Pharma (multiple cohorts)","Dhaka Bank (multiple cohorts)","Japan Solartech","Ispahani Group","ABC Real Estate","ICMAB"]},
-  {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:["ABC Real Estate","Grameen Danone","Rethinking Leadership 5 (Banking)","Rethinking Leadership 6 (Insurance)","Nitol Niloy","BSRM"]}
+  {prog:"AISA", full:"AI Strategy Accelerator", items:[
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logo:"beximco-pharma.png"},
+    {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
+    {n:"Dhaka Bank Limited",logo:"dhaka-bank.png"},
+    {n:"Rahimafrooz",logo:"rahimafrooz.png"},
+    {n:"Ispahani Group",logo:"ispahani.png"},
+    {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
+  {prog:"AIPA", full:"AI Proficiency Accelerator", items:[
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logo:"beximco-pharma.png"},
+    {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
+    {n:"Japan Solartech",logo:"japan-solartech.png"},
+    {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
+    {n:"ABC Real Estate"},
+    {n:"ICMAB",logo:"icmab.png"}]},
+  {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:[
+    {n:"ABC Real Estate"},
+    {n:"Grameen Danone",logo:"grameen-danone.png"},
+    {n:"Rethinking Leadership 5 (Banking)"},
+    {n:"Rethinking Leadership 6 (Insurance)"},
+    {n:"Nitol Niloy",logo:"nitol-niloy.png"},
+    {n:"BSRM",logo:"bsrm.png"}]}
 ];
 function aipaClientsByProgramme(){
   return `
@@ -4705,7 +4729,7 @@ function aipaClientsByProgramme(){
         ${AIPA_CLIENT_GROUPS.map(g=>`
         <div class="apc-col">
           <div class="apc-head"><b>${g.prog}</b><span>${g.full}</span></div>
-          <div class="apc-list">${g.items.map(n=>`<span class="apc-chip">${n}</span>`).join('')}</div>
+          <div class="apc-list">${g.items.map(c=>`<span class="apc-chip${c.logo?' has-logo':''}">${c.logo?`<span class="apc-logo"><img src="${APC_LOGO}${c.logo}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="apc-name">${c.n}</span></span>`).join('')}</div>
         </div>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:18px">
@@ -8435,9 +8459,9 @@ const PAGE_META = {
   'ai-inference':{t:"Enterprise AI & CoWork Consultation — FutureMind AI Group",d:"A two-day Enterprise AI & CoWork Implementation Stack consultation: inference infrastructure, RAG, workflow sandboxing, no-code launcher and a scope-cost-roadmap document."},
   easyflow:{t:"EasyFlow — AI-Guided Presentation, Training & Assessment | FutureMind AI",d:"EasyFlow turns scattered slides, docs, videos, quizzes and submissions into one synchronized flow with a 1:1 AI-Agent — self-paced courses, live training and AI assessment at scale. The full FutureMind pitch, slide by slide."},
   events:{t:"Events and News — Hadi Bhuiyan",d:"Events, milestones and news — key appearances, program launches, awards, social initiatives and press coverage, from Microsoft panels to the AI-PA corporate cohorts."},
-  'consulting-research':{t:"Consulting & Research — Hadi Bhuiyan",d:"Advisory engagements across digital banking (UCB), Tier-IV data-center feasibility, enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Polar), plus IEEE publications and national policy contributions (Blockchain, SME digitization, consumer protection)."},
+  'consulting-research':{t:"Consulting & Research — Hadi Bhuiyan",d:"Advisory engagements across digital banking (UCB), Tier-IV data-center feasibility, enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Polar), plus IEEE publications and national policy contributions (Blockchain, SME digitization, consumer protection)."},
   research:{t:"Research & Writings — Hadi Bhuiyan",d:"IEEE publications, national policy contributions (Blockchain, SME digitization, consumer protection) and academic reviewing."},
-  consulting:{t:"Consulting — Hadi Bhuiyan",d:"Advisory engagements: enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Ispahani, Rahimafrooz, Polar), digital banking (UCB), Tier-IV data-center feasibility, KPI/SLA optimization (LafargeHolcim) and BSTI 4IR innovation design."},
+  consulting:{t:"Consulting — Hadi Bhuiyan",d:"Advisory engagements: enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Ispahani, Rahimafrooz, Polar), digital banking (UCB), Tier-IV data-center feasibility, KPI/SLA optimization (LafargeHolcim) and BSTI 4IR innovation design."},
   certifications:{t:"Certifications — Hadi Bhuiyan",d:"PMP Trained, ITIL v4, BABOK, CxO Conclave (IBA-DU), Microsoft for Startups Founders Fellow and more."},
   recognition:{t:"Recognition — Hadi Bhuiyan",d:"Awards and recognition including the BASIS National ICT Award and Retail Digital Innovation Award."},
   experience:{t:"Experience — Hadi Bhuiyan",d:"20+ years across Nokia Siemens Networks, Huawei, Robi Axiata, Premier University, CommEngine and BuildNation."},
