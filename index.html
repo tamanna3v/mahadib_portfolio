@@ -4775,6 +4775,99 @@ function aipaOptionsHTML(){
     </div>
   </section>`;
 }
+// AIPA facilitators (23 Dec 2026): three programme teams in CPD-brochure style (navy · teal · amber).
+const AIACC_FACILITATORS = [
+  {key:"aisa",num:"01",tag:"AISA",name:"AI Strategy Accelerator",sub:"Leadership direction and AI strategy",accent:"#0d8c8a",soft:"#e3f4f3",
+   people:[
+     {init:"MA",name:"Mahtab Uddin Ahmed",role:"Strategy Lead",lines:["Founder, BuildCon Consultancies Limited","20+ years in strategic and finance transformation","Thought leadership: Embracing AI · Rethinking Leadership"]},
+     {init:"MC",name:"Munaf Mojib Chowdhury",role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC","Ex-Head of Meta Advertising Business in Bangladesh for an Official Meta ASP"],li:"linkedin.com/in/munafchowdhury"}
+   ]},
+  {key:"aipa",num:"02",tag:"AIPA",name:"AI Proficiency Accelerator",sub:"Hands-on AI capability for the workforce",accent:"#f5a623",soft:"#fdf1dc",
+   people:[
+     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Program Director &amp; Core Facilitator",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata"],li:"linkedin.com/in/mahadib"},
+     {init:"RI",name:"Rezwan Al Islam",role:"Program Director",lines:["Program Director, AI at Work corporate programme","Former Enterprise Business, Robi Axiata"],li:"linkedin.com/in/rezwanai"},
+     {init:"MC",name:"Munaf Mojib Chowdhury",role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC"],li:"linkedin.com/in/munafchowdhury"},
+     {init:"SH",name:"Sakif Amzad Al Haque",role:"Facilitator",lines:["Sr. Deputy Manager, Brand &amp; Digital Media, MUMUSO Bangladesh","Former PRAN-RFL Group, Shukhee, The Daily Star","3× Bangladesh Brand Forum Awards · Author, “The Productive Marketer”"],li:"linkedin.com/in/sakifamzadalhaque"},
+     {init:"TI",name:"Talemul Islam",role:"Facilitator",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"}
+   ]},
+  {key:"inf",num:"03",tag:"AI INFERENCE &amp; AGENTIC",name:"AI Inference &amp; Agentic",sub:"Private AI stacks, agents and integration",accent:"#16365a",soft:"#e6edf6",
+   people:[
+     {init:"MA",name:"Maksud Alam",role:"Facilitator",lines:["Co-Founder, XpertSolvers Inc (SaaS &amp; enterprise AI building)","Co-Founder &amp; CTO, CommEngine &amp; Zachai","19+ years in digital transformation, blockchain and AI"],li:"linkedin.com/in/maksudalam"},
+     {init:"KT",name:"Kanij Fatema Tamanna",role:"Software Solution Architect",lines:["ImpactEngine","CommEngine Limited"],li:"linkedin.com/in/kftamanna"},
+     {init:"DS",name:"Debabrata Sarkar",role:"Infrastructure Specialist",lines:["Former infrastructure expert at a2i and MySh"],li:"linkedin.com/in/debabrata-sarkar"},
+     {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:["FactoryNext"],li:"linkedin.com/in/insan-arafat-jamil"},
+     {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:["PhD, Marshall University","Founder, Ruhul Engineering"],li:"linkedin.com/in/ameenruhul"}
+   ]}
+];
+function aipaFacilitatorsHTML(){
+  const total = new Set(AIACC_FACILITATORS.flatMap(g=>g.people.map(p=>p.name))).size;
+  const card = (p,g)=>`
+        <div class="fac-card" style="--fa:${g.accent};--fs:${g.soft}">
+          <div class="fac-av">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:p.init}</div>
+          <div style="min-width:0">
+            <div class="fac-name">${p.name}</div>
+            <span class="fac-role">${p.role}</span>
+            <ul class="fac-lines">${p.lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+            ${p.li?`<a class="fac-li" href="https://${p.li}" target="_blank" rel="noopener">${p.li} ↗</a>`:''}
+          </div>
+        </div>`;
+  return `
+  <style>
+  .fac{background:#0f2440;color:#fff;padding:clamp(56px,8vw,90px) 0;position:relative;overflow:hidden}
+  .fac::before{content:"";position:absolute;inset:0 0 auto auto;width:44%;height:100%;background:#163458;clip-path:polygon(30% 0,100% 0,100% 100%,62% 100%);pointer-events:none}
+  .fac::after{content:"";position:absolute;top:0;right:0;width:22%;height:46%;background:#0d8c8a;clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
+  .fac-in{position:relative;z-index:1;width:min(1240px,calc(100% - 40px));margin:0 auto}
+  .fac-pill{display:inline-block;background:#f5a623;color:#0f2440;font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:7px 16px}
+  .fac-eyebrow{display:inline-block;margin-left:12px;color:#98ded9;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .bnx .fac h2.fac-title{color:#fff!important;font-family:var(--sans)!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.05!important;font-size:clamp(32px,4.4vw,58px)!important;margin:20px 0 0;max-width:18ch}
+  .fac-title em{font-style:normal;color:#f5a623}
+  .fac-sub{color:#d6e2f0;font-size:17px;line-height:1.6;max-width:680px;margin:16px 0 0}
+  .fac-stats{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+  .fac-stat{background:#fff;color:#0f2440;border-radius:18px;padding:12px 18px 12px 16px;border-left:8px solid var(--c);min-width:150px}
+  .fac-stat b{display:block;font-family:var(--sans);font-weight:800;font-size:26px;line-height:1.1}
+  .fac-stat span{font-size:13px;color:#5c6876}
+  .fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-top:clamp(34px,4vw,46px);align-items:start}
+  .fac-col{background:#f8fafc;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .fac-head{background:var(--fa);color:#fff;padding:20px 22px 18px;position:relative;overflow:hidden}
+  .fac-head small{display:block;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.08em;opacity:.92}
+  .fac-head strong{display:block;font-family:var(--sans);font-weight:800;font-size:22px;line-height:1.15;margin-top:6px;max-width:15ch}
+  .fac-head p{margin:6px 0 0;font-size:13.5px;line-height:1.45;opacity:.9;max-width:24ch}
+  .fac-num{position:absolute;right:12px;top:-6px;font-family:var(--sans);font-weight:900;font-size:92px;line-height:1;color:rgba(255,255,255,.18);letter-spacing:-.04em}
+  .fac-col[data-k="aipa"] .fac-head{color:#0f2440}
+  .fac-col[data-k="aipa"] .fac-num{color:rgba(15,36,64,.14)}
+  .fac-list{display:grid;gap:12px;padding:16px}
+  .fac-card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border:1px solid #d6dee8;border-left:6px solid var(--fa);border-radius:16px;padding:14px 14px 14px 12px;color:#1c2430}
+  .fac-av{width:54px;height:54px;border-radius:50%;background:var(--fs);color:var(--fa);display:grid;place-items:center;font-family:var(--sans);font-weight:800;font-size:18px;overflow:hidden;border:2px solid var(--fa)}
+  .fac-col[data-k="aipa"] .fac-av{color:#9a5d00}
+  .fac-av img{width:100%;height:100%;object-fit:cover;display:block}
+  .fac-name{font-family:var(--sans);font-weight:800;font-size:16.5px;line-height:1.25;color:#0f2440}
+  .fac-role{display:inline-block;margin-top:5px;background:var(--fs);color:#0f2440;border-radius:999px;padding:3px 10px;font-family:var(--sans);font-weight:600;font-size:11.5px}
+  .fac-lines{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+  .fac-lines li{font-size:13px;line-height:1.45;color:#4b5563;padding-left:12px;position:relative}
+  .fac-lines li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--fa)}
+  .fac-li{display:inline-block;margin-top:8px;font-family:var(--sans);font-weight:600;font-size:12px;color:#0d6f6d!important}
+  .fac-li:hover{text-decoration:underline!important}
+  .fac-note{margin:22px 0 0;color:#a9bbd0;font-size:13px}
+  </style>
+  <section class="fac" id="aipa-facilitators">
+    <div class="fac-in">
+      <span class="fac-pill">FACILITATORS</span><span class="fac-eyebrow">AI Accelerator · Programme teams</span>
+      <h2 class="fac-title">The people behind <em>every session</em></h2>
+      <p class="fac-sub">Three programme teams: strategy for leadership, proficiency for the workforce, and inference &amp; agentic systems for organisations building their own AI.</p>
+      <div class="fac-stats">
+        ${AIACC_FACILITATORS.map(g=>`<div class="fac-stat" style="--c:${g.accent}"><b>${g.people.length}</b><span>${g.tag==="AI INFERENCE &amp; AGENTIC"?"AI Inference &amp; Agentic":g.tag} facilitators</span></div>`).join('')}
+        <div class="fac-stat" style="--c:#98ded9"><b>${total}</b><span>Practitioners in total</span></div>
+      </div>
+      <div class="fac-grid">
+        ${AIACC_FACILITATORS.map(g=>`
+        <div class="fac-col" data-k="${g.key}" style="--fa:${g.accent};--fs:${g.soft}">
+          <div class="fac-head"><span class="fac-num">${g.num}</span><small>${g.tag}</small><strong>${g.name}</strong><p>${g.sub}</p></div>
+          <div class="fac-list">${g.people.map(p=>card(p,g)).join('')}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
 function pageAIPA(){
   return `
 <div class="bnx">
@@ -4897,6 +4990,7 @@ ${aipaClientsByProgramme()}
   </section>
 
 ${aiaccDirector(!true)}
+${aipaFacilitatorsHTML()}
   <section style="padding:clamp(56px,8vw,86px) 0;background:var(--green-tint);border-top:1px solid rgba(28,32,43,.12);border-bottom:1px solid rgba(28,32,43,.12)">
     <div style="width:min(1240px,calc(100% - 40px));margin:0 auto">
       <div style="max-width:1040px;margin:0 auto clamp(30px,4vw,38px);text-align:center">
