@@ -2590,6 +2590,38 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 @media (max-width:760px){.gx .ec-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.gx-grid{grid-template-columns:1fr}.gx-card,.gx-card:nth-child(even){transform:none}.gx .ga-jump{position:static}}
 @media (prefers-reduced-motion:reduce){.gx-card{transition:none}}
+/* AIPA tab: format options and AI for Work (poster style) */
+.ao{padding:clamp(28px,4vw,48px) 0}
+.ao-wrap{width:min(1240px,calc(100% - 40px));margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.ao-head{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.ao-head h2{margin:0;font-family:var(--sans)!important;font-weight:700;font-size:clamp(24px,2.4vw,34px);color:#0f2a3a;letter-spacing:-.01em}
+.ao-pill{display:inline-flex;align-items:center;border:1.5px solid #0f2a3a;border-radius:999px;padding:4px 12px;background:#fff;font-family:var(--sans);font-size:12.5px;font-weight:600;color:#0f2a3a;line-height:1.3}
+.ao-pill-dark{background:#0f2a3a;color:#fff;font-size:13.5px;padding:6px 14px}
+.ao-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ao-card{display:flex;flex-direction:column;gap:10px;border:2.5px solid #0f2a3a;border-radius:24px;padding:20px 22px 22px;min-width:0}
+.ao-card:nth-child(1){transform:rotate(-.5deg)}.ao-card:nth-child(3){transform:rotate(.5deg)}
+.ao-mint{background:#d8f1e3}.ao-yellow{background:#f9c74f}.ao-sky{background:#dbeafa}
+.ao-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ao-tag{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:#0f2a3a}
+.ao-big{font-family:var(--sans);font-weight:800;font-size:28px;line-height:1;color:#0f9455}
+.ao-yellow .ao-big{color:#0f2a3a}
+.ao-card h3{margin:0;font-family:var(--sans)!important;font-weight:700;font-size:21px;color:#0f2a3a}
+.ao-card p{margin:0;font-family:var(--sans);font-size:15.5px;line-height:1.6;color:#2b4250}
+.ao-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.ao-go{align-self:flex-start;font-family:var(--sans);font-weight:700;font-size:14px;color:#0f2a3a!important;border-bottom:2px solid #0f2a3a;text-decoration:none}
+.ao-card h3 span{display:block;font-size:14.5px;font-weight:600;color:#0f6b40;margin-top:3px}
+.ao-yellow h3 span{color:#3a3000}
+.ao-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ao-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:rgba(255,255,255,.72);border:1.5px solid #0f2a3a;border-radius:14px;padding:9px 12px;margin:0!important}
+.ao-n{font-family:var(--sans);font-weight:800;font-size:16px;color:#0f9455;line-height:1.4}
+.ao-yellow .ao-n{color:#0f2a3a}
+.ao-list b{display:block;font-family:var(--sans);font-size:15px;font-weight:700;color:#0f2a3a;line-height:1.35}
+.ao-list small{display:block;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:#2b4250}
+.ao-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:2px solid #0f2a3a;border-radius:20px;padding:14px 18px;font-family:var(--sans);font-size:15px;line-height:1.6;color:#2b4250}
+.ao-strip .ao-pill-dark{margin-right:10px}
+.ao-strip b{color:#0f2a3a}
+.ao-links{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:900px){.ao-grid{grid-template-columns:1fr}.ao-card,.ao-card:nth-child(3){transform:none}}
 /* ── EVENTS page · poster theme (cream, navy, green, yellow; rounded, tilted cards) ── */
 #pg-events{--ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
   font-family:"Hind Siliguri",var(--sans)}
@@ -3072,8 +3104,8 @@ const NAV = [
     {text:"Swaccho",id:"product-swaccho"}
   ]},
   {text:"AI Accelerator",id:"aipa",subtabs:[
-    {text:"AI Briefing Session (AIBS)",id:"aibs"},
-    {text:"AIPA Session Plan",id:"aipa-session-plan"},
+    // AIBS and the AIPA session plan now sit inside the AIPA tab (23 Dec 2026).
+    {text:"AI Proficiency Accelerator (AIPA)",id:"aipa",also:["aibs","aipa-session-plan","programs"]},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
     {text:"Government Officials · World Bank–EDGE AI Proficiency Accelerator",id:"gov-aipa"}
@@ -4596,6 +4628,46 @@ function aiaccDirector(mint){
   </section>`;
 }
 
+// AIPA tab (23 Dec 2026): AIPA as three 4-session tiers side by side, plus the one-day AIBS as an entry point.
+const AIPA_TIERS = [
+  {tone:"mint",tag:"TIER 1",range:"Sessions 1–4",title:"AI for Work",sub:"Very basic, for a general audience: AI used safely and well in everyday work.",
+   sessions:[["AI basics, used safely","AI as a new junior colleague; why answers vary; what never goes into a public AI tool"],
+             ["Asking clearly","Direction, input and expected result (DIG+8 basics); checking every answer"],
+             ["Projects, memory and instructions","Own documents in one place; standing instructions so nothing is repeated"],
+             ["A first tool without code","A small app or sheet built by describing the need in plain words"]]},
+  {tone:"yellow",tag:"TIER 2",range:"Sessions 5–8",title:"AI Proficiency",note:"Generative to Agentic",sub:"From answering questions to doing work: AI that uses skills, tools and steps.",
+   sessions:[["Skills","Reusable know-how packaged so the same task is done the same way"],
+             ["Connectors and plugins","AI linked to mail, calendar, drive and other tools"],
+             ["Automation","Repeated work turned into low-code and no-code workflows"],
+             ["Agents","Multi-step work carried out by AI, with a person approving key steps"]]},
+  {tone:"sky",tag:"TIER 3",range:"Sessions 9–12",title:"Enterprise AIPA",note:"Organisational AI Design &amp; Preparedness",sub:"From individual skill to an organisation ready for AI.",
+   sessions:[["Use-case mapping","Where AI fits across functions, and which use cases come first"],
+             ["Data, security and governance","Privacy rules, risk, policy and safe use at scale"],
+             ["Baseline agents and knowledge","Protected, shared agents and knowledge for core tasks"],
+             ["Roadmap and readiness","Roles, adoption plan and how progress is measured"]]}
+];
+function aipaOptionsHTML(){
+  const go = (id,label)=>`<a class="ao-go" href="/${id}" onclick="showPage('${id}');return false">${label} →</a>`;
+  let n = 0;
+  return `
+  <section class="ao" id="aipa-options">
+    <div class="ao-wrap">
+      <div class="ao-head"><span class="ao-pill ao-pill-dark">AIPA · 12 sessions</span><h2>Three tiers, four sessions each</h2></div>
+      <div class="ao-grid">${AIPA_TIERS.map(t=>`
+        <article class="ao-card ao-${t.tone}">
+          <div class="ao-top"><span class="ao-tag">${t.tag}</span><span class="ao-pill">${t.range}</span></div>
+          <h3>${t.title}${t.note?`<span>(${t.note})</span>`:''}</h3>
+          <p>${t.sub}</p>
+          <ol class="ao-list">${t.sessions.map(([h,d])=>`<li><span class="ao-n">${String(++n).padStart(2,'0')}</span><div><b>${h}</b><small>${d}</small></div></li>`).join('')}</ol>
+        </article>`).join('')}
+      </div>
+      <div class="ao-strip">
+        <div><span class="ao-pill ao-pill-dark">AIBS · 1 day</span><b>Not ready for 12 sessions? Start with the AI Briefing Session:</b> a complete, practical picture of AI in a single day, 4 or 8 hours, no prerequisite.</div>
+        <div class="ao-links">${go('aibs','One-day briefing')}${go('aipa-session-plan','Detailed session plan')}</div>
+      </div>
+    </div>
+  </section>`;
+}
 function pageAIPA(){
   return `
 <div class="bnx">
@@ -4617,7 +4689,7 @@ function pageAIPA(){
           </div>
         </div>
         <div style="min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px 24px;padding-top:6px">
-          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">12-session extensive or 6-session compact</strong></div>
+          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">12 sessions in 3 tiers: AI for Work, AI Proficiency, Enterprise AIPA</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Structure</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">3 parts</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Audience</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">All employees</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Prerequisite</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">None</strong></div>
@@ -4628,6 +4700,7 @@ function pageAIPA(){
     </div>
   </div>
 
+  ${aipaOptionsHTML()}
   <section style="padding:clamp(56px,8vw,86px) 0">
     <div style="width:min(1240px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(30px,4vw,60px);align-items:start">
       <div style="min-width:0">
@@ -8221,7 +8294,7 @@ function pageFromPath(path){
 const PAGE_META = {
   about:{t:"Hadi Bhuiyan — Digital · AI · SaaS",d:"Digital, AI, Enterprise & SaaS leader in Bangladesh. Co-Founder of CommEngine, EasyDO.ai, FutureMind & BuildNation. 20+ years experience."},
   products:{t:"Products — Hadi Bhuiyan",d:"SaaS & AI products built by Hadi Bhuiyan: CommEngine SocialCRM, EasyDO.ai, EasyFlow, Madevo and more."},
-  aipa:{t:"AI Proficiency Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"AIPA is a project-based AI augmentation journey for employees — 12-session extensive or 6-session compact, in three parts: foundations, automation, and workforce & organisation. Directed by Hadi Bhuiyan."},
+  aipa:{t:"AI Proficiency Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"AIPA is a project-based AI augmentation journey for employees — 12 sessions in three 4-session tiers: AI for Work, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness), with the one-day AI Briefing Session (AIBS) as an entry point; in three parts: foundations, automation, and workforce & organisation. Directed by Hadi Bhuiyan."},
   aibs:{t:"AI Briefing Session (AIBS) — BuildNation | Hadi Bhuiyan",d:"AIBS gives people a complete, practical picture of AI in a single day — 4 or 8 hours, no prerequisite — so they can understand AI and work with it independently."},
   'aipa-session-plan':{t:"AIPA Session Plan — BuildNation | Hadi Bhuiyan", d:"The AIPA Curriculum — 12 sessions across 4 parts. A progressive journey from AI foundations to enterprise-wide impact."},
   'management-aisa':{t:"AI Strategy Accelerator (AISA) — BuildNation | Hadi Bhuiyan",d:"AISA is a leadership-level consulting engagement for CxOs, HoDs and senior management that ends in a draft AI transformation strategy and action plan leadership can own."},
@@ -8373,13 +8446,13 @@ document.addEventListener('keydown', (e)=>{
 // Sub-tabs: a nav item with `subtabs` gets a tab row under the nav instead of a dropdown.
 function subtabParent(id){
   if(id === 'lged-ai-accelerator') id = 'gov-aipa';
-  return NAV.find(n=>n.subtabs && (n.id === id || n.subtabs.some(t=>t.id === id)));
+  return NAV.find(n=>n.subtabs && (n.id === id || n.subtabs.some(t=>t.id === id || (t.also||[]).includes(id))));
 }
 function subtabsHTML(id){
   const parent = subtabParent(id === 'programs' ? 'aipa' : id);
   if(!parent) return '';
   return `<div class="subtabs" role="tablist" aria-label="${parent.text}"><div class="subtabs-inner">${
-    parent.subtabs.map(t=>`<button class="subtab${t.id === id ? ' active' : ''}" role="tab" aria-selected="${t.id === id}" data-page="${t.id}" onclick="showPage('${t.id}')">${t.text}</button>`).join('')
+    parent.subtabs.map(t=>{ const on = t.id === id || (t.also||[]).includes(id); return `<button class="subtab${on ? ' active' : ''}" role="tab" aria-selected="${on}" data-page="${t.id}" onclick="showPage('${t.id}')">${t.text}</button>`; }).join('')
   }</div></div>`;
 }
 // The sub-tab row sits right under the fixed nav, whose height changes as it wraps.
