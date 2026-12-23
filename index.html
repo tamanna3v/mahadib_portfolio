@@ -2690,6 +2690,9 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .iv-dl:hover{background:#24465c}
 .iv-dl.iv-dl-alt{background:#f9c74f;color:#0f2a3a}
 .iv-dl.iv-dl-alt:hover{background:#f2a600}
+.iv-prog.iv-prog-min{align-self:start}
+.iv-prog-min .iv-prog-acts{margin-top:0;flex-direction:column}
+.iv-prog-min .iv-dl{text-align:center;font-size:18px;padding:14px 22px}
 .iv-prog-foot{margin:0;font-size:13.5px;color:#4f5b6e}
 .iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
 .iv-frame p{margin:0;padding:24px;font-size:16px;color:#2b4250;text-align:center}
@@ -6233,18 +6236,11 @@ const FAKIR_PROGRAMME = {
 };
 function fakirProgrammeCard(){
   const P = FAKIR_PROGRAMME;
-  return `<section class="iv-prog" id="fakir-programme">
-        <span class="ao-pill ao-pill-dark">The programme</span>
-        <h3>AI at Work: 10 Commercial Workflows, Live with AI</h3>
-        <p class="iv-prog-sub"><b>4 sessions × 3 hours.</b> Each session is a 90-minute part, a 30-minute break, then a second 90-minute part. Project work on participants' own tasks follows every session.</p>
-        <ol class="iv-prog-list">
-          ${P.sessions.map((x,i)=>`<li><span class="ps">Session ${i+1} · ${x[0]}</span><span class="pp"><i>Part A</i> ${x[1]} · <i>Part B</i> ${x[2]}</span></li>`).join('')}
-        </ol>
+  return `<section class="iv-prog iv-prog-min" id="fakir-programme">
         <div class="iv-prog-acts">
-          <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme (PDF)</a>
-          <a class="iv-dl iv-dl-alt" href="${P.pptx}" download>Download the slides (PPT)</a>
+          <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme</a>
+          <a class="iv-dl iv-dl-alt" href="${P.pdf}" download="AI-at-Work-Fakir-Fashions-4-sessions.pdf">Download PDF</a>
         </div>
-        <p class="iv-prog-foot">Astha IT &amp; Ulka Ventures · Program Directors: Rezwan Al Islam and Hadi Bhuiyan · Trainers: Hadi Bhuiyan, Talemul Islam, Sakif Amzad Al Haque</p>
       </section>`;
 }
 function pageAIPASurvey(){
