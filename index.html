@@ -4734,7 +4734,7 @@ function pageAIPA(){
         </div>
         <div style="min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px 24px;padding-top:6px">
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">12 sessions in 3 tiers: AI for Work, AI Proficiency, Enterprise AIPA</strong></div>
-          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Structure</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">3 parts</strong></div>
+          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Structure</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">3 tiers × 4 sessions</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Audience</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">All employees</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Prerequisite</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">None</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Learning model</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">Teach → project → feedback → progress</strong></div>
@@ -4744,6 +4744,7 @@ function pageAIPA(){
     </div>
   </div>
 
+${aiaccClients(true)}
   ${aipaOptionsHTML()}
   <section style="padding:clamp(56px,8vw,86px) 0">
     <div style="width:min(1240px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(30px,4vw,60px);align-items:start">
@@ -4762,27 +4763,27 @@ function pageAIPA(){
     <div style="width:min(1240px,calc(100% - 40px));margin:0 auto">
       <div style="max-width:1040px;margin:0 auto clamp(30px,4vw,38px);text-align:center">
         <div style="font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--green)">The journey</div>
-        <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0;text-wrap:balance">Three parts. One progression.</h2>
-        <p style="max-width:780px;color:var(--muted);margin:18px auto 0;font-size:16.5px;line-height:1.7">The extensive format goes deeper across all three parts. The compact format covers the same overall journey at a faster pace.</p>
+        <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0;text-wrap:balance">Three tiers. One progression.</h2>
+        <p style="max-width:780px;color:var(--muted);margin:18px auto 0;font-size:16.5px;line-height:1.7">Each tier is four sessions. An organisation can take the first tier on its own and continue to the next when ready.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px">
         <div style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:24px;display:flex;flex-direction:column">
-          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Part 01 · Foundations</div>
-          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Understand AI and use it well.</h3>
-          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Build a clear foundation, learn effective ways to work with AI, and start creating practical no-code or low-code solutions.</p>
-          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Basics</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Prompting</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Data &amp; outputs</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">No-code</span></div>
+          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Tier 1 · Sessions 1–4 · AI for Work</div>
+          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Use AI safely and well in everyday work.</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Very basic, for a general audience: safe use, asking clearly, own documents and standing instructions, and a first small tool built without code.</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Safe use</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">DIG+8</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Projects &amp; memory</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">No-code</span></div>
         </div>
         <div style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:24px;display:flex;flex-direction:column">
-          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Part 02 · Automation</div>
-          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Move from assistance to automation.</h3>
-          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Explore how workflows can be automated and how AI can work with context, tools and repeatable processes.</p>
-          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Automation</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Agents</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Context</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Workflows</span></div>
+          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Tier 2 · Sessions 5–8 · AI Proficiency (Generative to Agentic)</div>
+          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Move from answers to work done.</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Skills, connectors and plugins, automation workflows, and agents that carry out multi-step work with a person approving key steps.</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Skills</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Connectors</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Automation</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Agents</span></div>
         </div>
         <div style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:24px;display:flex;flex-direction:column">
-          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Part 03 · Workforce &amp; organisation</div>
-          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Turn personal skill into organisational capability.</h3>
-          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Map where AI fits across teams, consider adoption and governance, and connect individual practice to organisational needs.</p>
-          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">AI mapping</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Adoption</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Governance</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Leadership</span></div>
+          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Tier 3 · Sessions 9–12 · Enterprise AIPA (Organisational AI Design &amp; Preparedness)</div>
+          <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Design and prepare the organisation for AI.</h3>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Use-case mapping, data, security and governance, shared baseline agents, and a readiness roadmap.</p>
+          <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Use-case mapping</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Governance</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Baseline agents</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Roadmap</span></div>
         </div>
       </div>
     </div>
@@ -4824,7 +4825,7 @@ function pageAIPA(){
         <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0">What people usually want to know.</h2>
       </div>
       <div style="display:grid;gap:8px;max-width:900px;margin:0 auto">
-        <details open style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Six sessions or twelve?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">Twelve is the extensive journey. Six is the compact journey, useful when release time is tighter or when the cohort has already covered foundational material through AIBS.</p></details>
+        <details open style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Do all three tiers have to be taken?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">No. Each tier is four sessions. Tier 1 (AI for Work) stands on its own for a general audience; Tiers 2 and 3 build on it. For a one-day start, the AI Briefing Session (AIBS) is available.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Is AIPA just a course?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">No. Sessions are workshop-style, but the programme is built around projects that participants complete on their own work between lessons.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Can one department take AIPA?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">Yes. AIPA can be shaped around one function or used across mixed teams.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">What changes after AIPA?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">The goal is not just that people know more about AI. They start using it to handle recurring work faster, improve analysis, research and reporting, and build better ways of working into everyday tasks. When a workflow needs a deeper, integrated solution, AITA can take that next step into engineering.</p></details>
@@ -4832,7 +4833,6 @@ function pageAIPA(){
     </div>
   </section>
 
-${aiaccClients(true)}
 ${aiaccDirector(!true)}
   <section style="padding:clamp(56px,8vw,86px) 0;background:var(--green-tint);border-top:1px solid rgba(28,32,43,.12);border-bottom:1px solid rgba(28,32,43,.12)">
     <div style="width:min(1240px,calc(100% - 40px));margin:0 auto">
