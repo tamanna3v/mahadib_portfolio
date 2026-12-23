@@ -2649,6 +2649,22 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .ao-strip b{color:#0f2a3a}
 .ao-links{display:flex;gap:18px;flex-wrap:wrap}
 @media (max-width:900px){.ao-grid{grid-template-columns:1fr}.ao-card,.ao-card:nth-child(3){transform:none}}
+/* AI Interview tab */
+#pg-ai-interview .iv-title{font-size:clamp(34px,4.4vw,56px)!important;margin-bottom:20px;font-family:"Hind Siliguri",var(--sans)!important}
+#pg-ai-interview .iv-title::after{content:none!important}
+#pg-ai-interview .iv-title span{display:block;font-family:var(--sans);font-size:.42em;font-weight:600;color:#0f9455;margin-top:6px}
+.iv{display:flex;flex-direction:column;gap:20px;font-family:"Hind Siliguri",var(--sans)}
+.iv-card{background:#d8f1e3;border:2.5px solid #0f2a3a;border-radius:26px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+.iv-card .ao-pill-dark{align-self:flex-start}
+.iv-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.7;color:#0f2a3a}
+.iv-steps b{font-weight:700}
+.iv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:4px}
+.iv-start{font-family:"Hind Siliguri",var(--sans);font-size:20px;font-weight:700;background:#0f9455;color:#fff;border:2.5px solid #0f2a3a;border-radius:999px;padding:14px 30px;cursor:pointer}
+.iv-start:hover{background:#0b6e3f}
+.iv-note{margin:0;font-size:14.5px;color:#2b4250}
+.iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
+.iv-frame p{margin:0;padding:24px;font-size:16px;color:#2b4250;text-align:center}
+.iv-frame iframe{display:block;width:100%;height:min(80vh,760px);border:0}
 /* ── EVENTS page · poster theme (cream, navy, green, yellow; rounded, tilted cards) ── */
 #pg-events{--ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
   font-family:"Hind Siliguri",var(--sans)}
@@ -3133,6 +3149,7 @@ const NAV = [
   {text:"AI Accelerator",id:"aipa",subtabs:[
     // AIBS and the AIPA session plan now sit inside the AIPA tab (23 Dec 2026).
     {text:"AI Proficiency Accelerator (AIPA)",id:"aipa",also:["aibs","aipa-session-plan","programs"]},
+    {text:"AI Interview",id:"ai-interview"},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
     {text:"Government Officials · World Bank–EDGE AI Proficiency Accelerator",id:"gov-aipa"}
@@ -6022,6 +6039,37 @@ function edgeHowSlide(){
       <p class="eh-note">প্রশিক্ষণ দপ্তরের কাজে কতটা বদল আনছে, সেটা এখনো মাপা হয়নি; অনুশীলনের সব নথি কাল্পনিক নমুনা।</p>
     </div>`;
 }
+// AI Interview tab (23 Dec 2026): the FFL Avatar voice interview, started by a click, with Bangla instructions.
+const AI_INTERVIEW_URL = "https://agentic.easydo.ai/view/V1M9EhdnCkVrChpaMxR0RDRQSWZFQT1GRSVTEVg1XHkXYlMF/ffl_avatar";
+function startAIInterview(){
+  const box = document.getElementById('iv-frame');
+  if(!box || box.dataset.on) return;
+  box.dataset.on = '1';
+  box.innerHTML = `<iframe src="${AI_INTERVIEW_URL}" title="AI Interview" allow="microphone; camera; autoplay; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const b = document.getElementById('iv-start'); if(b) b.textContent = 'ইন্টারভিউ চলছে';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function pageAIInterview(){
+  return `
+    <h2 class="section-title iv-title">এআই ইন্টারভিউ<span>AI Interview · AIPA</span></h2>
+    <div class="iv">
+      <section class="iv-card">
+        <span class="ao-pill ao-pill-dark">শুরু করার আগে</span>
+        <ol class="iv-steps">
+          <li><b>শান্ত জায়গা বেছে নিন।</b> আশেপাশে শব্দ বা কোলাহল না থাকলে ভালো হয়।</li>
+          <li><b>"ইন্টারভিউ শুরু করুন" বোতামে ক্লিক করুন।</b> ব্রাউজার মাইক্রোফোন ব্যবহারের অনুমতি চাইলে Allow দিন।</li>
+          <li><b>প্রশ্ন শুনে স্বাভাবিকভাবে উত্তর দিন।</b> কোনো প্রশ্ন বোঝা না গেলে আবার জিজ্ঞেস করা যাবে।</li>
+          <li><b>হেডফোন থাকলে ব্যবহার করুন।</b> এতে কথা আরও পরিষ্কার শোনা যায়।</li>
+        </ol>
+        <div class="iv-actions">
+          <button class="iv-start" id="iv-start" type="button" onclick="startAIInterview()">ইন্টারভিউ শুরু করুন</button>
+          <a class="ao-go" href="${AI_INTERVIEW_URL}" target="_blank" rel="noopener">নতুন ট্যাবে খুলুন →</a>
+        </div>
+        <p class="iv-note">ইন্টারভিউ এই পাতায় না খুললে "নতুন ট্যাবে খুলুন" লিংক ব্যবহার করুন।</p>
+      </section>
+      <div class="iv-frame" id="iv-frame"><p>বোতামে ক্লিক করলে ইন্টারভিউ এখানে শুরু হবে।</p></div>
+    </div>`;
+}
 // Cohort cards for the Government Officials page: compact, poster-style (23 Dec 2026).
 const GOV_COHORTS = [
   {id:"lged",tone:"mint",tag:"LGED",title:"Local Government Engineering Department",sub:"Engineers and project managers nominated through the EDGE Project.",pills:["December 2026","6 hours · 2 days","Full curriculum below"],go:"ga-lged"},
@@ -8135,6 +8183,7 @@ const PAGES = {
   'management-aisa': pageManagementAISA,
   'ai-inference': pageAIInference,
   'gov-aipa': pageGovAIPA,
+  'ai-interview': pageAIInterview,
   'lged-ai-accelerator': pageGovAIPA,
   easyflow: pageEasyFlow,
   events: pageEvents,
@@ -8202,6 +8251,7 @@ PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | 
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
+PAGE_META['ai-interview'] = {t:"AI Interview — AIPA | Hadi Bhuiyan",d:"A short voice interview with an AI avatar before the AIPA programme: Bangla instructions and a button to start."};
 PAGE_META['gov-aipa'] = {t:"Government Officials · World Bank–EDGE AI Proficiency Accelerator — LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
