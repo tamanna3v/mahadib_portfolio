@@ -2551,6 +2551,45 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .ga-slide:not(#ga-lged){min-height:440px}
 .ga-slide:not(#ga-lged) .lg-facts{margin-top:28px}
 @media(max-width:640px){.ga-jump{top:auto;position:static}.ga-slide{min-height:0}}
+/* Government Officials page, poster (CPD) style: mint dotted background, rounded coloured cards, pill labels */
+body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-gradient(rgba(15,42,58,.11) 1.2px,transparent 1.3px)!important;background-size:22px 22px!important}
+#pg-gov-aipa .gx-title{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.08;margin-bottom:22px}
+#pg-gov-aipa .gx-title span{display:block;font-size:.5em;font-weight:600;color:#0f9455;margin-top:8px;letter-spacing:0}
+.gx{display:flex;flex-direction:column;gap:26px}
+.gx-pill{display:inline-flex;align-items:center;border:2px solid #0f2a3a;border-radius:999px;padding:5px 14px;background:#fff;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.3;color:#0f2a3a}
+.gx-pill-dark{background:#0f2a3a;color:#fff}
+.gx-band{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;padding:clamp(18px,2.6vw,30px);scroll-margin-top:calc(var(--nav-h,64px) + 120px)}
+.gx-bandhead{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.gx .ec-grid{grid-template-columns:1.05fr 1fr;gap:18px;margin-top:0}
+.gx .ec-chart{border:2px solid #0f2a3a;border-radius:20px;padding:18px 20px 16px;background:#f3fbf6}
+.gx .ec-chart + .ec-chart{background:#fffaf0}
+.gx .ec-pie{width:210px;height:210px}
+.gx .ec-src{margin-top:12px}
+.gx .ga-jump{margin:0;border-radius:18px;border:2px solid #0f2a3a;padding:10px 12px;background:rgba(255,255,255,.96)!important}
+.gx-sechead{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.gx-sechead h3{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(22px,2.2vw,30px);color:#0f2a3a}
+.gx-cohorts{scroll-margin-top:calc(var(--nav-h,64px) + 120px)}
+.gx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gx-card{display:flex;flex-direction:column;gap:10px;border:2.5px solid #0f2a3a;border-radius:24px;padding:18px 20px 20px;min-width:0;transition:transform .2s ease}
+.gx-card:nth-child(odd){transform:rotate(-.5deg)}.gx-card:nth-child(even){transform:rotate(.5deg)}.gx-card:hover{transform:translateY(-3px)}
+.gx-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gx-num{font-family:var(--sans);font-weight:800;font-size:30px;line-height:1;color:#0f9455}
+.gx-tag{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#0f2a3a;text-align:right}
+.gx-card h4{margin:0;font-family:var(--sans);font-weight:700;font-size:20px;line-height:1.25;color:#0f2a3a}
+.gx-card p{margin:0;font-family:"Hind Siliguri",var(--sans);font-size:15.5px;line-height:1.6;color:#2b4250}
+.gx-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.gx-card .gx-pill{font-size:12.5px;padding:4px 11px;border-width:1.5px}
+.gx-go{align-self:flex-start;font-family:var(--sans);font-weight:700;font-size:14px;color:#0f2a3a;border-bottom:2px solid #0f2a3a;text-decoration:none}
+.gx-mint{background:#d8f1e3}.gx-sky{background:#dbeafa}.gx-peach{background:#fde2cf}.gx-yellow{background:#f9c74f}.gx-lilac{background:#e9e1f7}
+.gx-yellow .gx-num{color:#0f2a3a}
+.gx-navy{background:#0f2a3a}.gx-navy h4,.gx-navy .gx-tag{color:#fff}.gx-navy p{color:#d7e6ee}.gx-navy .gx-num{color:#f9c74f}.gx-navy .gx-go{color:#fff;border-bottom-color:#f9c74f}
+#pg-gov-aipa .gx-title::after{content:none!important;display:none!important}
+.gx .ga-deck{gap:26px}
+.gx .ga-slide{min-height:0!important;padding:clamp(20px,3vw,40px);gap:14px}
+@media (max-width:1000px){.gx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.gx .ec-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.gx-grid{grid-template-columns:1fr}.gx-card,.gx-card:nth-child(even){transform:none}.gx .ga-jump{position:static}}
+@media (prefers-reduced-motion:reduce){.gx-card{transition:none}}
 /* ── EVENTS page · poster theme (cream, navy, green, yellow; rounded, tilted cards) ── */
 #pg-events{--ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
   font-family:"Hind Siliguri",var(--sans)}
@@ -3037,7 +3076,7 @@ const NAV = [
     {text:"AIPA Session Plan",id:"aipa-session-plan"},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
-    {text:"Government Officials AIPA",id:"gov-aipa"}
+    {text:"Government Officials · World Bank–EDGE AI Proficiency Accelerator",id:"gov-aipa"}
   ]},
   {text:"Consulting",id:"consulting",subtabs:[
     {text:"Consulting",id:"consulting"},
@@ -3275,7 +3314,7 @@ const DIFFERENTIATORS = [
 
 const EVENTS = [
   {type:"Webinar",title:"Claude/ChatGPT Project Structure ও Memory Management",date:"December 8, 2026 · 8:45–10:15 PM",org:"AIPA Monthly · Expert-Level Co-Work AI Webinar · BuildNation Limited",location:"Online (Invitation Only CPD)",desc:"২য় ওয়েবিনার (১ম ওয়েবিনার: ১ ডিসেম্বর, সম্পন্ন)। Claude-এ ধাপে ধাপে AI project structure তৈরি করা হাতে-কলমে শিখবেন; ChatGPT ও Claude-এ memory management প্র্যাকটিস করবেন; এমন একটা পরিষ্কার কাঠামো নিয়ে যাবেন, যা পরদিন থেকেই কাজে লাগাতে পারবেন। ১ ঘণ্টা ৩০ মিনিট, কমপ্লিমেন্টারি। অংশগ্রহণ: AIPA, Rethinking Leadership ও পার্টনার অর্গানাইজেশনের L&amp;D প্রোগ্রামের পার্টিসিপ্যান্টরা এবং BuildNation-এর বিভিন্ন প্রোগ্রামের সিনিয়র কর্পোরেট ম্যানেজমেন্ট ও L&amp;D প্রফেশনালরা। পরবর্তী ওয়েবিনার: বৃহস্পতিবার, ১৪ জানুয়ারি — Agentic AI Basic (MCP, Connector, Plugin, Skill)।",tags:["AIPAMonthly","Webinar","Claude","ChatGPT","ProjectStructure","MemoryManagement"],url:"https://bit.ly/webniar_aipa_reg",btnLabel:"Register →"},
-  {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Cyber Security for PMO Officials",date:"September 1, 2026",org:"Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC",location:"Prime Minister's Office, Old Sangsad Bhaban, Dhaka",desc:"Delivered a 4-hour AI briefing for officials of the Prime Minister's Office, organised by the Governance Innovation Unit (GIU) together with the Enhancing Digital Government &amp; Economy (EDGE) Project, Bangladesh Computer Council. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools in government work alongside essential cyber security practices.",tags:["AIBriefing","PMO","GIU","EDGEProject","CyberSecurity","DigitalGovernment"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
+  {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Cyber Security for Officials of the Prime Minister's Office",date:"September 1, 2026",org:"Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC",location:"Prime Minister's Office, Old Sangsad Bhaban, Dhaka",desc:"Delivered a 4-hour AI briefing for officials of the Prime Minister's Office, organised by the Governance Innovation Unit (GIU) together with the Enhancing Digital Government &amp; Economy (EDGE) Project, Bangladesh Computer Council. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools in government work alongside essential cyber security practices.",tags:["AIBriefing","PrimeMinistersOffice","GIU","EDGEProject","CyberSecurity","DigitalGovernment"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Fact Checking (Batch 01)",date:"August 31, 2026",org:"Bangladesh Computer Council (BCC), EDGE Project",location:"Project Office, EDGE Project, Dhaka",desc:"Delivered a 3-hour AI briefing for Batch 01, organised by the Bangladesh Computer Council under the Enhancing Digital Government &amp; Economy (EDGE) Project. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools and practical fact-checking techniques for verifying AI-generated content.",tags:["AIBriefing","BCC","EDGEProject","FactChecking","DigitalGovernment","AITools"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"LinkedIn Post",title:"AI-PA Completion — Dhaka Bank PLC Senior Leadership",date:"Aug 2026",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"We are proud to announce the successful completion of all 4 sessions of the AI-PA Training Program for Dhaka Bank PLC, delivered by BuildNation. Led by expert facilitator Hadi Bhuiyan, the program empowered senior leaders with practical and strategic insights into AI-driven decision-making and real-world business applications. The closing session was graced by the presence of Sania Mahmood, CEO of BuildNation Limited, and Mohammad Asif Hossain, EVP &amp; Head of Information Technology Division at Dhaka Bank PLC, who handed over certificates to the participants. At BuildNation, we continue to serve as the Bridge to a Brighter Tomorrow by enabling organizations with future-ready capabilities.",tags:["BuildNation","AIPA","DhakaBank","SeniorLeadership","DIG8Framework","CorporateTraining","DigitalTransformation","LeadershipDevelopment"],img:"assets/events/dhakabank-aipa.jpg",url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"LinkedIn Post",title:"AIPA Session 4 — Beximco Pharmaceuticals Ltd",date:"Jan 2025",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"We are pleased to announce that BuildNation has successfully completed the 4th session of the AIPA Training Program with Beximco Pharmaceuticals Ltd. Led by expert trainers Hadi Bhuiyan and Munaf Mojib Chowdhury, each session continues to provide practical insights and real-world applications of AI in today's pharmaceutical landscape. The active participation from the Beximco team has been truly inspiring as we move toward completing all six sessions. At BuildNation, we remain committed to being the Bridge to a Brighter Tomorrow by empowering organizations with future-ready skills.",tags:["BuildNation","CorporateTraining","AIPA","AIinPharma","DIG8Framework","BeximcoPharma"],img:"assets/events/beximco-aipa-session4.jpg",url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
@@ -3464,7 +3503,7 @@ const PF_CUSTOMERS = {
   stats:[["20+","years in digital &amp; AI transformation"],["350+","senior managers &amp; CxOs trained · 16 cohorts"],["1,200+","enterprise use cases built by alumni"],["4","industries with AI strategy roadmaps"]],
   aipa:["Ispahani","Dhaka Bank","Beximco Pharma Group","Japan Solartech","ICMAB"],
   integrated:["BSRM","Rahimafrooz","Nitol Niloy"],
-  public:["PMO","NCSA","NBR","DGHS","Grameen Danone","AI for Teachers"]
+  public:["Prime Minister's Office","NCSA","NBR","DGHS","Grameen Danone","AI for Teachers"]
 };
 
 const PF_PRODUCTS = [
@@ -3502,8 +3541,8 @@ const PF_CV = [
     "Built BI &amp; CRM from scratch; raised seed funding from employer Robi Axiata (2018) and built the business, product and engineering teams. Repositioned from 2023 as product, BI &amp; AI consulting, serving Singer, Transcom, Suzuki, Walton, Danone, Asiatic and others.",
     "Launched CommEngine.xyz, a B2B SocialCRM and BI SaaS for electronics, automotive, e-commerce and FinTech brands — 20M+ customer profiles; built Zachai, a blockchain-based product-authentication platform (Retail Innovation Award 2021).",
     "Lead product for EasyFlow, an AI-Core inference platform that turns business workflows into deployable AI agents — LLM inference routing, RAG over enterprise data, the no-code flow builder EasyDO, and the “Recruit AI” manager and Learning Agent.",
-    "Founded and led AIPA (AI Proficiency Accelerator): AI upskilling for 350+ senior managers, directors and CxOs across 16+ cohorts — Dhaka Bank, Ispahani, ICMAB, Japan Solartech, Beximco Pharma group, Polar, BSRM and more; public-sector cohorts (PMO, NBR, NCSA, DGHS) under the World Bank EDGE project.",
-    "AI strategy consultation and transformation roadmaps across four industries — banking, pharma, FMCG and distribution: Polar Ice Cream, Rahimafrooz Group, Beximco Pharma/Synovia/Nuvista and Ispahani Group; public-sector engagements with the National Cyber Security Agency, NBR and the PMO."]},
+    "Founded and led AIPA (AI Proficiency Accelerator): AI upskilling for 350+ senior managers, directors and CxOs across 16+ cohorts — Dhaka Bank, Ispahani, ICMAB, Japan Solartech, Beximco Pharma group, Polar, BSRM and more; public-sector cohorts (Prime Minister's Office, NBR, NCSA, DGHS) under the World Bank EDGE project.",
+    "AI strategy consultation and transformation roadmaps across four industries — banking, pharma, FMCG and distribution: Polar Ice Cream, Rahimafrooz Group, Beximco Pharma/Synovia/Nuvista and Ispahani Group; public-sector engagements with the National Cyber Security Agency, NBR and the Prime Minister's Office."]},
   {role:"Consultant CPO — BuildNation Limited &amp; BuildCon Consultancies Limited", when:"Aug 2022 – Present", pts:[
     "Designed, built and delivered an AI-augmented Learning Management Solution (BuildNation LMS) and an HR-tech dashboard (organisation-wide, real-time KPI marker for performance governance).",
     "Technical lead, digital bank licensing for United Commercial Bank (UCB) — technology architecture, platform strategy and licensing readiness.",
@@ -5967,15 +6006,14 @@ function edgeChartSlide(){
       </div>
     </figure>`;
   return `
-    <h3 class="ga-slide-title">EDGE at a glance</h3>
-    <p class="ga-slide-sub">Who joined the EDGE AI trainings for government officials and journalists, ${EDGE_STATS.period}: shares by profession and by department.</p>
-    <div class="lg-facts">
-      <div class="lg-fact"><div class="lg-fact-k">Period</div><div class="lg-fact-v">${EDGE_STATS.period}</div></div>
-      <div class="lg-fact"><div class="lg-fact-k">Programme</div><div class="lg-fact-v">AI Proficiency Accelerator (AIPA)</div></div>
-      <div class="lg-fact"><div class="lg-fact-k">Under</div><div class="lg-fact-v">${GOV_EDGE}</div></div>
+    <div class="gx-bandhead">
+      <span class="gx-pill gx-pill-dark">EDGE at a glance</span>
+      <span class="gx-pill">${EDGE_STATS.period}</span>
+      <span class="gx-pill">AI Proficiency Accelerator (AIPA)</span>
+      <span class="gx-pill">${GOV_EDGE}</span>
     </div>
     <div class="ec-grid">${pie}${bar}</div>
-    <p class="ec-src">Source: training registration list as of 22 December 2026. Some batch lists may be incomplete; percentages are rounded to one decimal.</p>`;
+    <p class="ec-src">Who joined the EDGE AI trainings for government officials and journalists, shown as shares only. Source: training registration list as of 22 December 2026; some batch lists may be incomplete; percentages are rounded to one decimal.</p>`;
 }
 // EDGE curriculum slide for the Government Officials AIPA page (moved from the former EDGE Thoughts post, 23 Dec 2026).
 function edgeHowSlide(){
@@ -6030,25 +6068,48 @@ function edgeHowSlide(){
       <p class="eh-note">প্রশিক্ষণ দপ্তরের কাজে কতটা বদল আনছে, সেটা এখনো মাপা হয়নি; অনুশীলনের সব নথি কাল্পনিক নমুনা।</p>
     </div>`;
 }
+// Cohort cards for the Government Officials page: compact, poster-style (23 Dec 2026).
+const GOV_COHORTS = [
+  {id:"lged",tone:"mint",tag:"LGED",title:"Local Government Engineering Department",sub:"Engineers and project managers nominated through the EDGE Project.",pills:["December 2026","6 hours · 2 days","Full curriculum below"],go:"ga-lged"},
+  {id:"nbr",tone:"sky",tag:"NBR",title:"National Board of Revenue",sub:"Revenue and customs officials in the AIPA cohort.",pills:["June 2026","AIPA cohort","Facilitator: Hadi Bhuiyan"]},
+  {id:"dghs",tone:"peach",tag:"DG HEALTH",title:"Directorate General of Health Services",sub:"Health officials in the AIPA cohort.",pills:["June 2026","AIPA cohort","Facilitator: Hadi Bhuiyan"]},
+  {id:"pmo",tone:"yellow",tag:"PRIME MINISTER'S OFFICE",title:"Prime Minister's Office",sub:"Strategic Use of AI Tools &amp; Cyber Security, organised by the Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC.",pills:["September 1, 2026","4-hour AI briefing","Old Sangsad Bhaban, Dhaka"]},
+  {id:"journalists",tone:"lilac",tag:"JOURNALISTS",title:"EDGE Environment Journalists",sub:"Environment journalists: AI for reporting and fact checking.",pills:["August 2026","AIPA cohort","Facilitator: Hadi Bhuiyan"]}
+];
+function govCohortCard(c,i){
+  const go = c.go ? `<a class="gx-go" href="#${c.go}" onclick="document.getElementById('${c.go}').scrollIntoView({behavior:'smooth',block:'start'});return false">See the curriculum →</a>` : '';
+  return `<article class="gx-card gx-${c.tone}" id="ga-${c.id}-card">
+      <div class="gx-card-top"><span class="gx-num">${String(i+1).padStart(2,'0')}</span><span class="gx-tag">${c.tag}</span></div>
+      <h4>${c.title}</h4>
+      <p>${c.sub}</p>
+      <div class="gx-pills">${c.pills.map(x=>`<span class="gx-pill">${x}</span>`).join('')}</div>
+      ${go}
+    </article>`;
+}
 function pageGovAIPA(){
-  const slides = [
-    {id:"edge",n:"00",code:"EDGE · SNAPSHOT",body:edgeChartSlide()},
-    {id:"curriculum",n:"01",code:"EDGE · CURRICULUM",body:edgeHowSlide()},
-    {id:"lged",n:"02",code:"LGED",body:lgedSlide()},
-    {id:"nbr",n:"03",code:"NBR",title:"National Board of Revenue",sub:"AI Proficiency Accelerator (AIPA) cohort for NBR officials",
-      facts:[["Organisation","National Board of Revenue (NBR)"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]},
-    {id:"dghs",n:"04",code:"DG HEALTH",title:"Directorate General of Health Services",sub:"AI Proficiency Accelerator (AIPA) cohort for DGHS officials",
-      facts:[["Organisation","Directorate General of Health Services (DGHS)"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]},
-    {id:"pmo",n:"05",code:"PMO",title:"Prime Minister's Office",sub:"Strategic Use of AI Tools &amp; Cyber Security for PMO Officials",
-      facts:[["Date","September 1, 2026 · 4-hour AI briefing"],["Organised by","Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC"],["Venue","Prime Minister's Office, Old Sangsad Bhaban, Dhaka"],["Covered","Strategic use of AI tools in government work, alongside essential cyber security practices"]]},
-    {id:"journalists",n:"06",code:"EDGE · JOURNALISTS",title:"EDGE Environment Journalists",sub:"AI Proficiency Accelerator (AIPA) cohort for environment journalists",
-      facts:[["Participants","Environment journalists"],["Programme","AI Proficiency Accelerator (AIPA)"],["Under",GOV_EDGE],["Facilitator","Hadi Bhuiyan"]]}
-  ];
+  const jump = [["edge","01","EDGE at a glance"],["cohorts","02","Cohorts"],["curriculum","03","AI as a Colleague"],["lged","04","LGED curriculum"]];
   return `
-    <h2 class="section-title">Government Officials AIPA</h2>
-    <p class="section-sub">AI Proficiency Accelerator for government officials, under the ${GOV_EDGE}.</p>
-    <nav class="ga-jump" aria-label="Government cohorts">${slides.map(x=>`<a href="#ga-${x.id}" onclick="document.getElementById('ga-${x.id}').scrollIntoView({behavior:'smooth',block:'start'});return false"><span>${x.n}</span>${x.code}</a>`).join('')}</nav>
-    <div class="ga-deck">${slides.map(govSlide).join('')}</div>`;
+    <h2 class="section-title gx-title">Government Officials<span>World Bank–EDGE AI Proficiency Accelerator</span></h2>
+    <div class="gx">
+      <section class="gx-band" id="ga-edge">${edgeChartSlide()}</section>
+      <nav class="ga-jump" aria-label="Sections">${jump.map(([id,n,t])=>`<a href="#ga-${id}" onclick="document.getElementById('ga-${id}').scrollIntoView({behavior:'smooth',block:'start'});return false"><span>${n}</span>${t}</a>`).join('')}</nav>
+      <section class="gx-cohorts" id="ga-cohorts">
+        <div class="gx-sechead"><span class="gx-pill gx-pill-dark">02 · Cohorts</span><h3>Who has taken part</h3></div>
+        <div class="gx-grid">${GOV_COHORTS.map(govCohortCard).join('')}
+          <article class="gx-card gx-navy">
+            <div class="gx-card-top"><span class="gx-num">06</span><span class="gx-tag">CURRICULUM</span></div>
+            <h4>One base curriculum, examples per office</h4>
+            <p>Every cohort starts from AI as a Colleague; the examples and practice documents change with each office.</p>
+            <a class="gx-go" href="#ga-curriculum" onclick="document.getElementById('ga-curriculum').scrollIntoView({behavior:'smooth',block:'start'});return false">AI as a Colleague →</a>
+            <a class="gx-go" href="#ga-lged" onclick="document.getElementById('ga-lged').scrollIntoView({behavior:'smooth',block:'start'});return false">LGED 6-hour curriculum →</a>
+          </article>
+        </div>
+      </section>
+      <div class="ga-deck">
+        ${govSlide({id:"curriculum",n:"03",code:"AI AS A COLLEAGUE",body:edgeHowSlide()})}
+        ${govSlide({id:"lged",n:"04",code:"LGED · CURRICULUM",body:lgedSlide()})}
+      </div>
+    </div>`;
 }
 
 function pageAIBS(){
@@ -8187,7 +8248,7 @@ PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | 
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
-PAGE_META['gov-aipa'] = {t:"Government Officials AIPA — LGED, NBR, DGHS, PMO, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
+PAGE_META['gov-aipa'] = {t:"Government Officials · World Bank–EDGE AI Proficiency Accelerator — LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
 PAGE_META['muktopaath-demand-radar'] = {t:"Muktopaath Demand Radar — Consulting | Hadi Bhuiyan",d:"Muktopaath Demand Radar: a live demand-radar app from Hadi Bhuiyan's consulting work."};
