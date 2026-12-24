@@ -643,8 +643,8 @@ nav{
 .event-filter-btn{border:none;border-radius:0;padding:7px 16px;font-size:12px;font-weight:500;font-family:var(--sans);cursor:pointer;letter-spacing:-0.005em;transition:background .18s,color .18s,box-shadow .18s;background:var(--paper-2);color:var(--muted)}
 .event-filter-btn:hover{background:var(--line-soft);color:var(--ink)}
 .event-filter-btn.active{background:var(--ink);color:#fff;box-shadow:none}
-.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:360px}
-@media(max-width:700px){.event-grid{grid-template-columns:1fr;grid-auto-rows:360px}}
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:minmax(360px,auto)}
+@media(max-width:700px){.event-grid{grid-template-columns:1fr;grid-auto-rows:minmax(360px,auto)}}
 .event-card{border:none;border-radius:0;overflow:hidden;transition:box-shadow .25s ease,transform .25s ease;display:flex;flex-direction:column;height:360px}
 .event-card:hover{box-shadow:none;transform:translateY(-2px)}
 /* per-type accent colors */
@@ -3529,6 +3529,7 @@ const DIFFERENTIATORS = [
 ];
 
 const EVENTS = [
+  {type:"LinkedIn Post",title:"Rethinking Leadership: Insurance Sector Edition",date:"December 2026",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"The two-day Insurance Sector Edition of Rethinking Leadership in the Age of Disruption, led by Mahtab Uddin Ahmed, has concluded. Hadi Bhuiyan joined as a Guest Contributor.",tags:["RethinkingLeadership", "InsuranceLeadership", "BuildNation", "LeadershipDevelopment"],thumb:"/assets/events/rethinking-leadership-insurance.jpg",url:"/thoughts/rethinking-leadership-insurance",btnLabel:"Read More →"},
   {type:"Webinar",title:"Claude/ChatGPT Project Structure ও Memory Management",date:"December 8, 2026 · 8:45–10:15 PM",org:"AIPA Monthly · Expert-Level Co-Work AI Webinar · BuildNation Limited",location:"Online (Invitation Only CPD)",desc:"২য় ওয়েবিনার (১ম ওয়েবিনার: ১ ডিসেম্বর, সম্পন্ন)। Claude-এ ধাপে ধাপে AI project structure তৈরি করা হাতে-কলমে শিখবেন; ChatGPT ও Claude-এ memory management প্র্যাকটিস করবেন; এমন একটা পরিষ্কার কাঠামো নিয়ে যাবেন, যা পরদিন থেকেই কাজে লাগাতে পারবেন। ১ ঘণ্টা ৩০ মিনিট, কমপ্লিমেন্টারি। অংশগ্রহণ: AIPA, Rethinking Leadership ও পার্টনার অর্গানাইজেশনের L&amp;D প্রোগ্রামের পার্টিসিপ্যান্টরা এবং BuildNation-এর বিভিন্ন প্রোগ্রামের সিনিয়র কর্পোরেট ম্যানেজমেন্ট ও L&amp;D প্রফেশনালরা। পরবর্তী ওয়েবিনার: বৃহস্পতিবার, ১৪ জানুয়ারি — Agentic AI Basic (MCP, Connector, Plugin, Skill)।",tags:["AIPAMonthly","Webinar","Claude","ChatGPT","ProjectStructure","MemoryManagement"],url:"https://bit.ly/webniar_aipa_reg",btnLabel:"Register →"},
   {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Cyber Security for Officials of the Prime Minister's Office",date:"September 1, 2026",org:"Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC",location:"Prime Minister's Office, Old Sangsad Bhaban, Dhaka",desc:"Delivered a 4-hour AI briefing for officials of the Prime Minister's Office, organised by the Governance Innovation Unit (GIU) together with the Enhancing Digital Government &amp; Economy (EDGE) Project, Bangladesh Computer Council. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools in government work alongside essential cyber security practices.",tags:["AIBriefing","PrimeMinistersOffice","GIU","EDGEProject","CyberSecurity","DigitalGovernment"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Fact Checking (Batch 01)",date:"August 31, 2026",org:"Bangladesh Computer Council (BCC), EDGE Project",location:"Project Office, EDGE Project, Dhaka",desc:"Delivered a 3-hour AI briefing for Batch 01, organised by the Bangladesh Computer Council under the Enhancing Digital Government &amp; Economy (EDGE) Project. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools and practical fact-checking techniques for verifying AI-generated content.",tags:["AIBriefing","BCC","EDGEProject","FactChecking","DigitalGovernment","AITools"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
@@ -4321,8 +4322,9 @@ function pageEvents(activeFilter){
   const cards = filtered.map(ev=>{
     const thumb = ytThumb(ev.url||'');
     return `
-    <div class="event-card" data-type="${ev.type}">
+    <div class="event-card" data-type="${ev.type}"${ev.thumb?' style="height:510px!important"':''}>
       ${thumb ? `<a href="${ev.url}" target="_blank" rel="noopener" style="display:block;flex-shrink:0;height:130px;overflow:hidden;position:relative"><img src="${thumb}" alt="${ev.title}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="background:rgba(0,0,0,0.55);border-radius:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,2 14,8 5,14"/></svg></div></div></a>` : ''}
+      ${ev.thumb ? `<a href="${ev.url}" style="display:block;flex-shrink:0;height:130px;overflow:hidden"><img src="${ev.thumb}" alt="${ev.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></a>` : ''}
       <div class="event-header" style="${thumb?'padding-top:10px':''}">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="event-avatar">HB</div>
@@ -6817,6 +6819,36 @@ function pageEasyFlow(){
 
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
+  {
+    id:"blog-rethinking-leadership-insurance",
+    lang:"en",
+    title:"Rethinking Leadership in the Age of Disruption: Insurance Sector Edition",
+    dek:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    date:"24 December 2026",
+    readTime:"2 min",
+    tags:["Event", "Rethinking Leadership", "Leadership", "Insurance", "BuildNation"],
+    hashtags:["#RethinkingLeadership", "#InsuranceLeadership", "#BuildNation", "#LeadershipDevelopment"],
+    shareSummary:["The Insurance Sector Edition of Rethinking Leadership in the Age of Disruption has concluded.", "Led by Mahtab Uddin Ahmed, a two-day programme by BuildNation."],
+    metaTitle:"Rethinking Leadership: Insurance Sector Edition | Hadi Bhuiyan",
+    metaDesc:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    summary:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    body:`
+<p>The Insurance Sector Edition of <strong>Rethinking Leadership in the Age of Disruption</strong>, a two-day programme by BuildNation, has concluded. Industry leaders examined what leadership in the insurance sector now demands, from AI and data security to crisis management and ethical leadership.</p>
+<h2>About the programme</h2>
+<p>Rethinking Leadership is led by <strong>Mahtab Uddin Ahmed</strong>, former CEO of Robi and founder of BuildCon Consultancies. It is designed for C-level executives and department heads, and uses a personal coaching approach built around the real problems leaders face.</p>
+<p>The course covers transformational and digital leadership, behavioural economics, data-driven decision-making, leadership assessment, operational efficiency and cybersecurity for leaders.</p>
+<h2>Contributors</h2>
+<ul>
+<li><strong>Mahtab Uddin Ahmed</strong>, Core Facilitator</li>
+<li><strong>Mir Nadia Nivin</strong>, Chairman, Insurance Development and Regulatory Authority (IDRA), Chief Guest</li>
+<li>Guest Contributors: Dr. Asif Naimur Rashid, Hadi Bhuiyan, Professor (Dr.) Abhijit K. Chattoraj and Kamran Bakr</li>
+</ul>
+<figure style="margin:28px auto;max-width:406px"><img src="/assets/events/rethinking-leadership-insurance.jpg" alt="BuildNation LinkedIn post announcing the close of the Insurance Sector Edition of Rethinking Leadership" width="406" height="736" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/><figcaption style="text-align:center;font-size:14px;margin-top:8px">BuildNation's announcement on LinkedIn</figcaption></figure>
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
   {
     id:"blog-claude-vat-bin",
     lang:"bn",
