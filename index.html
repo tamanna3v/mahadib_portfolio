@@ -6853,6 +6853,7 @@ function pageEasyFlow(){
 const BLOG_POSTS = [
   {
     id:"blog-rethinking-leadership-insurance",
+    eventOnly:true,
     lang:"en",
     title:"Rethinking Leadership in the Age of Disruption: Insurance Sector Edition",
     dek:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
@@ -6878,7 +6879,7 @@ const BLOG_POSTS = [
 <figure style="margin:28px auto;max-width:406px"><img src="/assets/events/rethinking-leadership-insurance.jpg" alt="BuildNation LinkedIn post announcing the close of the Insurance Sector Edition of Rethinking Leadership" width="406" height="736" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/><figcaption style="text-align:center;font-size:14px;margin-top:8px">BuildNation's announcement on LinkedIn</figcaption></figure>
 `,
     related:[
-      {label:"All thoughts →",page:"thoughts"}
+      {label:"All events →",page:"events"}
     ]
   },
   {
@@ -8090,7 +8091,7 @@ function filterThoughts(key){
   const c = document.getElementById('blog-topic-count'); if(c) c.textContent = n + (n === 1 ? ' post' : ' posts');
 }
 function pageBlog(){
-  const listed = BLOG_POSTS.filter(b=>!b.resourceOnly);
+  const listed = BLOG_POSTS.filter(b=>!b.resourceOnly && !b.eventOnly);
   const topicCount = k => listed.filter(b=>thoughtTopics(b).includes(k)).length;
   const topicBar = `
     <div class="blog-topics" role="toolbar" aria-label="Filter by topic">
@@ -8184,13 +8185,14 @@ function shareBarHTML(b){
 }
 
 function pageBlogPost(b){
+  const home = b.resourceOnly ? {id:'resources',name:'Resources'} : b.eventOnly ? {id:'events',name:'Events and News'} : {id:'thoughts',name:'Thoughts'};
   const related = (b.related||[]).map(r=> r.href
     ? `<a href="${r.href}" target="_blank" rel="noopener" class="cons-doc-link">${r.label}</a>`
     : `<button type="button" class="cons-doc-link" style="border:none;font-family:var(--sans)" onclick="showPage('${r.page}')">${r.label}</button>`).join('');
   return `
     <div class="blog-crumb" role="navigation" aria-label="Breadcrumb">
       <a href="/" onclick="showPage('about');return false">Home</a><span class="sep">/</span>
-      <a href="/${b.resourceOnly?'resources':'thoughts'}" onclick="showPage('${b.resourceOnly?'resources':'thoughts'}');return false">${b.resourceOnly?'Resources':'Thoughts'}</a><span class="sep">/</span>
+      <a href="/${home.id}" onclick="showPage('${home.id}');return false">${home.name}</a><span class="sep">/</span>
       <span class="cur" lang="${b.lang}" aria-current="page">${b.title}</span>
     </div>
     <article class="blog-article" lang="${b.lang}">
@@ -8213,7 +8215,7 @@ function pageBlogPost(b){
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${related}</div>
       </div>
     </article>
-    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('${b.resourceOnly?'resources':'thoughts'}')">← All ${b.resourceOnly?'resources':'thoughts'}</button>`;
+    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('${home.id}')">← All ${home.name.toLowerCase()}</button>`;
 }
 
 function pageAI4SG(){
