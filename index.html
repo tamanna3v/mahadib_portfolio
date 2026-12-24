@@ -2657,7 +2657,7 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ci-tiers h4{font-size:17px;margin-top:4px}
 .ci-tiers p{font-size:15px;line-height:1.55;color:#2b4250;margin-top:4px}
 .ci .ci-note{grid-column:1/-1;margin:0;font-size:14.5px}
-.ci-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ci-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
 .ci-team article{display:flex;flex-direction:column;gap:10px;min-width:0}
 .ci-team h4{font-size:16.5px}
 .ci .ci-team h4 a{color:var(--n);text-decoration:underline;text-decoration-color:#9fc7b1;text-underline-offset:4px}
@@ -4909,11 +4909,13 @@ const AIACC_FACILITATORS = [
    ]},
   {key:"inf",num:"03",tag:"AI INFERENCE &amp; AGENTIC",name:"AI Inference &amp; Agentic",sub:"Private AI stacks, agents and integration",accent:"#16365a",soft:"#e6edf6",
    people:[
+     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Engagement Lead",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata"],li:"linkedin.com/in/mahadib"},
      {init:"MA",name:"Maksud Alam",role:"Facilitator",lines:["Co-Founder, XpertSolvers Inc (SaaS &amp; enterprise AI building)","Co-Founder &amp; CTO, CommEngine &amp; Zachai","19+ years in digital transformation, blockchain and AI"],li:"linkedin.com/in/maksudalam"},
      {init:"KT",name:"Kanij Fatema Tamanna",role:"Software Solution Architect",lines:["ImpactEngine","CommEngine Limited"],li:"linkedin.com/in/kftamanna"},
+     {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:["PhD, Marshall University","Founder, Ruhul Engineering"],li:"linkedin.com/in/ameenruhul"},
+     {init:"TI",name:"Talemul Islam",role:"Workflow Automation Specialist",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"},
      {init:"DS",name:"Debabrata Sarkar",role:"Infrastructure Specialist",lines:["Former infrastructure expert at a2i and MySh"],li:"linkedin.com/in/debabrata-sarkar"},
-     {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:["FactoryNext"],li:"linkedin.com/in/insan-arafat-jamil"},
-     {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:["PhD, Marshall University","Founder, Ruhul Engineering"],li:"linkedin.com/in/ameenruhul"}
+     {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:["FactoryNext"],li:"linkedin.com/in/insan-arafat-jamil"}
    ]}
 ];
 function aipaFacilitatorsHTML(){
@@ -4965,6 +4967,8 @@ function aipaFacilitatorsHTML(){
   .fac-li{display:inline-block;margin-top:8px;font-family:var(--sans);font-weight:600;font-size:12px;color:#0d6f6d!important}
   .fac-li:hover{text-decoration:underline!important}
   .fac-note{margin:22px 0 0;color:#a9bbd0;font-size:13px}
+  .fac-in{container-type:inline-size}
+  @container (min-width:682px) and (max-width:1033px){.fac-col[data-k="inf"]{grid-column:1/-1}.fac-col[data-k="inf"] .fac-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <section class="fac" id="aipa-facilitators">
     <div class="fac-in">
@@ -5155,10 +5159,12 @@ const CI_TIERS = [
 ];
 const CI_TEAM = [
   {init:"HB",img:"assets/hadi-bhuiyan.jpg",tone:"mint",n:"Hadi Bhuiyan",r:"Engagement Lead",o:"Co-Founder, CommEngine &amp; BuildNation",li:"linkedin.com/in/mahadib"},
+  {init:"MA",tone:"lilac",n:"Maksud Alam",r:"Digital Transformation, Blockchain &amp; AI",o:"Co-Founder &amp; CTO, CommEngine &amp; Zachai; Co-Founder, XpertSolvers Inc",li:"linkedin.com/in/maksudalam"},
   {init:"KT",tone:"sky",n:"Kanij Fatema Tamanna",r:"Software Solution Architect",o:"ImpactEngine; CommEngine Limited",li:"linkedin.com/in/kftamanna"},
   {init:"RA",tone:"peach",n:"Mohd. Ruhul Ameen",r:"AI / AR Architect",o:"PhD, Marshall University; Founder, Ruhul Engineering",li:"linkedin.com/in/ameenruhul"},
-  {init:"TI",tone:"lilac",n:"Talemul Islam",r:"Workflow Automation Specialist",o:"Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz",li:"linkedin.com/in/talemul"},
-  {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:"Former Infrastructure Expert at a2i and MySh",li:"linkedin.com/in/debabrata-sarkar"}
+  {init:"TI",tone:"mint",n:"Talemul Islam",r:"Workflow Automation Specialist",o:"Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz",li:"linkedin.com/in/talemul"},
+  {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:"Former Infrastructure Expert at a2i and MySh",li:"linkedin.com/in/debabrata-sarkar"},
+  {init:"IJ",tone:"sky",n:"Insan Arafat Jamil",r:"IIoT &amp; Connected Systems",o:"FactoryNext",li:"linkedin.com/in/insan-arafat-jamil"}
 ];
 const CI_DELIVERABLES = ["AI use-case discovery matrix","RAG readiness and fine-tuning feasibility","Data and document readiness checklist","Security and governance checklist","Deployment and infrastructure recommendation","Phased implementation roadmap"];
 function pageAIInference(){
