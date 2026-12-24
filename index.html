@@ -4164,9 +4164,9 @@ function pageAbout(){
           <h1 class="hm-name">Hadi Bhuiyan<span>.</span></h1>
           <p class="hm-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, ‘Retired’ Trekker</p>
           <div class="hm-links">
-            <a href="mailto:bhuiyan.hadi@gmail.com">✉️ bhuiyan.hadi@gmail.com</a>
-            <a href="tel:+8801833180420">📞 +880 18 33180420</a>
-            <a href="https://bd.linkedin.com/in/mahadib/" target="_blank" rel="noopener">💼 LinkedIn</a>
+            <a href="tel:+8801833180420"><small>Phone</small>📞 +880 1833 180420</a>
+            <a href="mailto:bhuiyan.hadi@gmail.com"><small>Email</small>✉️ bhuiyan.hadi@gmail.com</a>
+            <a href="https://bd.linkedin.com/in/mahadib/" target="_blank" rel="noopener"><small>LinkedIn</small>💼 linkedin.com/in/mahadib</a>
           </div>
         </div>
         <div class="hm-stats">
@@ -8897,8 +8897,10 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 .hm-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end;margin-top:clamp(24px,4vw,48px);padding:clamp(28px,4vw,56px)}
 .hm-name{font:700 clamp(46px,7vw,92px)/1 var(--sans);letter-spacing:-.02em;margin:0 0 14px;color:var(--n)}
 .hm-tagline{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--n);margin:0 0 22px;max-width:46ch}
-.hm-links{display:flex;flex-wrap:wrap;gap:8px}
-.hm-links a{background:#fff;border:2px solid var(--n);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--sans);color:var(--n);text-decoration:none;white-space:nowrap}
+.hm-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hm-links a{display:flex;flex-direction:column;gap:6px;background:#fff;border:2.5px solid var(--n);border-radius:16px;padding:12px 18px;font:700 20px/1.2 var(--sans);color:var(--n);text-decoration:none;white-space:nowrap}
+.hm-links a small{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.hm-links a:hover small{opacity:1}
 .hm-links a:hover{background:var(--n);color:#fff}
 .hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hm-stats div{background:#fff;border:2px solid var(--n);border-radius:20px;padding:14px 16px}
@@ -8938,7 +8940,7 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 @media(max-width:560px){
   .hm-edu{grid-column:auto}
   .hm-box{border-radius:22px}
-  .hm-links a{white-space:normal}
+  .hm-links a{white-space:nowrap;font-size:17px;padding:10px 14px}
 }
 </style>
 <a id="wa-chat-bar" href="https://api.whatsapp.com/send/?phone=8801833180420&text=Hello+Hadi&type=phone_number&app_absent=0" target="_blank" rel="noopener">
