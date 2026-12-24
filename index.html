@@ -2597,20 +2597,17 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ci li{margin:0!important}
 .ci h4{font-family:var(--sans)!important;font-weight:700;color:var(--n);line-height:1.3;letter-spacing:-.005em}
 .ci .gx-navy h4{color:#fff}
-.ci-sec{scroll-margin-top:calc(var(--nav-h,64px) + 120px)}
 .ci .gx-card{padding:20px 22px 24px}
 .ci-hero{position:relative;overflow:hidden;background:var(--n);border-radius:28px;color:#fff;padding:clamp(24px,4vw,52px)}
 .ci-hero::before{content:"";position:absolute;inset:0 0 0 auto;width:52%;background:#173f4f;clip-path:polygon(34% 0,100% 0,100% 100%,8% 100%)}
 .ci-hero::after{content:"";position:absolute;top:0;right:0;width:24%;height:58%;background:var(--gd);clip-path:polygon(0 0,100% 0,100% 100%)}
 .ci-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(26px,4vw,56px);align-items:center}
-.ci-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;font-weight:600;color:#b9e6cd}
-.ci-flag{background:var(--y);color:var(--n);border-radius:999px;padding:6px 16px;font-weight:700}
+.ci-flag{display:inline-block;font-family:var(--sans);font-size:14px;background:var(--y);color:var(--n);border-radius:999px;padding:6px 16px;font-weight:700}
 .ci .ci-h{font-family:var(--sans);font-weight:700;font-size:clamp(31px,4vw,52px);line-height:1.12;letter-spacing:-.02em;color:#fff;margin:20px 0 0;text-wrap:balance}
 .ci-h em{font-style:normal;color:var(--y)}
 .ci .ci-lead{margin:18px 0 0;font-size:17.5px;line-height:1.6;color:#dbe8ee;max-width:54ch}
 .ci-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .ci a.ci-btn{display:inline-flex;align-items:center;border:2px solid var(--y);border-radius:999px;padding:10px 22px;background:var(--y);color:var(--n);font-family:var(--sans);font-size:15.5px;font-weight:700;text-decoration:none}
-.ci a.ci-btn-line{background:transparent;border-color:#fff;color:#fff}
 .ci a.ci-btn:hover{background:#fff;border-color:#fff;color:var(--n)}
 .ci .ci-for{margin:24px 0 0;font-size:14px;line-height:1.55;color:#b7cad4;max-width:58ch}
 .ci-for b{color:#fff;margin-right:4px}
@@ -2626,110 +2623,69 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ci-stack .ci-l-inf b{font-size:18px}
 .ci-spine{background:var(--n);border-radius:14px;display:grid;place-items:center}
 .ci-spine span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;white-space:nowrap}
-.ci-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:-58px clamp(14px,3vw,40px) 0}
-.ci-hero{padding-bottom:calc(clamp(24px,4vw,52px) + 44px)}
-.ci-stats div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;border:1px solid #d5e0dc;border-left:8px solid var(--c);padding:12px 16px;box-shadow:0 10px 22px rgba(15,42,58,.12)}
-.ci-stats b{font-family:var(--sans);font-weight:700;font-size:32px;line-height:1;color:var(--n)}
-.ci-stats span{font-family:var(--sans);font-size:14.5px;line-height:1.3;color:#2b4250}
-.ci .ci-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 28px}
-.ci-steps li{position:relative;display:flex;flex-direction:column;gap:8px}
-.ci-steps li::before{content:"";position:absolute;left:48px;right:-22px;top:18px;border-top:2px dashed #9fc7b1}
-.ci-steps li:nth-child(3n)::before{right:0}
-.ci-steps li:last-child::before{display:none}
-.ci-dot{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--n);color:#fff;font-family:var(--sans);font-weight:700;font-size:17px;position:relative}
-.ci-steps li:last-child .ci-dot{background:var(--y);color:var(--n)}
-.ci-steps h4{font-size:19px;margin-top:4px}
-.ci-steps p,.ci-dec p{font-size:15.5px;line-height:1.6;color:#2b4250}
-.ci-out{align-self:flex-start;margin-top:auto;background:#d8f1e3;color:#0b4f2f;border-radius:999px;padding:4px 13px;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.4}
-.ci .ci-decs{padding-top:6px;padding-bottom:6px}
-.ci-dec{display:grid;grid-template-columns:44px minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:24px 0}
-.ci-dec + .ci-dec{border-top:2px solid #dfe7e3}
-.ci-dec h4{font-size:20px}
-.ci-dec p{margin-top:6px}
 .ci-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ci-tech span{border:1.5px solid #b9c7cd;border-radius:999px;padding:2px 11px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--n)}
-.ci-settle{background:#f0f9f4;border-radius:16px;padding:14px 18px;align-self:start}
-.ci-settle b{font-family:var(--sans);font-size:14px;color:var(--gd)}
-.ci-settle ul{display:grid;gap:6px;margin-top:6px}
-.ci-settle li,.ci-caps li,.ci-dl-main li{position:relative;padding-left:22px;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--n)}
-.ci-settle li::before,.ci-caps li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--g)}
 .ci-sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ci-sector{border:2.5px solid var(--n);border-radius:24px;padding:18px 18px 12px}
 .ci-sector h4{font-size:19px;padding-bottom:10px;border-bottom:2px solid var(--n)}
-.ci-sector li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;font-family:var(--sans);font-size:14.5px;line-height:1.4;color:var(--n)}
-.ci-sector li + li{border-top:1px solid rgba(15,42,58,.16)}
-.ci-sector small{flex:0 0 auto;font-size:12.5px;font-weight:600;color:#33505f}
-.ci .ci-note{margin:16px 4px 0;font-size:15px;line-height:1.6;color:#2b4250;max-width:92ch}
-.ci-note b{color:var(--n)}
-.ci-price{font-family:var(--sans);font-size:17px;color:var(--n)}
-.ci-caps{display:grid;gap:3px;margin-top:4px!important}
-.ci-caps li::before{background:var(--n)}
-.ci-costs,.ci-gov{margin-top:20px}
-.ci-costs h4,.ci-gov h4{font-size:19px;margin-bottom:16px}
-.ci-costs dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px}
-.ci-costs dl div{border-top:3px solid var(--y);padding-top:8px}
-.ci-costs dt{font-family:var(--sans);font-weight:700;font-size:15.5px;color:var(--n)}
-.ci-costs dd{font-family:var(--sans);font-size:14px;line-height:1.5;color:#2b4250}
-.ci-phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.ci-phases li{display:flex;flex-direction:column;gap:7px;background:var(--pb);color:var(--pc,#0f2a3a);padding:22px 20px 22px 38px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,20px 50%);margin-right:-12px!important}
-.ci-phases li:first-child{padding-left:24px;border-radius:24px 0 0 24px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
-.ci-phases li:last-child{margin-right:0!important;border-radius:0 24px 24px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,20px 50%)}
-.ci-phases li:nth-child(1){--pb:#c9ebd8}.ci-phases li:nth-child(2){--pb:#8fd8b3}.ci-phases li:nth-child(3){--pb:#f9c74f}.ci-phases li:nth-child(4){--pb:#0f2a3a;--pc:#fff}
-.ci-phases small{font-family:var(--sans);font-size:13.5px;font-weight:600;color:inherit}
-.ci-phases h4{font-size:20px;color:inherit}
-.ci-phases p{font-size:14.5px;line-height:1.55;color:inherit}
-.ci-phases b{margin-top:auto;padding-top:6px;font-family:var(--sans);font-size:14.5px;color:inherit}
-.ci-gov ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
-.ci-gov li{padding-left:16px;border-left:4px solid var(--g);font-family:var(--sans)}
-.ci-gov li b{display:block;font-size:16px;color:var(--n)}
-.ci-gov li span{display:block;margin-top:2px;font-size:14.5px;line-height:1.55;color:#2b4250}
-.ci-deliver{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
-.ci-dl-main{background:var(--n);border-radius:26px;padding:clamp(20px,3vw,34px)}
-.ci-dl-main ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 30px}
-.ci-dl-main li{color:#fff;font-size:16px;padding-left:32px}
-.ci-dl-main li::before{content:"✓";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--y);color:var(--n);font-size:13px;font-weight:700;line-height:21px;text-align:center}
-.ci-dl-side{background:#fff;border:2.5px solid var(--n);border-radius:26px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.ci-dl-side p{font-size:15px;line-height:1.55;color:#2b4250}
-.ci-dl-side .gx-pills{margin-top:0}
-.ci-dl-side .gx-pills .gx-pill{font-size:13px;padding:4px 12px;border-width:1.5px}
-.ci-team{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-.ci-person{flex:1 1 300px;max-width:calc((100% - 32px)/3);display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:#fff;border:2.5px solid var(--n);border-radius:24px;padding:18px 20px}
 .ci-av{width:64px;height:64px;border-radius:50%;border:2px solid var(--n);display:grid;place-items:center;overflow:hidden;font-family:var(--sans);font-weight:700;font-size:20px;color:var(--n)}
 .ci-av img{width:100%;height:100%;object-fit:cover}
-.ci-person h4{font-size:18px}
-.ci-person b{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--gd)}
-.ci-person p{font-size:14px;line-height:1.5;color:#2b4250;margin-top:4px}
-.ci-person a{display:inline-block;margin-top:6px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--n);text-decoration:underline;text-underline-offset:3px}
-.ci-foot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center;background:var(--n);border-top:8px solid var(--y);border-radius:26px;padding:clamp(22px,3.4vw,40px);color:#fff}
-.ci-foot small{font-family:var(--sans);font-size:14px;font-weight:600;color:#b9e6cd}
-.ci .ci-foot-h{font-family:var(--sans);font-weight:600;font-size:clamp(19px,2vw,25px);line-height:1.4;color:#fff;margin-top:6px}
 .ci-contact{display:flex;flex-direction:column;gap:3px;font-family:var(--sans);font-size:15px;color:#cfdfe7}
 .ci-contact b{font-size:20px;color:#fff}
 .ci .ci-contact a{color:var(--y);font-weight:600;text-decoration:none}
 .ci .ci-contact a:hover{text-decoration:underline}
-@media (max-width:1100px){.ci-sectors,.ci-costs dl{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-person{max-width:calc((100% - 16px)/2)}}
-@media (min-width:641px) and (max-width:1000px){#ci-infra .gx-card:nth-child(3){grid-column:1/-1}}
+.ci .gx-sechead{flex-wrap:nowrap}
+.ci-decs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.ci-decs .gx-card{grid-column:span 2}.ci-decs .gx-card:nth-child(n+4){grid-column:span 3}
+.ci-decs .ci-tech{margin-top:auto;padding-top:4px}
+.ci-decs .ci-tech span{background:rgba(255,255,255,.7);border-color:rgba(15,42,58,.35)}
+.ci-span{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin-bottom:10px;font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--n)}
+.ci-span span{border-bottom:3px solid var(--y);padding:0 4px 5px}
+.ci-span span:first-child{border-color:var(--g)}
+.ci-phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ci-phases li{background:var(--pb);color:var(--pc,#0f2a3a);padding:20px 20px 22px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-11px!important}
+.ci-phases li:first-child{padding-left:22px;border-radius:22px 0 0 22px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.ci-phases li:last-child{margin-right:0!important;border-radius:0 22px 22px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,18px 50%)}
+.ci-phases li:nth-child(1){--pb:#c9ebd8}.ci-phases li:nth-child(2){--pb:#8fd8b3}.ci-phases li:nth-child(3){--pb:#fdf0c4}.ci-phases li:nth-child(4){--pb:#f9c74f}.ci-phases li:nth-child(5){--pb:#0f2a3a;--pc:#fff}
+.ci-phases h4{font-size:18px;color:inherit}
+.ci-phases p{font-size:14.5px;line-height:1.5;color:inherit;margin-top:6px}
+.ci-sector li{padding:6px 0;font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--n)}
+.ci-sector ul{margin-top:6px}
+.ci-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ci-tiers div{border-radius:18px;padding:18px 20px}
+.ci-tiers b{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.2;color:var(--n)}
+.ci-tiers h4{font-size:17px;margin-top:4px}
+.ci-tiers p{font-size:15px;line-height:1.55;color:#2b4250;margin-top:4px}
+.ci .ci-note{grid-column:1/-1;margin:0;font-size:14.5px}
+.ci-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ci-team article{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ci-team h4{font-size:16.5px}
+.ci .ci-team h4 a{color:var(--n);text-decoration:underline;text-decoration-color:#9fc7b1;text-underline-offset:4px}
+.ci-team b{display:block;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.4;color:var(--gd);margin-top:2px}
+.ci-team p{font-size:13.5px;line-height:1.5;color:#2b4250;margin-top:3px}
+.ci-foot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--n);border-radius:26px;padding:clamp(22px,3.4vw,38px);color:#fff}
+.ci-foot h4{font-size:21px;color:#fff}
+.ci-foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;margin-top:14px}
+.ci-foot li{position:relative;padding-left:28px;font-family:var(--sans);font-size:15px;line-height:1.45}
+.ci-foot li::before{content:"✓";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--y);color:var(--n);font-size:12px;font-weight:700;line-height:19px;text-align:center}
+.ci .ci-foot p{margin-top:14px;font-size:14px;line-height:1.55;color:#cfdfe7}
+@media (max-width:1100px){.ci-sectors{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
-  .ci-hero-in,.ci-deliver,.ci-foot{grid-template-columns:1fr}
+  .ci-hero-in,.ci-foot{grid-template-columns:1fr}
   .ci-hero::before{width:100%;clip-path:polygon(60% 0,100% 0,100% 100%,30% 100%)}
   .ci-hero::after{height:26%}
-  .ci-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ci .ci-steps,.ci-gov ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ci-steps li::before{display:none}
-  .ci-dec{grid-template-columns:40px minmax(0,1fr)}.ci-settle{grid-column:2}
-  .ci-phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .ci .ci-phases li{clip-path:none;border-radius:22px;margin:0!important;padding:20px 22px}
+  .ci-span{display:none}
+  .ci-phases{grid-template-columns:1fr;gap:10px}
+  .ci .ci-phases li{clip-path:none;border-radius:18px;margin:0!important;padding:14px 20px}
 }
 @media (max-width:640px){
   .ci{gap:28px}
-  .ci-sec{scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
-  .ci .ga-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ci .ga-jump a{flex:0 0 auto}
   .ci-hero{border-radius:22px}
-  .ci-stats{margin-left:12px;margin-right:12px;gap:10px}.ci-stats div{padding:10px 12px;gap:10px}.ci-stats b{font-size:26px}.ci-stats span{font-size:13px}
-  .ci .ci-steps,.ci-gov ul,.ci-sectors,.ci-phases,.ci-dl-main ul{grid-template-columns:1fr}
-  .ci-costs dl{gap:16px}
-  .ci-dec{grid-template-columns:1fr;gap:10px}.ci-settle{grid-column:1}
-  .ci-person{max-width:none;flex-basis:100%}
+  .ci-decs,.ci-tiers{grid-template-columns:1fr}
+  .ci-decs .gx-card,.ci-decs .gx-card:nth-child(n+4){grid-column:auto}
+  .ci-sectors{gap:12px}.ci-sector{padding:14px}.ci-sector h4{font-size:16px}.ci-sector li{font-size:14px}
+  .ci-team{grid-template-columns:1fr;gap:16px}.ci-team article{flex-direction:row;gap:14px}.ci-av{flex:0 0 52px;width:52px;height:52px;font-size:17px}
+  .ci-foot ul{grid-template-columns:1fr}
 }
 /* AIPA tab: format options and AI for Work (poster style) */
 .ao{padding:clamp(28px,4vw,48px) 0}
@@ -5172,54 +5128,31 @@ ${aipaFacilitatorsHTML()}
 }
 
 // AI Inference tab: presented as a consultancy practice in the poster (CPD) style, no day or hour schedule (24 Dec 2026).
-const CI_WORKSTREAMS = [
-  {tone:"mint",t:"AI inference foundation",d:"Model class, GPU sizing, latency and concurrency targets, and the cloud, on-premise or hybrid posture that suits the class of data involved."},
-  {tone:"sky",t:"AI workflow sandbox",d:"A place where business workflows are assembled, tested and observed before promotion to production, orchestrated through n8n-class tooling with approval gates."},
-  {tone:"peach",t:"No-code application launcher",d:"A window-agnostic launcher where internal users and approved partners run sanctioned AI applications under role-based controls, without a custom front-end for each one."},
-  {tone:"lilac",t:"Cybersecurity and legacy connectivity",d:"The real integration surface: ERP, TMS, data middleware and HRMS. Connectivity, identity, audit and data-classification boundaries are set before any pilot reaches production."},
-  {tone:"yellow",t:"Scope document",d:"Technical, commercial and demand scope in one document that can drive procurement, vendor selection, budgeting and the implementation roadmap."}
-];
-const CI_STEPS = [
-  {t:"Framing and alignment",d:"Objectives, the five workstreams, and a shared view of the enterprise AI and CoWork stack and its maturity ladder.",out:"Agreed objectives"},
-  {t:"Discovery and decisions",d:"Leadership and engineering teams work with the product, infrastructure, workflow and solution-architecture consultants. Use cases are shortlisted by sector and ranked.",out:"Ranked use cases, eight to ten decisions"},
-  {t:"Technical scope",d:"The reference architecture is refactored against the client's actual estate: GPU envelope, vector store, orchestration layer, launcher placement and connector inventory.",out:"Target architecture"},
-  {t:"Commercial scope",d:"An infrastructure tier is selected against the candidate use cases, with cost elements for hardware, software, integration, training and support.",out:"Tier and cost breakdown"},
-  {t:"Demand scope and roadmap",d:"User-base sizing, change-management needs, success metrics, an evaluation framework and go / no-go gates.",out:"Phased roadmap"},
-  {t:"Review and sign-off path",d:"The document is reviewed section by section. Internal approvers and the steps towards a contracted statement of work are identified.",out:"Scope document handed over"}
-];
 const CI_DECISIONS = [
-  {t:"Inference, deployment posture and GPU basics",d:"Training is separated from inference, the metrics that determine user experience are defined, and the deployment posture is aligned to the sensitivity of the data.",
-   pts:["Deployment posture per shortlisted workload: cloud API, on-premise or hybrid routing","Latency, throughput, time-to-first-token, context length and concurrency targets","Model size (7B, 14B, 30–34B, 70B or a frontier cloud model) matched to GPU memory"],
-   tech:["vLLM","Ollama","Text Generation Inference","llama.cpp","OpenAI-compatible endpoints"]},
-  {t:"Retrieval (RAG) and vector databases",d:"RAG is the most practical first enterprise AI architecture for document-heavy organisations. The review also shows where a ready, no-code framework is sufficient and where it is not.",
-   pts:["Candidate-document shortlist, parsing (including OCR), chunking and embeddings","Retrieval, reranking, query rewriting and citation accuracy","Document-level access control, and evaluation for groundedness and hallucination"],
-   tech:["Qdrant","Milvus","Weaviate","pgvector","Chroma","FAISS","Dify","Flowise","AnythingLLM","OpenWebUI","LlamaIndex","LangChain"]},
-  {t:"Fine-tuning: when it is justified",d:"Cases where retrieval is enough are kept apart from cases where the model itself needs adapting, which prevents over-investment in fine-tuning that does not pay back.",
-   pts:["RAG versus fine-tuning verdict for each shortlisted use case","Dataset design for classification, extraction and tone adaptation","GPU and operational implications of maintaining adapters"],
-   tech:["PEFT","LoRA","QLoRA"]},
-  {t:"Tool calling, MCP and legacy integration",d:"Read-only lookups are separated from write actions, and state-changing operations against systems of record require explicit human approval.",
-   pts:["Connectivity sketches for ERP, TMS, data middleware and HRMS","Identity, role-based access, permission boundaries and audit logging","Prompt-injection threat modelling for document-driven agents"],
-   tech:["Model Context Protocol (MCP)","Function calling","APIs"]},
-  {t:"Agents, agentic RAG and the workflow sandbox",d:"The path runs from chatbot to a single agent with approval, and to orchestrated multi-agent workflows only where the architecture clearly justifies it.",
-   pts:["Agentic RAG with tool selection and human-in-the-loop escalation","Workflow sandboxing with deterministic steps and approval gates","Launcher surface for internal and external users"],
-   tech:["n8n","LangGraph","CrewAI","AutoGen / Microsoft Agent Framework","OpenClaw-style routing"]}
+  {tone:"yellow",t:"Inference and GPU sizing",d:"Cloud, on-premise or hybrid for each workload, with model size matched to GPU memory, latency and concurrency.",tech:["vLLM","Ollama","TGI","llama.cpp"]},
+  {tone:"mint",t:"Retrieval (RAG)",d:"Which documents go in, how answers are cited, and where a ready no-code framework is enough.",tech:["Qdrant","Milvus","pgvector","Dify","LlamaIndex"]},
+  {tone:"lilac",t:"Fine-tuning",d:"Whether adapting the model is justified for a use case, or retrieval already does the job.",tech:["LoRA","QLoRA"]},
+  {tone:"sky",t:"Agents, sandbox and launcher",d:"Workflows are tested behind approval gates, then released to staff and approved partners through a no-code launcher.",tech:["n8n","LangGraph","CrewAI","AutoGen"]},
+  {tone:"peach",t:"Integration and security",d:"Connections to ERP, TMS, HRMS and middleware, with role-based access, document-level permissions, prompt-injection testing and audit logs.",tech:["MCP","Function calling","APIs"]}
+];
+const CI_PATH = [
+  {t:"Discovery",d:"Use cases ranked with leadership and engineering; documents and data sensitivity reviewed."},
+  {t:"Scope document",d:"Architecture, budget tier and user demand written up, reviewed and signed off."},
+  {t:"Proof of concept",d:"One prototype with sample documents and a limited user set."},
+  {t:"Pilot",d:"Real documents, monitoring and departmental rollout."},
+  {t:"Production",d:"Hardened infrastructure, system integration and a support process."}
 ];
 const CI_SECTORS = [
-  {tone:"mint",t:"FMCG &amp; Manufacturing",c:[["Sales report &amp; territory assistant","RAG"],["Distributor query desk","RAG · Tool"],["Inventory report summariser","RAG · Tool"],["Maintenance SOP assistant","RAG"],["Procurement document assistant","RAG"],["Dealer support workflow","Agent"],["Executive dashboard narrative","Tool · LLM"]]},
-  {tone:"sky",t:"Pharmaceuticals",c:[["SOP &amp; cGMP assistant","RAG"],["Regulatory guideline search","RAG"],["QA deviation report drafting","RAG · FT"],["Batch record search","RAG · Tool"],["Pharmacovigilance literature","RAG"],["Audit preparation assistant","Agent"],["Training &amp; onboarding assistant","RAG"]]},
-  {tone:"peach",t:"Financial Services",c:[["Policy &amp; circular assistant","RAG"],["Compliance circular search","RAG"],["Loan checklist assistant","RAG · Tool"],["Branch operations assistant","RAG · Tool"],["Complaint summarisation","RAG · FT"],["Fraud investigation summariser","Agent"],["Internal developer assistant","RAG · Tool"]]},
-  {tone:"lilac",t:"Telco &amp; Services",c:[["Customer care knowledge desk","RAG"],["Tariff &amp; plan comparison agent","RAG · Tool"],["Field-engineer SOP assistant","RAG"],["Network-incident summariser","RAG · FT"],["Billing &amp; complaint triage","Agent"],["Regulatory &amp; BTRC filing search","RAG"],["Service-desk ticket assistant","RAG · Tool"]]}
+  {tone:"mint",t:"FMCG &amp; Manufacturing",c:["Distributor query desk","Inventory report summariser","Procurement document assistant","Dealer support workflow"]},
+  {tone:"sky",t:"Pharmaceuticals",c:["SOP &amp; cGMP assistant","QA deviation report drafting","Batch record search","Audit preparation assistant"]},
+  {tone:"peach",t:"Financial Services",c:["Compliance circular search","Loan checklist assistant","Complaint summarisation","Fraud investigation summariser"]},
+  {tone:"lilac",t:"Telco &amp; Services",c:["Customer care knowledge desk","Tariff &amp; plan comparison agent","Network-incident summariser","Service-desk ticket assistant"]}
 ];
 const CI_TIERS = [
-  {tone:"mint",n:"Tier 1",t:"Lab &amp; PoC",p:"~ 10 Lakh BDT",d:"AI lab, proof-of-concept, small RAG demonstration, and local model testing for a single department's documents.",c:["7B–14B model inference","Small RAG corpus","Small LoRA experimentation","Limited concurrency","Single GPU class"]},
-  {tone:"sky",n:"Tier 2",t:"Department Pilot",p:"~ 20 Lakh BDT",d:"Departmental AI server and serious pilot, supporting multiple RAG applications with better concurrency and meaningful integration depth.",c:["14B–34B local models, depending on GPU","Multiple RAG apps","Tool-calling workflows","Early agentic flows","Monitoring baseline"]},
-  {tone:"yellow",n:"Tier 3",t:"Enterprise Foundation",p:"~ 30–40 Lakh BDT",d:"Enterprise pilot and production-like private AI foundation supporting multi-department use under governance.",c:["Private RAG and agentic workflows","Larger local models","Access control and monitoring","Multi-department launcher","DR backbone"]}
+  {tone:"mint",t:"Lab &amp; PoC",p:"~ 10 Lakh BDT",d:"7B–14B models and a small RAG demonstration on one department's documents."},
+  {tone:"sky",t:"Department Pilot",p:"~ 20 Lakh BDT",d:"14B–34B models, several RAG applications and early agentic flows."},
+  {tone:"yellow",t:"Enterprise Foundation",p:"~ 30–40 Lakh BDT",d:"Larger local models serving many departments, with monitoring and disaster recovery."}
 ];
-const CI_COSTS = [["GPU","Primary accelerator for inference and adapter training"],["Server &amp; RAM","PCIe lanes, reliability, expansion, document-processing memory"],["NVMe + NAS","Models, vectors, indexes, logs, retention and DR"],["UPS &amp; cooling","Sustained GPU workload protection and uptime hygiene"],["Inference stack","vLLM / TGI / Ollama / llama.cpp and API serving"],["Vector DB","Embeddings, metadata, retrieval and reranking"],["Monitoring","Access control, audit logs, GPU and request observability"],["Implementation","Deployment, documentation, staff training and support"]];
-const CI_CONTROLS = [["Role-based access and identity","Integration with the enterprise identity provider and per-application role definitions."],["Document-level permissions","Retrieval respects existing access controls; users see only the citations their role permits."],["Human-in-the-loop approval","Write actions and sensitive responses need explicit human approval before execution."],["Tool permission boundaries","Hardened boundaries around APIs, databases and MCP servers, with a deny-by-default posture."],["Prompt-injection testing","Threat modelling and adversarial testing for documents and tools that can influence agents."],["Audit logging and evaluation","Prompts, retrieved documents, tool calls, outputs and approvals, plus groundedness scoring."]];
-const CI_PHASES = [["Discovery","Use-case selection, document audit, data-sensitivity mapping, stakeholder interviews and success metrics.","Prioritised use cases"],["Proof of concept","One RAG or tool-calling prototype using sample documents and a limited user set.","Working demo and feedback"],["Pilot","Authentication, real documents, evaluation set, monitoring, approval workflow and departmental rollout.","Governed pilot"],["Production","Hardened infrastructure, enterprise system integration, user enablement and a defined support process.","Enterprise AI &amp; CoWork service"]];
-const CI_DELIVERABLES = ["Consolidated scope document (technical, commercial, demand)","AI use-case discovery matrix","RAG readiness assessment","Fine-tuning feasibility assessment","Agentic workflow opportunity map","Data and document readiness checklist","Security and governance checklist","Cloud / local / hybrid deployment recommendation","Budget-tier infrastructure recommendation","Phased PoC → pilot → production roadmap"];
-const CI_ADDONS = ["Full technical proposal","Vendor quotation comparison","Prototype RAG","n8n workflow demo","AI server specification","Security review","Staff training"];
 const CI_TEAM = [
   {init:"HB",img:"assets/hadi-bhuiyan.jpg",tone:"mint",n:"Hadi Bhuiyan",r:"Engagement Lead",o:"Co-Founder, CommEngine &amp; BuildNation",li:"linkedin.com/in/mahadib"},
   {init:"KT",tone:"sky",n:"Kanij Fatema Tamanna",r:"Software Solution Architect",o:"ImpactEngine; CommEngine Limited",li:"linkedin.com/in/kftamanna"},
@@ -5227,11 +5160,9 @@ const CI_TEAM = [
   {init:"TI",tone:"lilac",n:"Talemul Islam",r:"Workflow Automation Specialist",o:"Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz",li:"linkedin.com/in/talemul"},
   {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:"Former Infrastructure Expert at a2i and MySh",li:"linkedin.com/in/debabrata-sarkar"}
 ];
+const CI_DELIVERABLES = ["AI use-case discovery matrix","RAG readiness and fine-tuning feasibility","Data and document readiness checklist","Security and governance checklist","Deployment and infrastructure recommendation","Phased implementation roadmap"];
 function pageAIInference(){
-  const go = id => `href="#ci-${id}" onclick="document.getElementById('ci-${id}').scrollIntoView({behavior:'smooth',block:'start'});return false"`;
-  const nn = i => String(i+1).padStart(2,'0');
-  const secs = [["work","Workstreams"],["approach","Approach"],["decisions","Decisions"],["sectors","Use cases"],["infra","Infrastructure"],["roadmap","Roadmap"],["deliver","Deliverables"],["team","Team"]];
-  const head = (id,label,title) => `<div class="gx-sechead"><span class="gx-pill gx-pill-dark">${nn(secs.findIndex(s=>s[0]===id))} · ${label}</span><h3>${title}</h3></div>`;
+  const head = (n,title) => `<div class="gx-sechead"><span class="gx-pill gx-pill-dark">${n}</span><h3>${title}</h3></div>`;
   const stack = [["launcher","Launcher","Internal users and approved partners"],["agents","Agents &amp; workflow sandbox","Tested behind approval gates"],["rag","RAG &amp; vector database","Answers with citations"],["inf","AI inference","Cloud · hybrid · on-premise"],["sys","Existing systems","ERP · TMS · HRMS · middleware"]];
   return `
     <h2 class="section-title gx-title">AI Inference<span>Enterprise AI &amp; CoWork consultancy</span></h2>
@@ -5239,11 +5170,11 @@ function pageAIInference(){
       <section class="ci-hero">
         <div class="ci-hero-in">
           <div class="ci-hero-txt">
-            <div class="ci-eyebrow"><span class="ci-flag">Consultancy</span><span>Implementation readiness</span></div>
+            <span class="ci-flag">Consultancy</span>
             <p class="ci-h">What to build first, where it runs, and <em>what it will cost</em></p>
-            <p class="ci-lead">A consulting engagement that takes regulated enterprises from broad AI interest to a defensible implementation roadmap, connected to the systems already in use.</p>
-            <div class="ci-cta"><a class="ci-btn" href="mailto:mahadib@buildnation.com.bd">Discuss an engagement →</a><a class="ci-btn ci-btn-line" ${go('approach')}>See the approach</a></div>
-            <p class="ci-for"><b>For</b> CTOs, CIOs, IT managers, AI and data teams, software leads and digital-transformation owners</p>
+            <p class="ci-lead">A consulting engagement that takes regulated enterprises from broad AI interest to a defensible implementation roadmap.</p>
+            <div class="ci-cta"><a class="ci-btn" href="mailto:mahadib@buildnation.com.bd">Discuss an engagement →</a></div>
+            <p class="ci-for"><b>For</b> CTOs, CIOs, IT managers, AI and data teams, and digital-transformation owners</p>
           </div>
           <figure class="ci-stack" aria-label="The enterprise AI stack covered by the consultancy">
             <figcaption>The stack under review</figcaption>
@@ -5254,66 +5185,38 @@ function pageAIInference(){
           </figure>
         </div>
       </section>
-      <div class="ci-stats">
-        <div style="--c:#17b26a"><b>5</b><span>Workstreams</span></div>
-        <div style="--c:#f9c74f"><b>4</b><span>Sectors mapped</span></div>
-        <div style="--c:#0f2a3a"><b>3</b><span>Infrastructure tiers</span></div>
-        <div style="--c:#17b26a"><b>1</b><span>Scope, cost and roadmap document</span></div>
-      </div>
-      <nav class="ga-jump" aria-label="Sections">${secs.map(([id,t],i)=>`<a ${go(id)}><span>${nn(i)}</span>${t}</a>`).join('')}</nav>
 
-      <section class="ci-sec" id="ci-work">
-        ${head('work','Workstreams','Five workstreams, one coordinated outcome')}
-        <div class="gx-grid">${CI_WORKSTREAMS.map((w,i)=>`<article class="gx-card gx-${w.tone}"><div class="gx-card-top"><span class="gx-num">${nn(i)}</span></div><h4>${w.t}</h4><p>${w.d}</p></article>`).join('')}
-          <article class="gx-card gx-navy"><div class="gx-card-top"><span class="gx-tag">THE CENTRAL QUESTION</span></div><h4>What should be built first, and how is risk kept low?</h4><p>Which AI and CoWork system comes first, what infrastructure it requires, and how the implementation is phased to create measurable business value.</p></article>
+      <section id="ci-decisions">
+        ${head('01','What gets decided')}
+        <div class="ci-decs">${CI_DECISIONS.map(m=>`<article class="gx-card gx-${m.tone}"><h4>${m.t}</h4><p>${m.d}</p><div class="ci-tech">${m.tech.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('')}</div>
+      </section>
+
+      <section id="ci-path">
+        ${head('02','From discovery to production')}
+        <div class="ci-span"><span>The consultation</span><span>Implementation that follows</span></div>
+        <ol class="ci-phases">${CI_PATH.map(s=>`<li><h4>${s.t}</h4><p>${s.d}</p></li>`).join('')}</ol>
+      </section>
+
+      <section id="ci-sectors">
+        ${head('03','High-value use cases by sector')}
+        <div class="ci-sectors">${CI_SECTORS.map(s=>`<article class="ci-sector gx-${s.tone}"><h4>${s.t}</h4><ul>${s.c.map(c=>`<li>${c}</li>`).join('')}</ul></article>`).join('')}</div>
+      </section>
+
+      <section id="ci-infra">
+        ${head('04','Indicative budget tiers')}
+        <div class="gx-band ci-tiers">${CI_TIERS.map(t=>`<div class="gx-${t.tone}"><b>${t.p}</b><h4>${t.t}</h4><p>${t.d}</p></div>`).join('')}
+          <p class="ci-note">Planning envelopes, not quotations. The scope document prices GPU, server, storage, power and cooling, software, monitoring and implementation at current vendor rates.</p>
         </div>
       </section>
 
-      <section class="ci-sec" id="ci-approach">
-        ${head('approach','Approach','How the engagement runs')}
-        <div class="gx-band"><ol class="ci-steps">${CI_STEPS.map((s,i)=>`<li><span class="ci-dot">${i+1}</span><h4>${s.t}</h4><p>${s.d}</p><span class="ci-out">${s.out}</span></li>`).join('')}</ol></div>
-      </section>
-
-      <section class="ci-sec" id="ci-decisions">
-        ${head('decisions','Decisions','The technical decisions covered')}
-        <div class="gx-band ci-decs">${CI_DECISIONS.map((m,i)=>`<article class="ci-dec"><span class="gx-num">${nn(i)}</span><div><h4>${m.t}</h4><p>${m.d}</p><div class="ci-tech">${m.tech.map(x=>`<span>${x}</span>`).join('')}</div></div><div class="ci-settle"><b>What gets settled</b><ul>${m.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('')}</div>
-      </section>
-
-      <section class="ci-sec" id="ci-sectors">
-        ${head('sectors','Use cases','High-value use cases by sector')}
-        <div class="ci-sectors">${CI_SECTORS.map(s=>`<article class="ci-sector gx-${s.tone}"><h4>${s.t}</h4><ul>${s.c.map(([c,t])=>`<li><span>${c}</span><small>${t}</small></li>`).join('')}</ul></article>`).join('')}</div>
-        <p class="ci-note"><b>Why these four:</b> each has a document-heavy operating model, a regulatory or audit perimeter, and a legacy estate that new AI must integrate with, not replace prematurely. The list is narrowed to match the client's documents, integrations and data sensitivity. FT = fine-tuning.</p>
-      </section>
-
-      <section class="ci-sec" id="ci-infra">
-        ${head('infra','Infrastructure','Indicative infrastructure tiers')}
-        <div class="gx-grid">${CI_TIERS.map(t=>`<article class="gx-card gx-${t.tone}"><div class="gx-card-top"><span class="gx-pill gx-pill-dark">${t.n}</span><b class="ci-price">${t.p}</b></div><h4>${t.t}</h4><p>${t.d}</p><ul class="ci-caps">${t.c.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('')}</div>
-        <p class="ci-note"><b>Planning envelopes, not quotations.</b> Final hardware follows current vendor pricing, warranty terms, power and cooling constraints, and the target workload set in the technical scope.</p>
-        <div class="gx-band ci-costs"><h4>Cost elements priced in the scope document</h4><dl>${CI_COSTS.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>
-      </section>
-
-      <section class="ci-sec" id="ci-roadmap">
-        ${head('roadmap','Roadmap','From discovery to production, under governance')}
-        <ol class="ci-phases">${CI_PHASES.map(([t,d,o],i)=>`<li><small>Phase ${i+1}</small><h4>${t}</h4><p>${d}</p><b>→ ${o}</b></li>`).join('')}</ol>
-        <div class="gx-band ci-gov"><h4>Security and governance controls in scope</h4><ul>${CI_CONTROLS.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul></div>
-      </section>
-
-      <section class="ci-sec" id="ci-deliver">
-        ${head('deliver','Deliverables','What the client takes away')}
-        <div class="ci-deliver">
-          <div class="ci-dl-main"><ul>${CI_DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul></div>
-          <aside class="ci-dl-side"><span class="gx-pill gx-pill-dark">Optional add-ons</span><p>Available beyond the consultation, when the scope calls for them.</p><div class="gx-pills">${CI_ADDONS.map(a=>`<span class="gx-pill">${a}</span>`).join('')}</div></aside>
-        </div>
-      </section>
-
-      <section class="ci-sec" id="ci-team">
-        ${head('team','Team','The consulting team')}
-        <div class="ci-team">${CI_TEAM.map(p=>`<article class="ci-person"><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4>${p.n}</h4><b>${p.r}</b><p>${p.o}</p><a href="https://${p.li}" target="_blank" rel="noopener">LinkedIn ↗</a></div></article>`).join('')}</div>
+      <section id="ci-team">
+        ${head('05','The consulting team')}
+        <div class="gx-band ci-team">${CI_TEAM.map(p=>`<article><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4><a href="https://${p.li}" target="_blank" rel="noopener">${p.n}</a></h4><b>${p.r}</b><p>${p.o}</p></div></article>`).join('')}</div>
       </section>
 
       <section class="ci-foot">
-        <div><small>Next step</small><p class="ci-foot-h">Agree the scope of the engagement, share document samples under NDA, and name the client's working team.</p></div>
-        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>Engagement Lead · BuildNation Limited</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a><span>FutureMind AI Group, a BuildCon® initiative</span></div>
+        <div><h4>What the client receives</h4><ul>${CI_DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul><p>Optional: prototype RAG, n8n workflow demo, vendor quotation comparison, AI server specification, security review, staff training.</p></div>
+        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>BuildNation Limited</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a><span>FutureMind AI Group, a BuildCon® initiative</span></div>
       </section>
     </div>`;
 }
