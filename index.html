@@ -4040,8 +4040,14 @@ function pageResources(){
     </article>`).join('');
   return `
     <h2 class="section-title">Resources</h2>
-    <p class="section-sub">Concept notes and curated free courses for self-paced learning</p>
+    <p class="section-sub">Concept notes, VAT compliance articles and curated free courses</p>
 
+    <div class="blog-topics" role="toolbar" aria-label="Resource sections">
+      <button type="button" class="blog-topic rs-tab active" data-tab="general" aria-pressed="true" onclick="showResourceTab('general')">General</button>
+      <button type="button" class="blog-topic rs-tab" data-tab="parenting" aria-pressed="false" onclick="showResourceTab('parenting')">Parenting</button>
+    </div>
+
+    <div class="rs-panel" data-panel="general">
     <div class="sub-label"><h3>Concept note</h3><div class="sub-label-line"></div></div>
     <article class="rs-concept">
       <span class="event-type">Concept</span>
@@ -4063,8 +4069,34 @@ function pageResources(){
       </div>
     </article>
 
+    <div class="sub-label"><h3>VAT Compliance</h3><div class="sub-label-line"></div></div>
+    <div class="blog-list">${BLOG_POSTS.filter(b=>b.tags.includes('VAT Compliance')).map((b,i)=>`
+      <button type="button" class="blog-card bc-c${i%4}" onclick="showPage('${b.id}')">
+        <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
+        <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
+        <div class="blog-card-sub" lang="${b.lang}">${b.dek}</div>
+        <div class="blog-card-cta">Read article →</div>
+      </button>`).join('')}</div>
+
     <div class="sub-label"><h3>Courses</h3><div class="sub-label-line"></div></div>
-    <div class="rs-courses">${courses}</div>`;
+    <div class="rs-courses">${courses}</div>
+    </div>
+
+    <div class="rs-panel" data-panel="parenting" hidden>
+    <div class="blog-list">${BLOG_POSTS.filter(b=>b.tags.includes('Parenting') && b.resourceOnly).map((b,i)=>`
+      <button type="button" class="blog-card bc-c${i%4}" onclick="showPage('${b.id}')">
+        <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
+        <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
+        <div class="blog-card-sub" lang="${b.lang}">${b.dek}</div>
+        <div class="blog-card-cta">Read article →</div>
+      </button>`).join('')}</div>
+    </div>`;
+}
+function showResourceTab(key){
+  document.querySelectorAll('.rs-tab').forEach(el=>{
+    const on = el.dataset.tab === key; el.classList.toggle('active', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.rs-panel').forEach(el=>{ el.hidden = el.dataset.panel !== key; });
 }
 
 function pageAbout(){
@@ -6850,6 +6882,94 @@ const BLOG_POSTS = [
     ]
   },
   {
+    id:"blog-vat-mushak-63-signature",
+    lang:"bn",
+    title:"ভ্যাট চালানপত্রে (মূসক-৬.৩) কি সবসময় রাজস্ব কর্মকর্তার স্বাক্ষর লাগে?",
+    dek:"কোন তিন ধরনের সরবরাহে প্রত্যয়িত চালান দরকার, কেন দরকার, আর অনলাইন দাখিলে কী নিয়ম।",
+    date:"24 December 2026",
+    readTime:"২ মিনিট",
+    tags:["VAT Compliance", "VAT", "Mushak 6.3", "VDS", "Bangladesh"],
+    hashtags:["#VAT", "#VATCompliance", "#Mushak63", "#VDS", "#Bangladesh"],
+    shareSummary:["সব মূসক-৬.৩ চালানে কর্মকর্তার স্বাক্ষর লাগে না।", "উৎসে কর্তন বিধিতে প্রত্যয়নের শর্ত তিন ধরনের সরবরাহে।", "বিজ্ঞাপন, টিভি ও অনলাইন অনুষ্ঠান, আর আসবাব উৎপাদক।"],
+    metaTitle:"Mushak 6.3 and officer signature: when attestation is needed (Bangla) | Hadi Bhuiyan",
+    metaDesc:"A VAT compliance note on Bangladesh VDS Rules: the three supplies that need an attested Mushak 6.3, and what applies to online filing.",
+    summary:"Only three kinds of supply need a revenue officer's attestation on Mushak 6.3 to avoid VAT deduction at source.",
+    body:`
+<p>অনেক করদাতার ধারণা, ভ্যাট সংক্রান্ত কাগজে রাজস্ব কর্মকর্তার স্বাক্ষর ছাড়া চলে না। মূসক-৬.৩ চালানপত্রের ক্ষেত্রে ধারণাটি সাধারণভাবে ঠিক নয়।</p>
+<p>উৎসে মূসক কর্তন ও আদায় বিধিমালা, ২০২৫-এর বিধি ৫-এ তিন ধরনের সরবরাহের জন্য প্রত্যয়িত চালানের শর্ত রাখা হয়েছে। এই শর্ত পূরণ হলে ক্রেতাকে উৎসে মূসক (VDS) কর্তন করতে হয় না।</p>
+<h2>যে তিন ক্ষেত্রে প্রত্যয়ন দরকার</h2>
+<table class="sg-table">
+<thead><tr><th>সরবরাহ</th><th>শর্ত</th></tr></thead>
+<tbody>
+<tr><td>বিজ্ঞাপনী সংস্থার সেবা</td><td data-l="শর্ত">রাজস্ব কর্মকর্তা বা সহকারী রাজস্ব কর্মকর্তার প্রত্যয়িত মূসক-৬.৩</td></tr>
+<tr><td>টেলিভিশন ও অনলাইন সম্প্রচার মাধ্যমে অনুষ্ঠান সরবরাহ</td><td data-l="শর্ত">রাজস্ব কর্মকর্তা বা সহকারী রাজস্ব কর্মকর্তার প্রত্যয়িত মূসক-৬.৩</td></tr>
+<tr><td>আসবাবপত্র উৎপাদকের সরবরাহ</td><td data-l="শর্ত">চালানে ১৫% মূসক দেখাতে হবে এবং চালানটি প্রত্যয়িত হতে হবে</td></tr>
+</tbody>
+</table>
+<h2>ক্রেতা উৎসে কর্তনকারী না হলে</h2>
+<p>প্রত্যয়নের শর্তটি এসেছে উৎসে কর্তন থেকে অব্যাহতির বিধানে। তাই ক্রেতা উৎসে কর্তনকারী সত্তা না হলে এই প্রত্যয়নের প্রয়োজন দেখা যায় না। এটি বিধির উদ্দেশ্য থেকে করা ব্যাখ্যা।</p>
+<h2>দাখিলপত্র ও ট্রেজারি চালান</h2>
+<p><a href="https://bangla.bdnews24.com/economy/1ffe8adc4875" target="_blank" rel="noopener">২০২৪ সালে প্রকাশিত এনবিআরের ঘোষণা</a> অনুযায়ী, অনলাইনে দাখিলপত্র জমা দিলে ভ্যাট অফিসে গিয়ে সেটি সত্যায়িত করাতে হয় না। অনলাইনে দাখিলের ক্ষেত্রে ট্রেজারি চালানেও একই বিধান প্রযোজ্য।</p>
+<p>হার্ডকপি দাখিলের বিষয়ে এই লেখার যাচাইয়ে সরাসরি কোনো সরকারি নির্দেশ পাওয়া যায়নি। তাই কাগজে জমা দেওয়ার আগে সংশ্লিষ্ট সার্কেল থেকে নিশ্চিত হওয়া ভালো।</p>
+<h2>চালান দেওয়ার আগে মিলিয়ে নেওয়ার ধাপ</h2>
+<ol>
+<li>সরবরাহটি ওপরের তিন ধরনের মধ্যে পড়ে কি না দেখা।</li>
+<li>ক্রেতা উৎসে কর্তনকারী সত্তা কি না জেনে নেওয়া।</li>
+<li>দুটোর উত্তরই হ্যাঁ হলে, সরবরাহের আগে চালান প্রত্যয়নের ব্যবস্থা করা।</li>
+<li>অন্য ক্ষেত্রে স্বাক্ষর চাওয়া হলে কোন বিধির ভিত্তিতে চাওয়া হচ্ছে তা জানতে চাওয়া।</li>
+</ol>
+<h2>সূত্র</h2>
+<ul>
+<li><a href="https://www.taxvatpoint.com/rule-5-of-vds-rules-2025-for-fy-2026-2027-bangladesh/" target="_blank" rel="noopener">VDS বিধিমালা ২০২৫, বিধি ৫ (অর্থবছর ২০২৬-২৭), TaxVATpoint</a></li>
+<li><a href="https://taxsummaries.pwc.com/bangladesh/corporate/other-taxes" target="_blank" rel="noopener">PwC Worldwide Tax Summaries: Bangladesh, Other taxes</a></li>
+<li><a href="https://bangla.bdnews24.com/economy/1ffe8adc4875" target="_blank" rel="noopener">bdnews24.com: অনলাইনে দেওয়া ভ্যাট রিটার্নের হার্ডকপি প্রসঙ্গে</a></li>
+</ul>
+<p><em>এটি সাধারণ তথ্য, কর বা আইনি পরামর্শ নয়। বিধি পরিবর্তন হতে পারে, তাই সিদ্ধান্ত নেওয়ার আগে সর্বশেষ গেজেট বা কর পরামর্শকের সাথে মিলিয়ে নেওয়া প্রয়োজন।</em></p>
+`,
+    related:[
+      {label:"All resources →",page:"resources"},
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
+  {
+    id:"blog-teenage-life-skills",
+    resourceOnly:true,
+    lang:"bn",
+    title:"টিনএজ সন্তানের জীবনদক্ষতা: ঘরে কোথা থেকে শুরু করা যায়",
+    dek:"১৩টি দক্ষতা চার ভাগে, আর পরিবারে চর্চা শুরুর কয়েকটি ধাপ।",
+    date:"24 December 2026",
+    readTime:"২ মিনিট",
+    tags:["Parenting"],
+    metaTitle:"Life skills for teenagers: where parents can start (Bangla) | Hadi Bhuiyan",
+    metaDesc:"Thirteen life skills for teenagers in four groups, with a few steps to start at home.",
+    summary:"Thirteen life skills for teenagers and simple steps to practise them at home.",
+    body:`
+<p>শুধু রেজাল্ট দিয়ে সব হয় না। গুছিয়ে কথা বলা, মন খারাপ সামলানো, টাকার হিসাব রাখা, এগুলোও শেখার জিনিস।</p>
+<p>এখানের তালিকাটা নেওয়া হয়েছে Teenage Life Skill Academy-র কোর্সের বিষয় থেকে। ওখানে ১৪টা বলা হলেও শেষেরটা আসলে সার্টিফিকেট আর অনুষ্ঠান, তাই দক্ষতা ধরা হলো ১৩টা।</p>
+<table class="sg-table">
+<thead><tr><th>ভাগ</th><th>দক্ষতা</th></tr></thead>
+<tbody>
+<tr><td>নিজেকে জানা</td><td data-l="দক্ষতা">সাইকোমেট্রিক টেস্ট ও ক্যারিয়ার ভাবনা, আবেগ সামলানো, রাগ ও সময় ব্যবস্থাপনা</td></tr>
+<tr><td>মানুষের সাথে চলা</td><td data-l="দক্ষতা">পাবলিক স্পিকিং, সামাজিক দক্ষতা, জেন্ডার বিষয়ে শিক্ষা, সাজগোজ-শিষ্টাচার-পরিচ্ছন্নতা</td></tr>
+<tr><td>সুস্থ ও নিরাপদ থাকা</td><td data-l="দক্ষতা">স্বাস্থ্য, উদ্বেগ ও বিষণ্নতা বিষয়ে সচেতনতা, সোশ্যাল মিডিয়া সচেতনতা, আত্মরক্ষা</td></tr>
+<tr><td>বাস্তব কাজ</td><td data-l="দক্ষতা">সমস্যা সমাধান, টাকা ব্যবস্থাপনা, উদ্যোক্তা দক্ষতা</td></tr>
+</tbody>
+</table>
+<style>.pt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 28px;font-family:"Hind Siliguri",var(--sans)}.pt-box{aspect-ratio:1;border:2.5px solid #0f2a3a;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#0f2a3a}.pt-box b{font-size:28px;line-height:1}.pt-box span{font-size:16px;line-height:1.45}.pt-box.bx1{background:#f9c74f}.pt-box.bx2{background:#e3f5ea}.pt-box.bx3{background:#faf6ec}@media(max-width:700px){.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<h2>ঘরেই যেভাবে শুরু করা যায়</h2>
+<div class="pt-grid">
+<div class="pt-box bx1"><b>১</b><span>একসাথে বসে এক-দুইটা দক্ষতা বেছে নেওয়া যায়</span></div>
+<div class="pt-box bx2"><b>২</b><span>ছোট দায়িত্ব দেওয়া যায়, যেমন হাতখরচের হিসাব</span></div>
+<div class="pt-box bx3"><b>৩</b><span>আগে পুরো কথাটা শোনা যায়, বিচার পরে</span></div>
+<div class="pt-box bx4"><b>৪</b><span>সপ্তাহে একদিন একটু গল্প করা যায়, কতটা এগোলো</span></div>
+</div>
+<p><em>অনেকদিন ধরে মন খারাপ, ভয় বা আচরণে বড় বদল চোখে পড়লে শুধু ট্রেনিং দিয়ে হয় না। তখন একজন মানসিক স্বাস্থ্য বিশেষজ্ঞের সাথে কথা বলা দরকার।</em></p>
+`,
+    related:[
+      {label:"All resources →",page:"resources"}
+    ]
+  },
+  {
     id:"blog-claude-vat-bin",
     pinLast:2,
     lang:"bn",
@@ -7949,6 +8069,7 @@ BLOG_POSTS.sort((a,b)=>(+a.pinLast||0)-(+b.pinLast||0));
 
 // Topic filter for the Thoughts page: broad topics built from each post's tags.
 const THOUGHT_TOPICS = [
+  {key:'vat',      label:'#VATCompliance', tags:['VAT Compliance']},
   {key:'cyber',    label:'#CyberSecurity', tags:['Cyber Security','Post-Quantum Cryptography','Passkey','Gmail','Google Account']},
   {key:'agents',   label:'#AIAgents',      tags:['AI Agents','AI Skills','Institutional AI','RAG','Tools','Developer Tools','Free Tools']},
   {key:'training', label:'#AITraining',    tags:['AI Training','Learning and Development','Education','Memory Management']},
@@ -7969,14 +8090,15 @@ function filterThoughts(key){
   const c = document.getElementById('blog-topic-count'); if(c) c.textContent = n + (n === 1 ? ' post' : ' posts');
 }
 function pageBlog(){
-  const topicCount = k => BLOG_POSTS.filter(b=>thoughtTopics(b).includes(k)).length;
+  const listed = BLOG_POSTS.filter(b=>!b.resourceOnly);
+  const topicCount = k => listed.filter(b=>thoughtTopics(b).includes(k)).length;
   const topicBar = `
     <div class="blog-topics" role="toolbar" aria-label="Filter by topic">
-      <button type="button" class="blog-topic active" data-topic="all" aria-pressed="true" onclick="filterThoughts('all')">All <span>${BLOG_POSTS.length}</span></button>
+      <button type="button" class="blog-topic active" data-topic="all" aria-pressed="true" onclick="filterThoughts('all')">All <span>${listed.length}</span></button>
       ${THOUGHT_TOPICS.filter(t=>topicCount(t.key)).map(t=>`<button type="button" class="blog-topic" data-topic="${t.key}" aria-pressed="false" onclick="filterThoughts('${t.key}')">${t.label} <span>${topicCount(t.key)}</span></button>`).join('')}
-      <span id="blog-topic-count" class="blog-topic-count" aria-live="polite">${BLOG_POSTS.length} posts</span>
+      <span id="blog-topic-count" class="blog-topic-count" aria-live="polite">${listed.length} posts</span>
     </div>`;
-  const cards = BLOG_POSTS.map((b,i)=>`
+  const cards = listed.map((b,i)=>`
     <button type="button" class="blog-card bc-c${i%4}" data-topics="${thoughtTopics(b).join(' ')}" onclick="showPage('${b.id}')">
       <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
       <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
@@ -8068,7 +8190,7 @@ function pageBlogPost(b){
   return `
     <div class="blog-crumb" role="navigation" aria-label="Breadcrumb">
       <a href="/" onclick="showPage('about');return false">Home</a><span class="sep">/</span>
-      <a href="/thoughts" onclick="showPage('thoughts');return false">Thoughts</a><span class="sep">/</span>
+      <a href="/${b.resourceOnly?'resources':'thoughts'}" onclick="showPage('${b.resourceOnly?'resources':'thoughts'}');return false">${b.resourceOnly?'Resources':'Thoughts'}</a><span class="sep">/</span>
       <span class="cur" lang="${b.lang}" aria-current="page">${b.title}</span>
     </div>
     <article class="blog-article" lang="${b.lang}">
@@ -8091,7 +8213,7 @@ function pageBlogPost(b){
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${related}</div>
       </div>
     </article>
-    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('thoughts')">← All thoughts</button>`;
+    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('${b.resourceOnly?'resources':'thoughts'}')">← All ${b.resourceOnly?'resources':'thoughts'}</button>`;
 }
 
 function pageAI4SG(){
