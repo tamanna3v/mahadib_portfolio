@@ -6818,6 +6818,55 @@ function pageEasyFlow(){
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
   {
+    id:"blog-claude-vat-bin",
+    lang:"bn",
+    title:"Claude-এর বিলে ১৫% VAT: BIN যোগ করলে ফেরত মিলতে পারে, কিন্তু দায় কি শেষ?",
+    dek:"বিলিংয়ে BIN যোগ করার ৫টি ধাপ, পুরোনো বিলের VAT ফেরত নিয়ে সতর্কতা, আর reverse charge-এর যে হিসাবটা ভুললে চলবে না।",
+    date:"24 December 2026",
+    readTime:"৩ মিনিট",
+    tags:["Claude", "VAT", "BIN", "Tax", "Bangladesh"],
+    hashtags:["#Claude", "#VAT", "#BIN", "#Bangladesh", "#ReverseCharge"],
+    shareSummary:["Claude-এর বিলে ১৫% VAT? ব্যবসার BIN থাকলে অ্যাকাউন্টে যোগ করা যায়।", "পুরোনো বিলের টাকা ফেরতের নিশ্চয়তা নেই।", "Reverse charge-এ VAT-এর দায় দেশের ক্রেতার দিকে সরে আসে।"],
+    metaTitle:"Claude bills in Bangladesh: adding a BIN, the 15% VAT and reverse charge (Bangla) | Hadi Bhuiyan",
+    metaDesc:"How to add a BIN to a Claude Pro or Max account, why refunds on past invoices are not guaranteed, and what reverse-charge VAT means for a Bangladeshi business.",
+    summary:"Adding a BIN can remove the 15% VAT from Claude invoices, but under reverse charge the liability moves to the Bangladeshi buyer.",
+    body:`
+<p>Claude Pro বা Max-এর বিলে বাংলাদেশের ব্যবহারকারীদের ১৫% VAT যোগ হতে দেখা যায়। ব্যবসার BIN (Business Identification Number) থাকলে সেটা অ্যাকাউন্টে যোগ করা যায়।</p>
+<p>Claude Community-তে এক ব্যবহারকারী জানিয়েছেন, BIN যোগ করার পরদিনই তিনি আগের কয়েক মাসের বিল মিলিয়ে প্রায় ৭২ ডলার VAT ফেরত পাওয়ার ইমেইল পেয়েছেন। খবরটা ভালো, তবে পুরো ছবিটা আরেকটু বড়।</p>
+<h2>BIN যোগ করার ধাপ</h2>
+<ol>
+<li>Claude-এ লগ ইন করে <strong>Settings</strong> খুলুন।</li>
+<li><strong>Billing</strong>-এ যান।</li>
+<li>পেমেন্ট মেথডের পাশে <strong>Update</strong> চাপুন।</li>
+<li><strong>Tax ID / VAT ID</strong> ঘরে ব্যবসার BIN লিখুন।</li>
+<li><strong>Save</strong> চাপুন।</li>
+</ol>
+<h2>পুরোনো বিলের VAT ফেরত আসবে?</h2>
+<p>নিশ্চয়তা নেই। <a href="https://support.claude.com/en/articles/9889408-add-or-update-your-paid-claude-account-s-tax-or-vat-id" target="_blank" rel="noopener">Claude Help Center</a> বলছে, বিলিং তথ্যের পরিবর্তন শুধু পরের বিলগুলোতে কার্যকর হয়, পুরোনো ইনভয়েস বদলানো হয় না।</p>
+<p>ওই ব্যবহারকারী তবু পুরোনো বিলের টাকা ফেরত পেয়েছেন, একই কার্ডে। এটাকে নিয়ম না ধরে একজনের অভিজ্ঞতা হিসেবে দেখা ভালো।</p>
+<h2>আসল কথা: VAT মাফ হয় না, দায় সরে আসে</h2>
+<p>একে বলে <strong>reverse charge</strong>। বিদেশি প্রতিষ্ঠান VAT না নিলে সেই VAT দেশের ক্রেতার পক্ষ থেকে সরকারের কোষাগারে জমা হওয়ার কথা।</p>
+<p><a href="https://lookuptax.com/tax-changes/bangladesh/imported-services-reverse-charge-2026" target="_blank" rel="noopener">Finance Act 2026-এর পরিবর্তন</a> অনুযায়ী, ১ জুলাই ২০২৬ থেকে প্রথম তফসিলে ছাড় পাওয়া সেবা বাদে সব আমদানি করা সেবায় ১৫% VAT প্রযোজ্য। বিদেশে টাকা পাঠানো ব্যাংক বা অনুমোদিত ডিলারের সেই VAT কেটে জমা দেওয়ার কথা।</p>
+<p>সেবাটি ব্যবসার কাজে ব্যবহার হলে এই VAT-এর <strong>input tax credit</strong> নেওয়ার সুযোগ থাকে। তবে শর্ত আছে। তাই ফেরত আসা টাকাকে সরাসরি লাভ ধরে নেওয়া ঠিক নয়।</p>
+<h2>BIN যোগ করার আগে যা দেখে নেওয়া দরকার</h2>
+<table class="sg-table">
+<thead><tr><th>প্রশ্ন</th><th>কেন জরুরি</th></tr></thead>
+<tbody>
+<tr><td>BIN কি নিজের ব্যবসার?</td><td>অন্যের বা অন্য প্রতিষ্ঠানের BIN দেওয়া যাবে না।</td></tr>
+<tr><td>সাবস্ক্রিপশনটা কি ব্যবসার কাজে?</td><td>ব্যক্তিগত ব্যবহারে input credit-এর যুক্তি থাকে না।</td></tr>
+<tr><td>ব্যাংক কি কার্ড পেমেন্টে VAT কাটছে?</td><td>কার্ড স্টেটমেন্ট আর ট্রেজারি চালান মিলিয়ে দেখা দরকার।</td></tr>
+<tr><td>VAT রিটার্নে কীভাবে দেখানো হবে?</td><td>ট্যাক্স কনসালট্যান্টের কাছ থেকে নিশ্চিত হওয়া দরকার।</td></tr>
+</tbody>
+</table>
+<h2>শেষ কথা</h2>
+<p>ব্যবসার BIN থাকলে এবং Claude ব্যবসার কাজে লাগলে তথ্যটা যোগ করা যুক্তিসঙ্গত। তবে আগে হিসাবটা বুঝে নেওয়া ভালো।</p>
+<p><em>এটি সাধারণ তথ্য, কর বা আইনি পরামর্শ নয়। আইনের ব্যাখ্যা নেওয়া হয়েছে একটি তৃতীয় পক্ষের কর-তথ্য সাইট থেকে। সিদ্ধান্তের আগে NBR-এর মূল বিধান বা ট্যাক্স কনসালট্যান্টের সাথে মিলিয়ে নিন।</em></p>
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
+  {
     id:"blog-facebook-security-settings",
     lang:"bn",
     title:"ডিজিটাল সিকিউরিটি ২: ফেসবুক যেন আপনার ফোনের সব ছবি না দেখে, ধাপে ধাপে ছবিসহ",
