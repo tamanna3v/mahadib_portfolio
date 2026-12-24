@@ -7500,6 +7500,29 @@ const BLOG_POSTS = [
 .st .st-intro{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--st-navy)}
 .st .st-warn{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--st-navy);background:var(--st-cream);border:2px dashed rgba(15,42,58,.35);border-radius:12px;padding:10px 12px}
 .st .st-save{margin:10px 0 0;display:inline-block;font-size:17px;font-weight:600;background:var(--st-yellow);border:2.5px solid var(--st-navy);border-radius:14px;padding:8px 14px;box-shadow:3px 3px 0 var(--st-navy)}
+.st .st-tree{position:relative;margin:0 0 26px;padding-left:34px}
+.st .st-tree::before{content:"";position:absolute;left:14px;top:34px;bottom:34px;border-left:3px solid var(--st-green);border-radius:3px}
+.st .st-root{position:relative;margin:0 0 22px -34px;display:inline-flex;align-items:center;gap:12px;background:var(--st-navy);color:#fff;border-radius:999px;padding:8px 20px 8px 8px;font-size:18px;font-weight:600;line-height:1.2;box-shadow:0 0 0 4px var(--st-gtint)}
+.st .st-root small{display:block;font-size:12.5px;font-weight:500;opacity:.8}
+.st .st-root-ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--st-yellow);color:var(--st-navy);border:3px solid var(--st-green);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.st .st-tree .st-group{position:relative;display:grid;grid-template-columns:minmax(170px,210px) 1fr;align-items:center;gap:12px 26px;margin:0 0 18px}
+.st .st-tree .st-group::before{content:"";position:absolute;left:-20px;top:50%;width:20px;border-top:3px solid var(--st-green)}
+.st .st-tree .st-gh{margin:0;justify-content:flex-start;background:#fff;border:2.5px solid var(--st-green);border-radius:999px;padding:6px 14px 6px 6px;font-size:15px;box-shadow:2px 2px 0 var(--st-navy)}
+.st .st-tree .st-gh::after{display:none}
+.st .st-tree .st-gh small{display:block}
+.st .st-tree .st-gn{flex-basis:26px;height:26px;font-size:12.5px;border-width:2px}
+.st .st-tree .st-grid{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.st .st-tree .st-grid::before{content:"";position:absolute;left:-26px;top:50%;width:26px;border-top:2px dashed var(--st-green)}
+.st .st-tree .st-card{width:104px;min-width:0;align-items:center;text-align:center;gap:4px;padding:10px 6px 8px;border-radius:16px;border-width:2px;box-shadow:2px 2px 0 var(--st-navy)}
+.st .st-tree .st-top{flex-direction:column;gap:6px}
+.st .st-tree .st-mono{flex-basis:auto;width:44px;height:44px;border-radius:12px;font-size:16px}
+.st .st-tree .st-name{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.st .st-tree .st-role{font-size:11px;margin-top:2px}
+.st .st-tree .st-foot{justify-content:center;padding-top:2px}
+.st .st-tree .st-tags{display:none}
+.st .st-tree .st-price{font-size:11px;padding:0 7px;border-width:1.5px;white-space:normal;line-height:1.3}
+.st .st-tree .st-top>div{min-width:0;width:100%}
+@media (max-width:700px){.st .st-tree .st-group{grid-template-columns:1fr}.st .st-tree .st-group::before{top:20px}.st .st-tree .st-grid::before{display:none}.st .st-tree .st-card{width:calc(33.33% - 7px)}.st .st-tree .st-card{padding:10px 3px 8px}.st .st-tree .st-name{font-size:11.5px;overflow-wrap:normal;word-break:keep-all}.st .st-tree .st-role{font-size:10.5px}.st .st-tree .st-price{font-size:10px;white-space:nowrap;padding:0 5px}}
 @keyframes st-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes st-count{from{transform:translateY(0)}to{transform:translateY(-4em)}}
 @supports (animation-timeline:view()){
@@ -7511,6 +7534,8 @@ const BLOG_POSTS = [
 @media (prefers-reduced-motion:reduce){.st .st-card,.st .st-total,.st .st-strip{animation:none!important}.st .st-card{transition:none}}
 </style>
 <section class="st" aria-label="প্রতিদিনের কাজে AI টুল: আমজনতা থেকে ডেভেলপার">
+<div class="st-tree">
+<div class="st-root"><span class="st-root-ic" aria-hidden="true">AI</span><span>প্রতিদিনের AI টুল স্ট্যাক<small>সহজ থেকে কঠিন</small></span></div>
 <div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">1</span><span>Everyday AI & Productivity <small>সবার জন্য</small></span></h3>
 <ul class="st-grid"><li class="st-card" style="--i:0;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">CG</span><div><span class="st-name">ChatGPT</span><span class="st-role">AI assistant</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#AIAssistant</span></span></div></li>
 <li class="st-card" style="--i:1;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Ge</span><div><span class="st-name">Gemini</span><span class="st-role">AI assistant</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#AIAssistant</span></span></div></li>
@@ -7540,6 +7565,7 @@ const BLOG_POSTS = [
 <div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">6</span><span>Monitoring <small>ডেভেলপার</small></span></h3>
 <ul class="st-grid"><li class="st-card" style="--i:21;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ph</span><div><span class="st-name">PostHog</span><span class="st-role">analytics</span></div></div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Analytics</span></span></div></li>
 <li class="st-card" style="--i:22;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Se</span><div><span class="st-name">Sentry</span><span class="st-role">error tracking</span></div></div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#ErrorTracking</span></span></div></li></ul></div>
+</div>
 <div class="st-total"><div class="st-tl">Total</div><div class="st-big"><span aria-hidden="true">~$</span><span class="st-roll" aria-hidden="true"><span class="st-strip"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></span></span><span class="st-sr">~$20/month</span><small aria-hidden="true">/month</small></div></div>
 <div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">7</span><span>টাকা নেই? ফ্রি বিকল্প</span></h3>
 <ul class="st-grid st-fgrid"><li class="st-card st-fx" style="--i:23;--g:#e0f2ef"><p class="st-prob"><span class="st-pn" aria-hidden="true">1</span><span>Higgsfield বা HeyGen এর টাকা নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Dr</span><div><span class="st-sol">Solution:</span> <span class="st-name">Dreamina</span><span class="st-role">(প্রতিদিন ফ্রি ক্রেডিট, ভিডিও বানানো যায়)</span></div></div><p class="st-alt">আরেকটা অপশন Google Flow (প্রতিদিন ফ্রি ক্রেডিট)</p><div class="st-foot"><span class="st-links"><a href="https://dreamina.capcut.com" target="_blank" rel="noopener">dreamina.capcut.com ↗</a><a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow ↗</a></span><span class="st-tags"><span class="st-tag">#Video</span></span></div></li>
