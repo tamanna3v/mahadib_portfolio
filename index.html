@@ -43,7 +43,7 @@
       ],
       "worksFor": [
         {"@type": "Organization", "name": "BuildNation Limited", "url": "https://buildnation.com.bd"},
-        {"@type": "Organization", "name": "FutureMind.Ltd", "url": "https://futuremind.ltd"},
+        {"@type": "Organization", "name": "FutureMind AI", "description": "AI consulting and products by CommEngine Limited", "url": "https://futuremind.ltd"},
         {"@type": "Organization", "name": "CommEngine", "url": "https://commengine.xyz"}
       ],
       "alumniOf": {"@type": "CollegeOrUniversity", "name": "Chittagong University of Engineering and Technology (CUET)"},
@@ -87,7 +87,7 @@
         {
           "@type": "Question",
           "name": "What is FutureMind?",
-          "acceptedAnswer": {"@type": "Answer", "text": "FutureMind.Ltd is an AI solution and product company that delivers AI two ways: ready-to-use SaaS products (EasyFlow for interactive content delivery and Madevo for industrial AI agents) and custom-built private solutions (on-premise AI Inference and the EasyDO Application Launchpad). SaaS plans start at $29/month."}
+          "acceptedAnswer": {"@type": "Answer", "text": "FutureMind AI offers AI consulting and products by CommEngine Limited. It delivers AI two ways: ready-to-use SaaS products (EasyFlow for interactive content delivery and Madevo for industrial AI agents) and custom-built private solutions (on-premise AI Inference and the EasyDO Application Launchpad). SaaS plans start at $29/month."}
         },
         {
           "@type": "Question",
@@ -2632,6 +2632,7 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ci-av img{width:100%;height:100%;object-fit:cover}
 .ci-contact{display:flex;flex-direction:column;gap:3px;font-family:var(--sans);font-size:15px;color:#cfdfe7}
 .ci-contact b{font-size:20px;color:#fff}
+.ci-contact .ci-who{margin-top:10px;color:#fff}
 .ci .ci-contact a{color:var(--y);font-weight:600;text-decoration:none}
 .ci .ci-contact a:hover{text-decoration:underline}
 .ci .gx-sechead{flex-wrap:nowrap}
@@ -4901,7 +4902,7 @@ const TEAM_INTRO = {
   RA:["PhD Researcher (MSCA), The University of Manchester; Founder, Ruhul Engineering", "Earlier: Graduate Research Assistant, Marshall University; CEO, Tinkers Technologies", "Trustworthy AI, computer vision, IoT and AR"],
   TI:["Senior Software Engineering Manager, Safwan Bashundhara Global", "Earlier: Encoders Infotech, Millennium Information Solution, Praava Health, SSD Tech", "12+ years in software architecture, GenAI and workflow automation"],
   DS:["Independent infrastructure consultant", "Earlier: Infrastructure Management Expert, a2i; Solution Architect, Mysoft Heaven", "15+ years in IT; hosting for land.gov.bd, e-Nothi and MyGov"],
-  IJ:["Founder &amp; CEO, FactoryNext; Managing Director, Arthor Limited", "Member, BASIS Standing Committee for Startups", "12+ years in industrial IoT, embedded systems and automation"]
+  IJ:["Founder &amp; CEO, Factory Next; Managing Director, Arthor Limited", "Member, BASIS Standing Committee for Startups", "12+ years in industrial IoT, embedded systems and automation"]
 };
 const AIACC_FACILITATORS = [
   {key:"aisa",num:"01",tag:"AISA",name:"AI Strategy Accelerator",sub:"Leadership direction and AI strategy",accent:"#0d8c8a",soft:"#e3f4f3",
@@ -4982,9 +4983,9 @@ function aipaFacilitatorsHTML(){
   </style>
   <section class="fac" id="aipa-facilitators">
     <div class="fac-in">
-      <span class="fac-pill">FACILITATORS</span><span class="fac-eyebrow">AI Accelerator · Programme teams</span>
+      <span class="fac-pill">FACILITATORS</span><span class="fac-eyebrow">AI Accelerator · Expert Partners</span>
       <h2 class="fac-title">The people behind <em>every session</em></h2>
-      <p class="fac-sub">Three programme teams: strategy for leadership, proficiency for the workforce, and inference &amp; agentic systems for organisations building their own AI.</p>
+      <p class="fac-sub">Three groups of Expert Partners: strategy for leadership, proficiency for the workforce, and inference &amp; agentic systems for organisations building their own AI.</p>
       <div class="fac-stats">
         ${AIACC_FACILITATORS.map(g=>`<div class="fac-stat" style="--c:${g.accent}"><b>${g.people.length}</b><span>${g.tag==="AI INFERENCE &amp; AGENTIC"?"AI Inference &amp; Agentic":g.tag} facilitators</span></div>`).join('')}
         <div class="fac-stat" style="--c:#98ded9"><b>${total}</b><span>Practitioners in total</span></div>
@@ -5226,13 +5227,13 @@ function pageAIInference(){
       </section>
 
       <section id="ci-team">
-        ${head('05','FutureMind AI Consulting team')}
+        ${head('05','Expert Partners')}
         <div class="gx-band ci-team">${CI_TEAM.map(p=>`<article><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4><a href="https://${p.li}" target="_blank" rel="noopener">${p.n}</a></h4><b>${p.r}</b>${p.o.map(x=>`<p>${x}</p>`).join('')}</div></article>`).join('')}</div>
       </section>
 
       <section class="ci-foot">
         <div><h4>What the client receives</h4><ul>${CI_DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul><p>Optional: prototype RAG, n8n workflow demo, vendor quotation comparison, AI server specification, security review, staff training.</p></div>
-        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>FutureMind AI Consulting</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a></div>
+        <div class="ci-contact"><b>FutureMind AI</b><span>AI consulting and products by CommEngine Limited</span><span class="ci-who">Hadi Bhuiyan, Engagement Lead</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a><span class="ci-who">Partners: Factory Next, BuildNation</span></div>
       </section>
     </div>`;
 }
@@ -5683,11 +5684,11 @@ function updateSectionsPanelVisibility(pageId){
 function pageFutureMind(){
   return `
 <h2 class="section-title">FutureMind</h2>
-<p class="section-sub">FutureMind.Ltd · Company Profile · AI Solution &amp; Product Company</p>
+<p class="section-sub">FutureMind AI · AI consulting and products by CommEngine Limited</p>
 
 <div class="aipa-slide aipa-dark">
   <div class="aipa-big-num">AI</div>
-  <span class="aipa-tag">FUTUREMIND.LTD · COMPANY PROFILE</span>
+  <span class="aipa-tag">FUTUREMIND AI · COMPANY PROFILE</span>
   <div class="aipa-headline-xl">AI That Works<br>Where You Work.</div>
   <p class="aipa-body aipa-body-dark" style="max-width:560px;margin-bottom:26px">FutureMind builds and delivers artificial intelligence two ways: ready-to-use SaaS products you can subscribe to today, and custom-built solutions deployed privately inside your organization. One company, a full path to AI adoption.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
@@ -5798,47 +5799,18 @@ function pageFutureMind(){
 
 <div class="aipa-slide aipa-light">
   <div class="aipa-big-num" style="color:var(--green-deep)">04</div>
-  <span class="aipa-tag" style="color:#7a7a75">THE MINDS BEHIND IT · LEADERSHIP &amp; TEAM</span>
+  <span class="aipa-tag" style="color:#7a7a75">THE MINDS BEHIND IT · EXPERT PARTNERS</span>
   <div class="aipa-headline-lg">The People<br>Building It.</div>
   <p class="aipa-body" style="color:#4a4a46;max-width:600px;margin-bottom:20px">Decades of combined experience — proven leaders who have built, transformed, and managed AI and technology across organizations — now building FutureMind.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Kanij Fatema Tamanna</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">Software Solution Architect</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">ImpactEngine; CommEngine Limited</div>
-      <a href="https://linkedin.com/in/kftamanna" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Mohd. Ruhul Ameen</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">AI / AR Architect</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">PhD, Marshall University; Founder, Ruhul Engineering</div>
-      <a href="https://linkedin.com/in/ameenruhul" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Talemul Islam</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">Workflow Automation Specialist</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz</div>
-      <a href="https://linkedin.com/in/talemul" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Debabrata Sarkar</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">Infrastructure Specialist</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">Former Infrastructure Expert at a2i and MySh</div>
-      <a href="https://linkedin.com/in/debabrata-sarkar" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Insan Arafat Jamil</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">IIoT &amp; Connected Systems</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">FactoryNext</div>
-      <a href="https://linkedin.com/in/insan-arafat-jamil" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">Hadi Bhuiyan</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">Advisory Product Manager</div>
-      <div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:8px">Co-Founder, CommEngine &amp; FutureMind.Ltd</div>
-      <a href="https://linkedin.com/in/mahadib" target="_blank" style="font-size:11px;font-weight:700">LinkedIn →</a>
-    </div>
+    ${CI_TEAM.map(p=>`<div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:20px">
+      <div style="font-size:15px;font-weight:900;color:var(--ink);margin-bottom:2px">${p.n}</div>
+      <div style="font-size:12px;font-weight:700;color:var(--green-deep);margin-bottom:6px">${p.r}</div>
+      ${p.o.map(x=>`<div style="font-size:12px;color:#6b6b66;line-height:1.55;margin-bottom:4px">${x}</div>`).join('')}
+      <a href="https://${p.li}" target="_blank" rel="noopener" style="font-size:11px;font-weight:700">LinkedIn →</a>
+    </div>`).join('')}
   </div>
+  <p class="aipa-body" style="color:#4a4a46;margin-top:20px"><b>Partners:</b> Factory Next, BuildNation</p>
 </div>
 
 <div class="aipa-slide aipa-dark">
@@ -6498,7 +6470,7 @@ function pageEasyFlow(){
     <span style="font-size:13px;font-weight:700;opacity:0.7">flow.easydo.ai/#join=565565</span>
   </div>
   <div class="aipa-divider"></div>
-  <p style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.55">FUTUREMIND.LTD · FLOW.EASYDO.AI · COMMENGINE LIMITED</p>
+  <p style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.55">FUTUREMIND AI · AI CONSULTING AND PRODUCTS BY COMMENGINE LIMITED · FLOW.EASYDO.AI</p>
 </div>
 
 <!-- ═══════════════ SLIDE 02 · WHAT IT IS ═══════════════ -->
@@ -6825,8 +6797,8 @@ function pageEasyFlow(){
     <a href="https://www.linkedin.com/company/MyEasyFlow" target="_blank" style="background:rgba(255,255,255,0.6);color:var(--green-deep);font-weight:800;font-size:14px;border-radius:0;padding:12px 20px;text-decoration:none">LinkedIn ↗</a>
   </div>
   <div class="aipa-divider"></div>
-  <p style="font-size:12px;opacity:0.7;line-height:1.7">CommEngine Limited has partnered with leading agencies, brands and organizations — sponsored by Axiata; National ICT Award 2019 (CommEngine SocialCRM); Retail Innovation Award 2021 (Zachai Supply Chain Tracing); Call for Nation Act-Covid Honor (Swachho Relief Distribution); Microsoft for Founders Fellow 2022. EasyDo and EasyFlow are products from our FutureMind AI Group — futuremind.ltd</p>
-  <p style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.55;margin-top:14px">FUTUREMIND.LTD · FLOW.EASYDO.AI</p>
+  <p style="font-size:12px;opacity:0.7;line-height:1.7">CommEngine Limited has partnered with leading agencies, brands and organizations — sponsored by Axiata; National ICT Award 2019 (CommEngine SocialCRM); Retail Innovation Award 2021 (Zachai Supply Chain Tracing); Call for Nation Act-Covid Honor (Swachho Relief Distribution); Microsoft for Founders Fellow 2022. EasyDo and EasyFlow are products of FutureMind AI: AI consulting and products by CommEngine Limited. Partners: Factory Next, BuildNation.</p>
+  <p style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.55;margin-top:14px">FUTUREMIND AI · FUTUREMIND.LTD · FLOW.EASYDO.AI</p>
 </div>
 `;
 }
@@ -8027,7 +7999,7 @@ function pageAI4SG(){
   return `
     <div class="sg" lang="bn">
       <header class="sg-hero">
-        <div class="sg-eyebrow">Social Good · FutureMind AI Group</div>
+        <div class="sg-eyebrow">Social Good · FutureMind AI · AI consulting and products by CommEngine Limited</div>
         <h1 class="sg-h1">এআই ফর টিচার্স <span class="sg-h1-sub">/ কমিউনিটি কন্ট্রিবিউশান প্রোগ্রাম</span></h1>
         <p class="sg-tagline">স্কেলিং দ্য স্কিল</p>
         <p class="sg-lede">একজন শিক্ষকের স্কিলকে আরও বেশি মানুষের কাছে পৌঁছে দেওয়া, আর সেশন শেষ হওয়ার পরও সেই স্কিলকে টিকিয়ে রাখা।</p>
@@ -8338,7 +8310,7 @@ const PAGE_META = {
   'contact-partner':{t:"Partner / Build Together — Hadi Bhuiyan",d:"Co-create AI-augmented learning flows and no-code micro-applications with us under the Build Together model."},
   'contact-affiliation':{t:"Affiliation Program — Hadi Bhuiyan",d:"Refer clients and earn 10% lifetime revenue share. Join our affiliation program and grow together."},
   news:{t:"Events and News — Hadi Bhuiyan",d:"Events, milestones and news — key appearances, program launches, awards, social initiatives and press coverage, from Microsoft panels to the AI-PA corporate cohorts."},
-  futuremind:{t:"FutureMind.Ltd — AI Solution & Product Company",d:"FutureMind builds AI two ways: SaaS products (EasyFlow, Madevo) from $29/mo and custom private solutions (AI Inference, EasyDO Launchpad)."}
+  futuremind:{t:"FutureMind AI — AI consulting and products by CommEngine Limited",d:"FutureMind builds AI two ways: SaaS products (EasyFlow, Madevo) from $29/mo and custom private solutions (AI Inference, EasyDO Launchpad)."}
 };
 
 PAGE_META['social-good'] = {t:"Social Good — AI for Teachers, Scaling the Skill | Hadi Bhuiyan",d:"AI for Teachers: a pro bono social-good initiative that scales teacher skilling with EasyFlow — Live Flow scales the learning experience, Course Flow makes the skill persistent."};
