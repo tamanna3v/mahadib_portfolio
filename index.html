@@ -4893,6 +4893,16 @@ function aipaOptionsHTML(){
   </section>`;
 }
 // AIPA facilitators (23 Dec 2026): three programme teams in CPD-brochure style (navy · teal · amber).
+// One intro per person, shared by /ai-inference and the /aipa facilitator groups
+const TEAM_INTRO = {
+  HB:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited); Consultant CPO, BuildNation Limited", "Earlier: Huawei, Nokia Siemens Networks, Robi Axiata", "20+ years; AI strategy and transformation for leaders and public-sector teams"],
+  MA:["Founder, XpertSolvers; Co-Founder, CommEngine &amp; Zachai", "Earlier: enterprise software for Schiphol Airport, John Hancock and Manulife", "20+ years in software architecture, SaaS and AI products"],
+  KT:["Solutions Architect, FutureMind", "Earlier: Vivasoft, CommEngine, IQVIA", "14+ years in distributed systems, cloud platforms and AI products"],
+  RA:["Founder, Ruhul Engineering; PhD in engineering in progress", "Earlier: Graduate Research Assistant, Marshall University; CEO, Tinkers Technologies", "Machine learning, human-computer interaction, IoT and AR"],
+  TI:["Software Architect, Encoders Infotech", "Earlier: Millennium Information Solution, Praava Health, SSD Tech, Rahimafrooz", "11+ years in CRM, HRM and healthcare system integration"],
+  DS:["Independent infrastructure consultant", "Earlier: Solution Architect, Mysoft Heaven; Data Center Management Expert, a2i", "15+ years in IT; hosting for land.gov.bd, e-Nothi and MyGov"],
+  IJ:["Founder &amp; CEO, Factory Next", "Industrial IoT monitoring for factory production, energy and emissions"]
+};
 const AIACC_FACILITATORS = [
   {key:"aisa",num:"01",tag:"AISA",name:"AI Strategy Accelerator",sub:"Leadership direction and AI strategy",accent:"#0d8c8a",soft:"#e3f4f3",
    people:[
@@ -4901,21 +4911,21 @@ const AIACC_FACILITATORS = [
    ]},
   {key:"aipa",num:"02",tag:"AIPA",name:"AI Proficiency Accelerator",sub:"Hands-on AI capability for the workforce",accent:"#f5a623",soft:"#fdf1dc",
    people:[
-     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Program Director &amp; Core Facilitator",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata"],li:"linkedin.com/in/mahadib"},
+     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Program Director &amp; Core Facilitator",lines:TEAM_INTRO.HB,li:"linkedin.com/in/mahadib"},
      {init:"RI",name:"Rezwan Al Islam",role:"Program Director",lines:["Program Director, AI at Work corporate programme","Former Enterprise Business, Robi Axiata"],li:"linkedin.com/in/rezwanai"},
      {init:"MC",name:"Munaf Mojib Chowdhury",role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC"],li:"linkedin.com/in/munafchowdhury"},
      {init:"SH",name:"Sakif Amzad Al Haque",role:"Facilitator",lines:["Sr. Deputy Manager, Brand &amp; Digital Media, MUMUSO Bangladesh","Former PRAN-RFL Group, Shukhee, The Daily Star","3× Bangladesh Brand Forum Awards · Author, “The Productive Marketer”"],li:"linkedin.com/in/sakifamzadalhaque"},
-     {init:"TI",name:"Talemul Islam",role:"Facilitator",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"}
+     {init:"TI",name:"Talemul Islam",role:"Facilitator",lines:TEAM_INTRO.TI,li:"linkedin.com/in/talemul"}
    ]},
   {key:"inf",num:"03",tag:"AI INFERENCE &amp; AGENTIC",name:"AI Inference &amp; Agentic",sub:"Private AI stacks, agents and integration",accent:"#16365a",soft:"#e6edf6",
    people:[
-     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Engagement Lead",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata"],li:"linkedin.com/in/mahadib"},
-     {init:"MA",name:"Maksud Alam",role:"Facilitator",lines:["Co-Founder, XpertSolvers Inc (SaaS &amp; enterprise AI building)","Co-Founder &amp; CTO, CommEngine &amp; Zachai","19+ years in digital transformation, blockchain and AI"],li:"linkedin.com/in/maksudalam"},
-     {init:"KT",name:"Kanij Fatema Tamanna",role:"Software Solution Architect",lines:["ImpactEngine","CommEngine Limited"],li:"linkedin.com/in/kftamanna"},
-     {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:["PhD, Marshall University","Founder, Ruhul Engineering"],li:"linkedin.com/in/ameenruhul"},
-     {init:"TI",name:"Talemul Islam",role:"Workflow Automation Specialist",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"},
-     {init:"DS",name:"Debabrata Sarkar",role:"Infrastructure Specialist",lines:["Former infrastructure expert at a2i and MySh"],li:"linkedin.com/in/debabrata-sarkar"},
-     {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:["FactoryNext"],li:"linkedin.com/in/insan-arafat-jamil"}
+     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Engagement Lead",lines:TEAM_INTRO.HB,li:"linkedin.com/in/mahadib"},
+     {init:"MA",name:"Maksud Alam",role:"AI Architect",lines:TEAM_INTRO.MA,li:"linkedin.com/in/maksudalam"},
+     {init:"KT",name:"Kanij Fatema Tamanna",role:"Solutions Architect",lines:TEAM_INTRO.KT,li:"linkedin.com/in/kftamanna"},
+     {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:TEAM_INTRO.RA,li:"linkedin.com/in/ameenruhul"},
+     {init:"TI",name:"Talemul Islam",role:"Workflow Automation Specialist",lines:TEAM_INTRO.TI,li:"linkedin.com/in/talemul"},
+     {init:"DS",name:"Debabrata Sarkar",role:"Infrastructure Specialist",lines:TEAM_INTRO.DS,li:"linkedin.com/in/debabrata-sarkar-85b3b854"},
+     {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:TEAM_INTRO.IJ,li:"linkedin.com/in/insan-arafat-jamil"}
    ]}
 ];
 function aipaFacilitatorsHTML(){
@@ -5158,13 +5168,13 @@ const CI_TIERS = [
   {tone:"yellow",t:"Enterprise Foundation",p:"~ 30–40 Lakh BDT",d:"Larger local models serving many departments, with monitoring and disaster recovery."}
 ];
 const CI_TEAM = [
-  {init:"HB",img:"assets/hadi-bhuiyan.jpg",tone:"mint",n:"Hadi Bhuiyan",r:"Engagement Lead",o:"Co-Founder, CommEngine &amp; BuildNation",li:"linkedin.com/in/mahadib"},
-  {init:"MA",tone:"lilac",n:"Maksud Alam",r:"Digital Transformation, Blockchain &amp; AI",o:"Co-Founder &amp; CTO, CommEngine &amp; Zachai; Co-Founder, XpertSolvers Inc",li:"linkedin.com/in/maksudalam"},
-  {init:"KT",tone:"sky",n:"Kanij Fatema Tamanna",r:"Software Solution Architect",o:"ImpactEngine; CommEngine Limited",li:"linkedin.com/in/kftamanna"},
-  {init:"RA",tone:"peach",n:"Mohd. Ruhul Ameen",r:"AI / AR Architect",o:"PhD, Marshall University; Founder, Ruhul Engineering",li:"linkedin.com/in/ameenruhul"},
-  {init:"TI",tone:"mint",n:"Talemul Islam",r:"Workflow Automation Specialist",o:"Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz",li:"linkedin.com/in/talemul"},
-  {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:"Former Infrastructure Expert at a2i and MySh",li:"linkedin.com/in/debabrata-sarkar"},
-  {init:"IJ",tone:"sky",n:"Insan Arafat Jamil",r:"IIoT &amp; Connected Systems",o:"FactoryNext",li:"linkedin.com/in/insan-arafat-jamil"}
+  {init:"HB",img:"assets/hadi-bhuiyan.jpg",tone:"mint",n:"Hadi Bhuiyan",r:"Engagement Lead",o:TEAM_INTRO.HB,li:"linkedin.com/in/mahadib"},
+  {init:"MA",tone:"lilac",n:"Maksud Alam",r:"AI Architect",o:TEAM_INTRO.MA,li:"linkedin.com/in/maksudalam"},
+  {init:"KT",tone:"sky",n:"Kanij Fatema Tamanna",r:"Solutions Architect",o:TEAM_INTRO.KT,li:"linkedin.com/in/kftamanna"},
+  {init:"RA",tone:"peach",n:"Mohd. Ruhul Ameen",r:"AI / AR Architect",o:TEAM_INTRO.RA,li:"linkedin.com/in/ameenruhul"},
+  {init:"TI",tone:"mint",n:"Talemul Islam",r:"Workflow Automation Specialist",o:TEAM_INTRO.TI,li:"linkedin.com/in/talemul"},
+  {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:TEAM_INTRO.DS,li:"linkedin.com/in/debabrata-sarkar-85b3b854"},
+  {init:"IJ",tone:"sky",n:"Insan Arafat Jamil",r:"IIoT &amp; Connected Systems",o:TEAM_INTRO.IJ,li:"linkedin.com/in/insan-arafat-jamil"}
 ];
 const CI_DELIVERABLES = ["AI use-case discovery matrix","RAG readiness and fine-tuning feasibility","Data and document readiness checklist","Security and governance checklist","Deployment and infrastructure recommendation","Phased implementation roadmap"];
 function pageAIInference(){
@@ -5216,13 +5226,13 @@ function pageAIInference(){
       </section>
 
       <section id="ci-team">
-        ${head('05','The consulting team')}
-        <div class="gx-band ci-team">${CI_TEAM.map(p=>`<article><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4><a href="https://${p.li}" target="_blank" rel="noopener">${p.n}</a></h4><b>${p.r}</b><p>${p.o}</p></div></article>`).join('')}</div>
+        ${head('05','FutureMind AI Consulting team')}
+        <div class="gx-band ci-team">${CI_TEAM.map(p=>`<article><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4><a href="https://${p.li}" target="_blank" rel="noopener">${p.n}</a></h4><b>${p.r}</b>${p.o.map(x=>`<p>${x}</p>`).join('')}</div></article>`).join('')}</div>
       </section>
 
       <section class="ci-foot">
         <div><h4>What the client receives</h4><ul>${CI_DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul><p>Optional: prototype RAG, n8n workflow demo, vendor quotation comparison, AI server specification, security review, staff training.</p></div>
-        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>BuildNation Limited</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a><span>FutureMind AI Group, a BuildCon® initiative</span></div>
+        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>FutureMind AI Consulting</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a></div>
       </section>
     </div>`;
 }
