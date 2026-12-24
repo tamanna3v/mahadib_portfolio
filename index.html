@@ -6851,6 +6851,7 @@ const BLOG_POSTS = [
   },
   {
     id:"blog-claude-vat-bin",
+    pinLast:2,
     lang:"bn",
     title:"Claude-এর বিলে ১৫% VAT: BIN যোগ করলে ফেরত মিলতে পারে, কিন্তু দায় কি শেষ?",
     dek:"বিলিংয়ে BIN যোগ করার ৫টি ধাপ, পুরোনো বিলের VAT ফেরত নিয়ে সতর্কতা, আর reverse charge-এর যে হিসাবটা ভুললে চলবে না।",
@@ -7943,8 +7944,8 @@ agents-repository/
     ]
   }
 ];
-// Posts with pinLast:true always sit at the end of the Thoughts list, whatever their date.
-BLOG_POSTS.sort((a,b)=>(a.pinLast?1:0)-(b.pinLast?1:0));
+// Posts with pinLast always sit at the end of the Thoughts list; a higher value sits lower.
+BLOG_POSTS.sort((a,b)=>(+a.pinLast||0)-(+b.pinLast||0));
 
 // Topic filter for the Thoughts page: broad topics built from each post's tags.
 const THOUGHT_TOPICS = [
