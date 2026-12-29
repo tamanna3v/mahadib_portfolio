@@ -2697,6 +2697,27 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ao-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ao-card{display:flex;flex-direction:column;gap:10px;border:2.5px solid #0f2a3a;border-radius:24px;padding:20px 22px 22px;min-width:0}
 .ao-card:nth-child(1){transform:rotate(-.5deg)}.ao-card:nth-child(3){transform:rotate(.5deg)}
+/* Social Good redesign (29 Dec 2026): AI for Teachers story box by box; Swaccho boxes */
+.sg-facts.sg-facts-boxes{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-bottom:0;padding:32px 0 8px}
+.sg-fact{border:2.5px solid #0f2a3a;border-radius:22px;padding:18px 20px}
+.sg-fact h3{margin:0 0 6px!important;color:#0f2a3a!important}
+.sg-fact p{font-size:16px!important;line-height:1.65!important}
+.sg-fact-0{background:#f9c74f}.sg-fact-1{background:#d8f1e3}.sg-fact-2{background:#dbeafa}
+.sg-story .sg-box{background:#fff;border:2.5px solid #0f2a3a;border-radius:24px;padding:clamp(20px,2.6vw,30px);margin:0 0 20px;font-size:18.5px;line-height:1.85}
+.sg-story .sg-box-1{background:#f4fbf6}.sg-story .sg-box-2{background:#f5f9fe}
+.sg-story .sg-box p:last-child{margin-bottom:0}
+.sg-box-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:"Hind Siliguri",var(--sans);font-size:22px;font-weight:700;line-height:1.35;color:#0f2a3a}
+.sg-box-h span{background:#0f2a3a;color:#fff;border-radius:999px;padding:2px 11px;font-size:14px;font-family:var(--sans)}
+.sg-story .sg-box blockquote{margin:18px 0}
+@media(max-width:900px){.sg-facts.sg-facts-boxes{grid-template-columns:minmax(0,1fr)}}
+.swx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.swx-box{border:2.5px solid #0f2a3a;border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;transform:rotate(-.4deg)}
+.swx-box:nth-child(even){transform:rotate(.4deg)}
+.swx-yellow{background:#f9c74f}.swx-mint{background:#d8f1e3}.swx-sky{background:#dbeafa}.swx-white{background:#fff}
+.swx-k{font:700 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#0f2a3a;opacity:.75}
+.swx-h{margin:0;font-family:var(--sans);font-weight:700;font-size:21px;line-height:1.3;color:#0f2a3a}
+.swx-t{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+@media(max-width:900px){.swx-grid{grid-template-columns:minmax(0,1fr)}.swx-box,.swx-box:nth-child(even){transform:none}}
 /* Consulting & Research tab: second heading where the research part starts */
 .cr-research-head{margin-top:clamp(64px,8vw,104px)!important;scroll-margin-top:140px}
 .ao-mint{background:#d8f1e3}.ao-yellow{background:#f9c74f}.ao-sky{background:#dbeafa}
@@ -3206,7 +3227,9 @@ body.deck-mode .visit-counter{display:none}
 .prod-card[class*="prod-"] .prod-card-name{color:var(--ev-navy)!important}
 .prod-card[class*="prod-"] .prod-card-cap{opacity:.85}
 .prod-card[class*="prod-"] .prod-card-cta{margin-top:auto}
-.prog-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.prog-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.prog-card.prog-yellow{background:#f9c74f}.prog-card.prog-sky{background:#dbeafa}
+.prog-yellow .prog-card-cap,.prog-sky .prog-card-cap{color:var(--ev-navy)}
 .prog-card{background:#fff;border:2.5px solid var(--ev-navy);border-radius:26px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;transform:rotate(-.6deg);transition:transform .2s ease}
 .prog-card:nth-child(even){transform:rotate(.6deg)}
 .prog-card:hover{transform:rotate(0) translateY(-3px)}
@@ -3315,8 +3338,7 @@ const NAV = [
     {text:"EasyFlow",id:"easyflow"},
     {text:"EasyDo",id:"product-easydo"},
     {text:"CommEngine",id:"product-commengine"},
-    {text:"Jachai",id:"product-jachai"},
-    {text:"Swaccho",id:"product-swaccho"}
+    {text:"Jachai",id:"product-jachai"}
   ]},
   {text:"AI Accelerator",id:"aipa",subtabs:[
     // AIBS and the AIPA session plan now sit inside the AIPA tab (23 Dec 2026).
@@ -3329,7 +3351,13 @@ const NAV = [
   // Consulting and Research share one tab (29 Dec 2026): Research content follows the consulting cards.
   // Muktopaath Demand Radar moved to Social Good (29 Dec 2026).
   {text:"Consulting & Research",id:"consulting",also:["research"]},
-  {text:"Social Good",id:"social-good"},
+  // Social Good has three parts (29 Dec 2026): AI for Teachers, Swaccho with everything about it,
+  // and Muktopaath Demand Radar (moved here from Consulting).
+  {text:"Social Good",id:"social-good",subtabs:[
+    {text:"AI for Teachers",id:"social-good"},
+    {text:"Swaccho · Relief Distribution",id:"social-good-swaccho",also:["product-swaccho"]},
+    {text:"Muktopaath Demand Radar",id:"muktopaath-demand-radar"}
+  ]},
   {text:"Events and News",id:"events"},
   {text:"Thoughts",id:"thoughts"},
   {text:"Resources",id:"resources"},
@@ -3572,7 +3600,7 @@ const EVENTS = [
   {type:"Certification",title:"CxO Conclave — IBA, University of Dhaka",date:"2024",org:"IBA – University of Dhaka",location:"Dhaka, Bangladesh",desc:"Completed the CxO Conclave executive leadership certification — a prestigious program for C-suite executives covering advanced strategy, digital leadership, and organizational transformation.",tags:["Leadership","Executive","Certification","IBA-DU"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"Award Ceremony",title:"BASIS National ICT Award — CommEngine",date:"2019",org:"BASIS Bangladesh",location:"Dhaka, Bangladesh",desc:"CommEngine was recognized with Bangladesh's most prestigious tech innovation award. BASIS President Syed Almas Kabir and Microsoft Bangladesh's MD Sonia Bashir Kabir attended as special guests.",tags:["Award","CommEngine","SaaS","Innovation"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"Social Initiative",title:"Amra Khati Gorib — Youth Volunteer Platform",date:"2009 – Present",org:"Amra Khati Gorib (আমরা খাঁটি গরিব)",location:"Bangladesh (Nationwide)",desc:"A prominent youth-driven Facebook volunteer organization founded Nov 27, 2009. Signature project: annual Mango Festival for Street Children distributing thousands of kg of mangoes across 6 divisions. Provided winter clothing to 15,000+ individuals. Crowdfunded crisis relief with full transparency. Collaborated with Aparajeyo Bangla, Bidyanondo, and renowned singer Kanak Chapa.",tags:["SocialWelfare","StreetChildren","YouthVolunteer","Bangladesh"],url:"https://www.youtube.com/watch?v=yUeT6DYKZy8&t=10s",btnLabel:"Watch Video →"},
-  {type:"Social Initiative",title:"Swachho — Covid-19 Digital Response",date:"2020",org:"Call for Nation Initiative",location:"Bangladesh (Nationwide)",desc:"Contributed to Swachho, a nationwide Covid-19 digital solution that earned the Retail Digital Innovation Award 2021, combining tech with public health response during the pandemic.",tags:["Covid-19","Social Impact","Digital Health"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"}
+  {type:"Social Initiative",title:"Swachho — Covid-19 Digital Response",date:"2020",org:"Call for Nation Initiative",location:"Bangladesh (Nationwide)",desc:"Contributed to Swachho, a nationwide Covid-19 digital solution combining tech with public health response during the pandemic.",tags:["Covid-19","Social Impact","Digital Health"],url:"http://bd.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"}
 ];
 
 const RESEARCH = [
@@ -4297,10 +4325,10 @@ const PRODUCT_STARS = [
    src:'https://www.zachai.xyz/', frameTitle:'Jachai — Product Authentication'},
   {id:'swachho', emoji:'🧼', name:'Swaccho', cap:'Relief distribution',
    title:'Swaccho — Food &amp; Relief Distribution Tracking',
-   meta:'P2O2V2P Model · Retail Digital Innovation Award 2021', href:'swaccho.html',
+   meta:'P2O2V2P Model', href:'swaccho.html',
    src:'swaccho.html', frameTitle:'Swaccho — Nationwide Food &amp; Relief Distribution Tracking System'}
 ];
-function productPageId(p){ return p.id === 'easyflow' ? 'easyflow' : 'product-' + (p.id === 'swachho' ? 'swaccho' : p.id); }
+function productPageId(p){ return p.id === 'easyflow' ? 'easyflow' : p.id === 'swachho' ? 'social-good-swaccho' : 'product-' + p.id; }
 
 function productEmbed(p){
   return `
@@ -4318,12 +4346,12 @@ function productEmbed(p){
     </div>`;
 }
 
-// Muktopaath Demand Radar — live app, reached from the Consulting sub-tabs.
+// Muktopaath Demand Radar — live app, the third part of Social Good (moved from Consulting, 29 Dec 2026).
 function pageMuktopaathRadar(){
   const url = 'https://muktopaath-demand-radar-94630049189.asia-south1.run.app/';
   return `
     <h2 class="section-title">Muktopaath Demand Radar</h2>
-    <p class="section-sub">Live demand radar for Muktopaath courses · consulting work</p>
+    <p class="section-sub">Social Good · live demand radar for Muktopaath courses</p>
     ${productEmbed({id:'muktopaath-radar',emoji:'📡',title:'Muktopaath Demand Radar',meta:'muktopaath-demand-radar · live app',href:url,src:url,frameTitle:'Muktopaath Demand Radar'})}`;
 }
 
@@ -4350,12 +4378,15 @@ function pageProducts(){
       <span class="prod-card-cta">Explore ${p.name} →</span>
     </a>`).join('');
 
+  // Programs (29 Dec 2026): AIPA is the key programme (yellow), then AISA (sky), then the others.
+  // Call For Nation / Swaccho moved to Social Good.
   const programs = [
-    {n:"01",title:"Nationwide Blended Education",cap:"Pilot with the ICT Ministry",desc:"Nationwide blended-education piloting with the ICT Ministry: technology roadmap and vendor selection.",cta:"",page:""},
-    {n:"02",title:"AI For Teachers",cap:"Social Good · FutureMind AI",desc:"Pro bono programme that scales teacher skilling with EasyFlow: Live Flow scales the learning experience, Course Flow makes the skill persistent.",cta:"Explore the programme →",page:"social-good"},
-    {n:"03",title:"Call For Nation COVID-19",cap:"Swachho relief distribution",desc:"Swachho, a nationwide food and relief distribution tracking system built pro bono during COVID-19; Retail Digital Innovation Award 2021 and ICT Ministry recognition.",cta:"See Swachho →",page:"product-swaccho"}
+    {n:"01",title:"AI Proficiency Accelerator (AIPA)",cap:"Key programme · Workforce",desc:"AIPA is a project-based AI augmentation journey for employees: 12 sessions in 3 tiers, AI for Work, AI Proficiency and Enterprise AIPA.",cta:"Explore AIPA →",page:"aipa",tone:"yellow"},
+    {n:"02",title:"AI Strategy Accelerator (AISA)",cap:"Leadership",desc:"For CxOs, heads of department and senior management. Ends in a draft AI transformation strategy and action plan that leadership can own.",cta:"Explore AISA →",page:"management-aisa",tone:"sky"},
+    {n:"03",title:"Nationwide Blended Education",cap:"Pilot with the ICT Ministry",desc:"Nationwide blended-education piloting with the ICT Ministry: technology roadmap and vendor selection.",cta:"",page:""},
+    {n:"04",title:"AI For Teachers",cap:"Social Good · FutureMind AI",desc:"Pro bono programme that scales teacher skilling with EasyFlow: Live Flow scales the learning experience, Course Flow makes the skill persistent.",cta:"Explore the programme →",page:"social-good"}
   ].map(x=>`
-    <article class="prog-card">
+    <article class="prog-card${x.tone?` prog-${x.tone}`:''}">
       <span class="prog-card-n">${x.n}</span>
       <h3 class="prog-card-title">${x.title}</h3>
       <div class="prog-card-cap">${x.cap}</div>
@@ -8426,6 +8457,28 @@ function pageBlogPost(b){
     <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('${home.id}')">← All ${home.name.toLowerCase()}</button>`;
 }
 
+// Social Good · Swaccho (29 Dec 2026): everything about Swaccho in one place.
+function pageSocialGoodSwaccho(){
+  const p = PRODUCT_STARS.find(x=>x.id==='swachho');
+  const boxes = [
+    {k:"Call For Nation · COVID-19",h:"Swachho relief distribution",t:"Swachho, a nationwide food and relief distribution tracking system built pro bono during COVID-19; ICT Ministry recognition.",tone:"yellow"},
+    {k:"Award · 2020",h:"Covid-19 Solution Award",t:"Swachho – 2020",tone:"mint"},
+    {k:"Call for Nation",h:"Honorarium for Swachho",t:"Multi-tier relief distribution system",tone:"sky"},
+    {k:"Social Initiative · 2020",h:"Swachho — Covid-19 Digital Response",t:"Contributed to Swachho, a nationwide Covid-19 digital solution combining tech with public health response during the pandemic.",tone:"white"}
+  ].map(b=>`
+      <article class="swx-box swx-${b.tone}">
+        <div class="swx-k">${b.k}</div>
+        <h3 class="swx-h">${b.h}</h3>
+        <p class="swx-t">${b.t}</p>
+      </article>`).join('');
+  return `
+    <h2 class="section-title">Swaccho</h2>
+    <p class="section-sub">Nationwide transparent relief distribution · ${p.meta}</p>
+    <div class="swx-grid">${boxes}</div>
+    <div class="sub-label"><h3>The Swaccho system</h3><div class="sub-label-line"></div></div>
+    ${productEmbed(p)}`;
+}
+
 function pageAI4SG(){
   return `
     <div class="sg" lang="bn">
@@ -8436,58 +8489,88 @@ function pageAI4SG(){
         <p class="sg-lede">একজন শিক্ষকের স্কিলকে আরও বেশি মানুষের কাছে পৌঁছে দেওয়া, আর সেশন শেষ হওয়ার পরও সেই স্কিলকে টিকিয়ে রাখা।</p>
       </header>
 
-      <div class="sg-facts">
-        <h3>২০২৩</h3>
-        <p>২০২৩-এ একটা ব্লেন্ডেড ক্লাসরুম দিয়ে শুরু করেছিলাম। কিন্তু সেশনের পরের আপডেট আর করতে পারিনি।</p>
-        <h3>১ + ২০০</h3>
-        <p>এখন একজন ট্রেইনারের সাথে ছিল ২০০টা এআই এজেন্ট, আর ২০০ জন পার্টিসিপ্যান্টের প্রত্যেকের পাশে একটা করে। হাইস্কুল শিক্ষকদের জন্য এআই ও ডিজিটাল অগমেন্টেশন সেশন, যাতে তাঁরা নিজেরাই শিক্ষণ-পদ্ধতিতে ব্যবহার করতে পারেন, শেখাতে পারেন, সতর্কতা ও সীমারেখা বোঝাতে পারেন।</p>
-        <h3>পে ইট ফরওয়ার্ড</h3>
-        <p>এটা নিজেদের মতো করে কমিউনিটি কন্ট্রিবিউশন।</p>
+      <div class="sg-facts sg-facts-boxes">
+        <div class="sg-fact sg-fact-0"><h3>২০২৩</h3><p>২০২৩-এ একটা ব্লেন্ডেড ক্লাসরুম দিয়ে শুরু করেছিলাম। কিন্তু সেশনের পরের আপডেট আর করতে পারিনি।</p></div>
+        <div class="sg-fact sg-fact-1"><h3>১ + ২০০</h3><p>এখন একজন ট্রেইনারের সাথে ছিল ২০০টা এআই এজেন্ট, আর ২০০ জন পার্টিসিপ্যান্টের প্রত্যেকের পাশে একটা করে। হাইস্কুল শিক্ষকদের জন্য এআই ও ডিজিটাল অগমেন্টেশন সেশন, যাতে তাঁরা নিজেরাই শিক্ষণ-পদ্ধতিতে ব্যবহার করতে পারেন, শেখাতে পারেন, সতর্কতা ও সীমারেখা বোঝাতে পারেন।</p></div>
+        <div class="sg-fact sg-fact-2"><h3>পে ইট ফরওয়ার্ড</h3><p>এটা নিজেদের মতো করে কমিউনিটি কন্ট্রিবিউশন।</p></div>
       </div>
 
 
       <div class="sg-body">
         <article class="sg-story">
           <div class="sg-section-l">আমাদের গল্প</div>
-          <p id="sg-s0">কিছু গল্প কোনো প্রোডাক্ট দিয়ে শুরু হয় না। শুরু হয় একটি সমস্যা দিয়ে, যেটা বারবার চোখের সামনে এসে দাঁড়ায়। আমাদের গল্পটাও এমন।</p>
-          <p id="sg-s1">২০২৩ সালে আমরা দেশের বিভিন্ন জেলার শিক্ষকদের জন্য একটি ব্লেন্ডেড এডুকেশন মডেলে গ্রাফিক ডিজাইনের ট্রেনিং পরিচালনা করেছিলাম। পুরো প্রোগ্রামের সেশন নিয়েছিলেন অনিন্দ্য আহমেদ।</p>
+          <section class="sg-box sg-box-0" id="sg-s0">
+            <h3 class="sg-box-h"><span>01</span>যেভাবে শুরু</h3>
+          <p>কিছু গল্প কোনো প্রোডাক্ট দিয়ে শুরু হয় না। শুরু হয় একটি সমস্যা দিয়ে, যেটা বারবার চোখের সামনে এসে দাঁড়ায়। আমাদের গল্পটাও এমন।</p>
+          </section>
+          <section class="sg-box sg-box-1" id="sg-s1">
+            <h3 class="sg-box-h"><span>02</span>২০২৩: ব্লেন্ডেড ক্লাসরুম</h3>
+          <p>২০২৩ সালে আমরা দেশের বিভিন্ন জেলার শিক্ষকদের জন্য একটি ব্লেন্ডেড এডুকেশন মডেলে গ্রাফিক ডিজাইনের ট্রেনিং পরিচালনা করেছিলাম। পুরো প্রোগ্রামের সেশন নিয়েছিলেন অনিন্দ্য আহমেদ।</p>
           <p>ঢাকায় থাকা এক্সপার্ট ট্রেইনারের সঙ্গে যুক্ত করা হয়েছিল দেশের বিভিন্ন জেলার স্কুলের মাল্টিমিডিয়া ক্লাসরুম। আর মাঠপর্যায়ের সমন্বয়ে বড় ভূমিকা রেখেছিল এটুআই-এর অ্যাম্বাসেডর নেটওয়ার্ক।</p>
           <p>এই জায়গায় আমরা বিশেষভাবে কৃতজ্ঞ এটুআই-এর আফজাল হোসেন সারওয়ারের প্রতি, যাঁর সহায়তায় পুরো কো-অর্ডিনেশন চলেছিল। লালমনিরহাটের দলগ্রাম হাই স্কুলের শিক্ষক নাসিরুল ইসলামসহ যাঁরা মাঠপর্যায়ে এই লার্নিং এক্সপেরিয়েন্সকে বাস্তবে নিয়ে গেছেন, তাঁদের অবদানও আমাদের এই জার্নির গুরুত্বপূর্ণ অংশ।</p>
           <p>সেই সময়ের মডেলটি খুব কার্যকর ছিল। একজন এক্সপার্ট ট্রেইনার ঢাকায় বসে বিভিন্ন জেলার শিক্ষকদের একসঙ্গে স্কিল করাতে পারছিলেন, আর জেলার স্কুলগুলোর মাল্টিমিডিয়া ক্লাসরুম হয়ে উঠছিল লার্নিং হাব। ট্রেইনার একজন, কিন্তু তাঁর নলেজ পৌঁছে যাচ্ছিল অনেক জায়গায়, অনেক শিক্ষকের কাছে।</p>
           <p>তখন হয়তো পুরোপুরি বুঝিনি। কিন্তু এই এক্সপেরিমেন্টই পরে আমাদের একটা বড় প্রশ্নের সামনে দাঁড় করিয়ে দেয়।</p>
-          <p id="sg-s6">প্রশ্নটা হলো, একজন শিক্ষককে স্কিল করানোর পর কী হয়? একটা ট্রেনিং সেশন শেষ হয়, শিক্ষকরা নতুন স্কিল নিয়ে নিজ নিজ ক্লাসরুমে ফিরে যান। কিন্তু তারপর?</p>
+          </section>
+          <section class="sg-box sg-box-2" id="sg-s6">
+            <h3 class="sg-box-h"><span>03</span>সেশনের পর কী হয়?</h3>
+          <p>প্রশ্নটা হলো, একজন শিক্ষককে স্কিল করানোর পর কী হয়? একটা ট্রেনিং সেশন শেষ হয়, শিক্ষকরা নতুন স্কিল নিয়ে নিজ নিজ ক্লাসরুমে ফিরে যান। কিন্তু তারপর?</p>
           <p>কে তাঁকে আবার প্র্যাকটিস করাবে, কোথাও আটকে গেলে কে সাহায্য করবে? কে তাঁর অ্যাসাইনমেন্ট দেখবে, কে ফিডব্যাক দেবে? আর কে বুঝবে তিনি স্কিলটা সত্যিই আত্মস্থ করেছেন কি না?</p>
           <p>একজন ট্রেইনারের পক্ষে এক সেশনে শত শত শিক্ষককে ট্রেইন করা সম্ভব। কিন্তু সেশনের পর সেই শত শত শিক্ষককে নিয়মিত ফলো-আপ করা প্রায় অসম্ভব। এই প্রশ্নটাই আমাদের পরের কাজগুলোর ভিত্তি হয়ে দাঁড়ায়।</p>
-          <p id="sg-s9">এরপর হাদি ভূঁইয়া এবং কানিজ ফাতেমা তামান্না ইউএনডিপি-র একটি কারিকুলাম ডেভেলপমেন্ট ইনিশিয়েটিভে কাজ করেন। সেখানে বাংলাদেশের পার্বত্য অঞ্চলের তিরিশজন শিক্ষককে ট্রেনিং অব ট্রেইনার্স (টিওটি) পদ্ধতিতে এআই এবং ডিজিটাল স্কিলসে প্রস্তুত করার একটি কারিকুলাম তৈরি হয়।</p>
+          </section>
+          <section class="sg-box sg-box-0" id="sg-s9">
+            <h3 class="sg-box-h"><span>04</span>ইউএনডিপি কারিকুলাম</h3>
+          <p>এরপর হাদি ভূঁইয়া এবং কানিজ ফাতেমা তামান্না ইউএনডিপি-র একটি কারিকুলাম ডেভেলপমেন্ট ইনিশিয়েটিভে কাজ করেন। সেখানে বাংলাদেশের পার্বত্য অঞ্চলের তিরিশজন শিক্ষককে ট্রেনিং অব ট্রেইনার্স (টিওটি) পদ্ধতিতে এআই এবং ডিজিটাল স্কিলসে প্রস্তুত করার একটি কারিকুলাম তৈরি হয়।</p>
           <p>উদ্দেশ্য শুধু তাঁদের এআই টুলস শেখানো ছিল না। উদ্দেশ্য ছিল একজন শিক্ষক যেন নিজের ক্লাসরুমের জন্য এআই দিয়ে কনটেন্ট তৈরি করতে পারেন, ডিজিটাল লার্নিং রিসোর্স বানাতে পারেন। একই সঙ্গে তিনি যেন তাঁর শিক্ষার্থীদের এআই-এর অপরচুনিটি, লিমিটেশন, রেসপন্সিবল ইউজ এবং সম্ভাব্য ঝুঁকি সম্পর্কে সচেতন করতে পারেন।</p>
           <p>এই কারিকুলামও কোনো স্থির ডকুমেন্ট হয়ে থাকেনি। বাস্তব সেশনের অভিজ্ঞতা থেকে এটা আরও ইমপ্রুভ এবং ইমপ্রোভাইজ হয়েছে। নাসিরুল ইসলামসহ অন্যান্য শিক্ষকের ফিডব্যাক ও ক্লাসরুমের বাস্তব অভিজ্ঞতা সেই বিবর্তনের অংশ হয়েছে।</p>
-          <p id="sg-s12">কিন্তু মূল সমস্যাটা থেকেই গেল। আমরা যত বেশি শিক্ষককে একসঙ্গে স্কিল করাতে পারছিলাম, ট্রেনিংয়ের পর তাঁদের প্রত্যেকের জার্নি তত কঠিন হয়ে যাচ্ছিল।</p>
+          </section>
+          <section class="sg-box sg-box-1" id="sg-s12">
+            <h3 class="sg-box-h"><span>05</span>২০০ জন শিক্ষকের চ্যালেঞ্জ</h3>
+          <p>কিন্তু মূল সমস্যাটা থেকেই গেল। আমরা যত বেশি শিক্ষককে একসঙ্গে স্কিল করাতে পারছিলাম, ট্রেনিংয়ের পর তাঁদের প্রত্যেকের জার্নি তত কঠিন হয়ে যাচ্ছিল।</p>
           <p>ধরা যাক, দশটি সেন্টারে একটি সেশন চালিয়ে আমরা একসঙ্গে ২০০ জন শিক্ষককে ট্রেইন করলাম। একজন এক্সপার্ট ট্রেইনারের নলেজ ২০০ জনের কাছে পৌঁছে গেল। কিন্তু সেশন শেষে ২০০ জনের প্রত্যেককে আলাদাভাবে ফলো-আপ করা একজন মানুষের পক্ষে প্র্যাকটিক্যালি সাসটেইনেবল নয়।</p>
           <p>আর সমস্যাটা শুধু সেশনের পরে না, সেশন চলাকালীনও। ট্রেইনার যদি ২০০ জনকে একটা কুইজ, একটা এক্সারসাইজ বা কোনো প্রশ্ন দেন, তাহলে প্রত্যেকের উত্তর দেখা, একই সময়ে প্রত্যেককে ফিডব্যাক দেওয়া, কে কোথায় আটকে আছে বোঝা, এগুলো একজন ট্রেইনারের পক্ষে প্র্যাকটিক্যালি অসম্ভব।</p>
-          <p id="sg-s15">এখানে এসে ইজিফ্লো আমাদের কাছে শুধু একটা টেকনোলজি প্ল্যাটফর্ম থাকে না। বরং আগের সেই ব্লেন্ডেড লার্নিং এক্সপেরিয়েন্সের একটা ন্যাচারাল ইভোলিউশন হয়ে ওঠে।</p>
+          </section>
+          <section class="sg-box sg-box-2" id="sg-s15">
+            <h3 class="sg-box-h"><span>06</span>ইজিফ্লো ও লাইভ ফ্লো</h3>
+          <p>এখানে এসে ইজিফ্লো আমাদের কাছে শুধু একটা টেকনোলজি প্ল্যাটফর্ম থাকে না। বরং আগের সেই ব্লেন্ডেড লার্নিং এক্সপেরিয়েন্সের একটা ন্যাচারাল ইভোলিউশন হয়ে ওঠে।</p>
           <p>সেশন চলাকালীন সমস্যার উত্তর হলো ইজিফ্লো-র লাইভ ফ্লো। ট্রেইনার একটা কুইজ, অ্যাসেসমেন্ট বা এক্সারসাইজ দিলে সেটা একই সময়ে প্রত্যেক পার্টিসিপ্যান্টের কাছে পৌঁছে যায়। সাবমিশনের সঙ্গে সঙ্গে ইনস্ট্যান্ট এআই ইভ্যালুয়েশন হয়।</p>
           <p>এটা শুধু এমসিকিউ বা ট্র্যাডিশনাল কুইজে সীমাবদ্ধ না। কেউ যেকোনো ভাষায় সাবজেক্টিভ উত্তর লিখতে পারেন, কেউ ভয়েস ইন্টারভিউ দিতে পারেন, কেউ ভয়েস কোচের সাহায্য নিতে পারেন। এভাবে নানা ধরনের রিটেন ও ভয়েস-বেসড অ্যাসেসমেন্টের মাধ্যমে লার্নিং এক্সপেরিয়েন্স তৈরি করা যায়।</p>
           <p>ফলে ট্রেইনারের সামনে ২০০ জন পার্টিসিপ্যান্ট থাকলে তিনি একা ২০০ জনকে সামলাচ্ছেন না। তাঁর সঙ্গে একই সময়ে ২০০টি এআই এজেন্ট কাজ করছে।</p>
           <p>আগে যেখানে ছিল একজন ট্রেইনার আর ২০০ জন পার্টিসিপ্যান্ট, এখন সেখানে একজন ট্রেইনার আর ২০০টি এআই এজেন্ট মিলে ২০০ জন পার্টিসিপ্যান্টের পাশে। ট্রেইনার পুরো লার্নিং এক্সপেরিয়েন্সের ফ্যাসিলিটেটর থাকেন। আর প্রত্যেক পার্টিসিপ্যান্টের ইন্ডিভিজুয়াল লার্নিং, প্র্যাকটিস, ইন্টার‍্যাকশন ও অ্যাসেসমেন্টের বড় অংশ সামলায় এআই এজেন্ট।</p>
           <p>পার্টিসিপ্যান্ট যত বাড়ে, ট্রেইনারের অ্যাটেনশন তত ভাগ হয়ে যাওয়ার কথা। কিন্তু এখানে টেকনোলজি সেই অ্যাটেনশনকে মাল্টিপ্লাই করে।</p>
-          <p id="sg-s21">আর সেশন শেষের সমস্যার উত্তর হলো ইজিফ্লো-র কোর্স ফ্লো। এখানে প্রত্যেক শিক্ষকের জন্য একটা এআই এজেন্ট কাজ করে, যে তাঁকে কোর্স কনটেন্ট ধাপে ধাপে বুঝতে, প্র্যাকটিস করতে আর আত্মস্থ করতে সাহায্য করে।</p>
+          </section>
+          <section class="sg-box sg-box-0" id="sg-s21">
+            <h3 class="sg-box-h"><span>07</span>কোর্স ফ্লো</h3>
+          <p>আর সেশন শেষের সমস্যার উত্তর হলো ইজিফ্লো-র কোর্স ফ্লো। এখানে প্রত্যেক শিক্ষকের জন্য একটা এআই এজেন্ট কাজ করে, যে তাঁকে কোর্স কনটেন্ট ধাপে ধাপে বুঝতে, প্র্যাকটিস করতে আর আত্মস্থ করতে সাহায্য করে।</p>
           <p>কোথাও আটকে গেলে গাইডেন্স পাওয়া যায়, বিভিন্ন প্র্যাকটিস ল্যাবে কাজ করার সুযোগ থাকে। হিউম্যান-লাইক ভয়েস কোচের সাহায্য নেওয়া যায়, লার্নিং রিসোর্স বান্ডল করা থাকে। আর শেষে এআই এজেন্ট নিজেই একটা ইভ্যালুয়েশন নিতে পারে।</p>
           <p>শিক্ষক চাইলে আবার শুরু করতে পারেন, আবার প্র্যাকটিস করতে পারেন, আবার ইভ্যালুয়েশন দিতে পারেন। অর্থাৎ ট্রেনিং সেশন শেষ হলেই লার্নিং শেষ হয়ে যায় না।</p>
           <p>আগের মডেলে ট্রেনিং শেষ হলে সেশন থেমে যেত আর ফলো-আপ কঠিন হয়ে পড়ত। কোর্স ফ্লো সেটাকে বদলে দেয় এমন এক চক্রে, যেখানে ট্রেনিংয়ের পর আসে এআই-গাইডেড প্র্যাকটিস, তারপর ফিডব্যাক, ইভ্যালুয়েশন, রি-লার্নিং, আর এভাবে চলতে থাকে কন্টিনিউয়াস প্রোগ্রেস। এটাই স্কিলের পারসিস্টেন্স তৈরি করে।</p>
-          <p id="sg-s25">এই দুই ক্যাপাবিলিটি, লাইভ ফ্লো আর কোর্স ফ্লো, একসঙ্গে আমাদের একটা নতুন ধারণার দিকে নিয়ে এসেছে। ২০২৩ সালে ব্লেন্ডেড এডুকেশনের মাধ্যমে আমরা একজন এক্সপার্ট ট্রেইনারের স্কিল বিভিন্ন জেলার শিক্ষকদের মধ্যে ছড়িয়ে দিয়েছিলাম। এখন সেই স্কিলকে আরও এক ধাপ স্কেল করছি।</p>
+          </section>
+          <section class="sg-box sg-box-1" id="sg-s25">
+            <h3 class="sg-box-h"><span>08</span>স্কেলিং দ্য স্কিল</h3>
+          <p>এই দুই ক্যাপাবিলিটি, লাইভ ফ্লো আর কোর্স ফ্লো, একসঙ্গে আমাদের একটা নতুন ধারণার দিকে নিয়ে এসেছে। ২০২৩ সালে ব্লেন্ডেড এডুকেশনের মাধ্যমে আমরা একজন এক্সপার্ট ট্রেইনারের স্কিল বিভিন্ন জেলার শিক্ষকদের মধ্যে ছড়িয়ে দিয়েছিলাম। এখন সেই স্কিলকে আরও এক ধাপ স্কেল করছি।</p>
           <blockquote class="sg-pull">লাইভ ফ্লো স্কেল করে লার্নিং এক্সপেরিয়েন্সকে। আর কোর্স ফ্লো স্কেল করে লার্নিংয়ের পারসিস্টেন্সকে।</blockquote>
           <p>আগে আমরা একজন শিক্ষককে স্কিল করাতাম, এখন সেই স্কিলকে স্কেল করছি। আর সেশন শেষ হওয়ার পরও প্র্যাকটিস, ফিডব্যাক ও এআই-গাইডেড লার্নিংয়ের মাধ্যমে সেটাকে টিকিয়ে রাখছি। সেখান থেকেই আমাদের ট্যাগলাইন: স্কেলিং দ্য স্কিল।</p>
-          <p id="sg-s28">এই স্কেলিং দ্য স্কিল ধারণাকে সামনে রেখে আমরা এআই ফর টিচার্স প্রোগ্রামকে একটি সোশ্যাল-গুড ইনিশিয়েটিভ হিসেবে এগিয়ে নিচ্ছি। শুরুর দিকের প্রতিটি ইনিশিয়েটিভ আমরা প্রো বোনো ভিত্তিতে ফিউচারমাইন্ড এআই গ্রুপ কমিউনিটির পক্ষ থেকে সোশ্যাল কন্ট্রিবিউশন হিসেবে পরিচালনা করেছি। এখনও এআই ফর টিচার্সের সেশনগুলো কমার্শিয়াল ট্রেনিং প্রোডাক্ট নয়, বরং কমপ্লিমেন্টারি সোশ্যাল-গুড কন্ট্রিবিউশন।</p>
+          </section>
+          <section class="sg-box sg-box-2" id="sg-s28">
+            <h3 class="sg-box-h"><span>09</span>একটি সোশ্যাল-গুড উদ্যোগ</h3>
+          <p>এই স্কেলিং দ্য স্কিল ধারণাকে সামনে রেখে আমরা এআই ফর টিচার্স প্রোগ্রামকে একটি সোশ্যাল-গুড ইনিশিয়েটিভ হিসেবে এগিয়ে নিচ্ছি। শুরুর দিকের প্রতিটি ইনিশিয়েটিভ আমরা প্রো বোনো ভিত্তিতে ফিউচারমাইন্ড এআই গ্রুপ কমিউনিটির পক্ষ থেকে সোশ্যাল কন্ট্রিবিউশন হিসেবে পরিচালনা করেছি। এখনও এআই ফর টিচার্সের সেশনগুলো কমার্শিয়াল ট্রেনিং প্রোডাক্ট নয়, বরং কমপ্লিমেন্টারি সোশ্যাল-গুড কন্ট্রিবিউশন।</p>
           <blockquote class="sg-quote">
             <p>আমাদের অন্য দুটি প্রোগ্রাম, এআই প্রফিশিয়েন্সি অ্যাক্সিলারেটর (এআইপিএ) এবং এআই স্ট্র্যাটেজি অ্যাক্সিলারেটর (এআইএস), মূলত কর্পোরেট অর্গানাইজেশনের জন্য। এগুলোর মাধ্যমে ব্যাংকিং, ফার্মাসিউটিক্যালস, এফএমসিজি, ডিস্ট্রিবিউশনসহ বিভিন্ন কর্পোরেট সেগমেন্টের সঙ্গে আমরা কমার্শিয়াল এনগেজমেন্ট করি।</p>
             <p>কিন্তু এআই ফর টিচার্স আলাদা। এখানে ট্রেনিং কস্ট, লজিস্টিকস, এআই ক্রেডিট, ল্যাব ইউসেজ, ইজিফ্লো-র প্রয়োজনীয় ইউসেজ কস্ট, সবকিছুই আমরা বহন করছি। এই খরচ আসছে আমাদের নিজেদের ইন্টারনাল রিসোর্স আর বন্ধু ও পার্টনার সার্কেলের কন্ট্রিবিউশন থেকে।</p>
           </blockquote>
-          <p id="sg-s31">কারণ আমরা বিশ্বাস করি, একজন টিচারকে এআই-তে স্কিল করানো মানে শুধু একজন মানুষকে ট্রেনিং দেওয়া নয়। একজন স্কিলড টিচার তাঁর ক্লাসরুমে সেই নলেজ নিয়ে যান, আর তাঁর তৈরি কনটেন্ট আরও অনেক শিক্ষার্থীর কাছে পৌঁছায়। তিনি শিক্ষার্থীদের এআই-এর সম্ভাবনার কথা বলার পাশাপাশি এর সীমাবদ্ধতা, রেসপন্সিবল ইউজ আর সম্ভাব্য বিপদ সম্পর্কেও সচেতন করতে পারেন।</p>
+          </section>
+          <section class="sg-box sg-box-0" id="sg-s31">
+            <h3 class="sg-box-h"><span>10</span>শিক্ষক যখন মাল্টিপ্লায়ার</h3>
+          <p>কারণ আমরা বিশ্বাস করি, একজন টিচারকে এআই-তে স্কিল করানো মানে শুধু একজন মানুষকে ট্রেনিং দেওয়া নয়। একজন স্কিলড টিচার তাঁর ক্লাসরুমে সেই নলেজ নিয়ে যান, আর তাঁর তৈরি কনটেন্ট আরও অনেক শিক্ষার্থীর কাছে পৌঁছায়। তিনি শিক্ষার্থীদের এআই-এর সম্ভাবনার কথা বলার পাশাপাশি এর সীমাবদ্ধতা, রেসপন্সিবল ইউজ আর সম্ভাব্য বিপদ সম্পর্কেও সচেতন করতে পারেন।</p>
           <p>অর্থাৎ একজন টিচার হয়ে উঠতে পারেন একজন মাল্টিপ্লায়ার। আর ট্রেনিং সেশনের পরও যদি সেই টিচারের পাশে একটা এআই এজেন্ট থাকে, যে তাঁকে প্র্যাকটিস করায়, প্রশ্নের উত্তর দেয়, ফিডব্যাক দেয়, অ্যাসেসমেন্ট নেয় এবং দরকার হলে আবার শুরু করতে সাহায্য করে, তাহলে সেই মাল্টিপ্লায়ার ইফেক্ট আরও বড় হয়।</p>
-          <p id="sg-s33">২০২৩-এর সেই ব্লেন্ডেড ক্লাসরুম থেকে আজকের এআই-পাওয়ার্ড লার্নিং এনভায়রনমেন্ট পর্যন্ত এই যাত্রা তাই আসলে টেকনোলজির গল্প নয়। এটা একটা প্রশ্নের উত্তর খোঁজার গল্প।</p>
+          </section>
+          <section class="sg-box sg-box-1" id="sg-s33">
+            <h3 class="sg-box-h"><span>11</span>একটি প্রশ্নের উত্তর</h3>
+          <p>২০২৩-এর সেই ব্লেন্ডেড ক্লাসরুম থেকে আজকের এআই-পাওয়ার্ড লার্নিং এনভায়রনমেন্ট পর্যন্ত এই যাত্রা তাই আসলে টেকনোলজির গল্প নয়। এটা একটা প্রশ্নের উত্তর খোঁজার গল্প।</p>
           <p>কীভাবে একজন মানুষের স্কিলকে আরও বেশি মানুষের কাছে পৌঁছে দেওয়া যায়? আর একই সঙ্গে কীভাবে সেই স্কিলকে আরও দীর্ঘস্থায়ী করা যায়?</p>
           <p>আমাদের উত্তর এখন তিন শব্দে, স্কেলিং দ্য স্কিল। লাইভ ফ্লো স্কেলস দ্য স্কিল, কোর্স ফ্লো মেকস দ্য স্কিল পারসিস্টেন্ট।</p>
           <p>আর এই দুইয়ের সমন্বয়েই আমাদের এআই ফর টিচার্স প্রোগ্রাম। এটা কোনো কমার্শিয়াল প্রোডাক্ট নয়, বরং একটি চলমান সোশ্যাল-গুড কন্ট্রিবিউশন।</p>
+          </section>
           <section class="sg-video" id="sg-video" aria-label="Social Good quick overview video">
             <div class="sg-video-frame">
               <iframe src="https://www.youtube-nocookie.com/embed/toWmnBuP9qY?rel=0&amp;playsinline=1" title="Social Good — 2 min quick overview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -8673,7 +8756,8 @@ const PAGES = {
   'product-easydo': ()=>pageProduct('easydo'),
   'product-commengine': ()=>pageProduct('commengine'),
   'product-jachai': ()=>pageProduct('jachai'),
-  'product-swaccho': ()=>pageProduct('swachho'),
+  'product-swaccho': pageSocialGoodSwaccho,
+  'social-good-swaccho': pageSocialGoodSwaccho,
   programs: pageAIPA,
   aipa: pageAIPA,
   aibs: pageAIBS,
@@ -8751,13 +8835,14 @@ PAGE_META['social-good'] = {t:"Social Good — AI for Teachers, Scaling the Skil
 PAGE_META['product-easydo'] = {t:"EasyDo — Private AI Workspace | Hadi Bhuiyan",d:"EasyDo: a private AI workspace. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | Hadi Bhuiyan",d:"CommEngine: SocialCRM and AI customer profiling serving 120+ brands. Live preview."};
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
-PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
+PAGE_META['social-good-swaccho'] = {t:"Swaccho — Nationwide Transparent Relief Distribution | Hadi Bhuiyan",d:"Swaccho: a nationwide, transparent food and relief distribution tracking system built pro bono during COVID-19 (Call for Nation)."};
+PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
 PAGE_META['aipa-survey'] = {t:"AIPA Survey (Fakir Fashions Limited) | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, with a Google Form as an alternative."};
 PAGE_META['gov-aipa'] = {t:"World Bank EDGE AIPA — AI Proficiency Accelerator for LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
-PAGE_META['muktopaath-demand-radar'] = {t:"Muktopaath Demand Radar — Consulting | Hadi Bhuiyan",d:"Muktopaath Demand Radar: a live demand-radar app from Hadi Bhuiyan's consulting work."};
+PAGE_META['muktopaath-demand-radar'] = {t:"Muktopaath Demand Radar — Social Good | Hadi Bhuiyan",d:"Muktopaath Demand Radar: a live demand-radar app for Muktopaath courses, part of Hadi Bhuiyan's Social Good work."};
 PAGE_META.thoughts = {t:"Thoughts — Hadi Bhuiyan",d:"Field notes and reflections from consulting, public-sector innovation design and enterprise AI work."};
 BLOG_POSTS.forEach(b=>{ PAGE_META[b.id] = {t:b.metaTitle,d:b.metaDesc}; });
 
@@ -8811,6 +8896,8 @@ function updateVisitCounter(id){
 function showPage(id, updateHistory = true){
   if(id === 'blog') id = 'thoughts';
   if(id === 'ai4sg') id = 'social-good';
+  // Swaccho now lives under Social Good (29 Dec 2026).
+  if(id === 'product-swaccho') id = 'social-good-swaccho';
   if(id === 'profile'){ showPage('about', updateHistory); setTimeout(()=>{ const el=document.getElementById('sec-profile'); if(el) el.scrollIntoView({block:'start'}); }, 60); return; }
   if(id === 'lged-ai-accelerator') id = 'gov-aipa';
   // The AI Interview tab was renamed AIPA Survey (23 Dec 2026).
