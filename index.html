@@ -2806,8 +2806,10 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .apc-list{display:flex;flex-wrap:wrap;gap:8px}
 .apc-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-family:var(--sans);font-size:13px;font-weight:500;color:#0f2a3a;background:var(--green-soft);border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:6px 12px;line-height:1.3}
 .apc-chip.has-logo{padding:4px 12px 4px 4px}
-.apc-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:28px;max-width:84px;padding:3px 6px;background:#fff;border:1px solid rgba(15,42,58,.12);border-radius:999px;overflow:hidden}
-.apc-logo img{display:block;height:100%;width:auto;max-width:72px;object-fit:contain}
+.apc-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:28px;max-width:104px;padding:3px 6px;background:#fff;border:1px solid rgba(15,42,58,.12);border-radius:999px;overflow:hidden}
+.apc-logo img{display:block;height:100%;width:auto;max-width:92px;object-fit:contain}
+.apc-wide{grid-column:1/-1}
+.apc-head-logo{height:26px;width:auto;align-self:center;border-radius:4px}
 .apc-name{min-width:0}
 /* ── EVENTS page · poster theme (cream, navy, green, yellow; rounded, tilted cards) ── */
 #pg-events{--ev-cream:#faf6ec;--ev-navy:#0f2a3a;--ev-teal:#173f4f;--ev-green:#17b26a;--ev-green-d:#0f9455;--ev-green-soft:#e3f5ea;--ev-yellow:#f9c74f;
@@ -4844,7 +4846,15 @@ const AIPA_CLIENT_GROUPS = [
     {n:"Rethinking Leadership 5 (Banking)"},
     {n:"Rethinking Leadership 6 (Insurance)"},
     {n:"Nitol Niloy",logo:"nitol-niloy.png"},
-    {n:"BSRM",logo:"bsrm.png"}]}
+    {n:"BSRM",logo:"bsrm.png"}]},
+  {prog:"EDGE · Government", full:"World Bank–supported EDGE Project, ICT Division", logo:"edge.png", wide:true, items:[
+    {n:"Prime Minister's Office",logo:"prime-ministers-office.png"},
+    {n:"Local Government Engineering Department (LGED)"},
+    {n:"National Board of Revenue",logo:"nbr.png"},
+    {n:"Directorate General of Health Services"},
+    {n:"Department of Youth Development"},
+    {n:"National Cyber Security Agency",logo:"ncsa.png"},
+    {n:"EDGE Environment Journalists"}]}
 ];
 function aipaClientsByProgramme(){
   return `
@@ -4856,8 +4866,8 @@ function aipaClientsByProgramme(){
       </div>
       <div class="apc-grid">
         ${AIPA_CLIENT_GROUPS.map(g=>`
-        <div class="apc-col">
-          <div class="apc-head"><b>${g.prog}</b><span>${g.full}</span></div>
+        <div class="apc-col${g.wide?' apc-wide':''}">
+          <div class="apc-head">${g.logo?`<img class="apc-head-logo" src="${APC_LOGO}${g.logo}" alt="" loading="lazy" decoding="async">`:''}<b>${g.prog}</b><span>${g.full}</span></div>
           <div class="apc-list">${g.items.map(c=>`<span class="apc-chip${c.logo?' has-logo':''}">${c.logo?`<span class="apc-logo"><img src="${APC_LOGO}${c.logo}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="apc-name">${c.n}</span></span>`).join('')}</div>
         </div>`).join('')}
       </div>
