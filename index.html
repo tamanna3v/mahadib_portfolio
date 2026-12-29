@@ -2854,7 +2854,10 @@ body:has(#pg-events){background:#faf6ec;background-image:radial-gradient(rgba(15
 #pg-events .event-actions span{color:var(--ev-teal)}
 /* Events & News (29 Dec 2026): three equal boxes per row, one- or two-line descriptions; details open on click */
 #pg-events .event-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:28px 22px}
-#pg-events .event-card{height:430px!important}
+#pg-events .event-card{height:400px!important}
+#pg-events .event-card > a:first-child{height:100px!important}
+#pg-events .ev-band{display:flex;align-items:center;justify-content:center;flex-shrink:0;height:100px;background:var(--ev-green-soft);font-size:40px;text-decoration:none;border-bottom:2px solid rgba(15,42,58,.12)}
+#pg-events .event-card:first-child .ev-band{background:rgba(255,255,255,.45)}
 #pg-events .event-title{font-size:19px!important;-webkit-line-clamp:2}
 #pg-events .event-desc{-webkit-line-clamp:2!important;font-size:14px;line-height:1.5}
 #pg-events .event-actions{display:none}
@@ -4365,6 +4368,8 @@ function pageProducts(){
     <div class="sub-label"><h3>Programs</h3><div class="sub-label-line"></div></div>
     <div class="prog-cards">${programs}</div>`;
 }
+// Events grid (29 Dec 2026): cards without a picture get a small icon band so every box has the same layout.
+const EV_ICON = {"LinkedIn Post":"💼","Webinar":"🎥","AI Briefing":"🧠","Panel / Speaker":"🎤","Policy":"📜","Program Launch":"🚀","Certification":"🎓","Award Ceremony":"🏆","Social Initiative":"🤝"};
 function pageEvents(activeFilter){
   activeFilter = activeFilter || 'All';
   const categories = ['All', ...new Set(EVENTS.map(e=>e.type))];
@@ -4383,6 +4388,7 @@ function pageEvents(activeFilter){
     <div class="event-card" data-type="${ev.type}">
       ${thumb ? `<a href="${ev.url}" target="_blank" rel="noopener" style="display:block;flex-shrink:0;height:130px;overflow:hidden;position:relative"><img src="${thumb}" alt="${ev.title}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="background:rgba(0,0,0,0.55);border-radius:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,2 14,8 5,14"/></svg></div></div></a>` : ''}
       ${ev.thumb ? `<a href="${ev.url}" style="display:block;flex-shrink:0;height:130px;overflow:hidden"><img src="${ev.thumb}" alt="${ev.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></a>` : ''}
+      ${!thumb && !ev.thumb ? `<a href="${ev.url}"${/^https?:/.test(ev.url||'')?' target="_blank" rel="noopener"':''} class="ev-band" aria-hidden="true" tabindex="-1">${EV_ICON[ev.type]||'📌'}</a>` : ''}
       <div class="event-header" style="${thumb?'padding-top:10px':''}">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="event-avatar">HB</div>
