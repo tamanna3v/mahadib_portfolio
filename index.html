@@ -2718,6 +2718,8 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .swx-h{margin:0;font-family:var(--sans);font-weight:700;font-size:21px;line-height:1.3;color:#0f2a3a}
 .swx-t{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
 @media(max-width:900px){.swx-grid{grid-template-columns:minmax(0,1fr)}.swx-box,.swx-box:nth-child(even){transform:none}}
+/* Consulting & Research tab: second heading where the research part starts */
+.cr-research-head{margin-top:clamp(64px,8vw,104px)!important;scroll-margin-top:140px}
 .ao-mint{background:#d8f1e3}.ao-yellow{background:#f9c74f}.ao-sky{background:#dbeafa}
 /* AIPA hero: six quick facts as tilted poster boxes */
 .aipa-facts > div{border:2px solid #0f2a3a;border-radius:18px;padding:14px 16px 15px;min-width:0;transform:rotate(-.5deg);transition:transform .2s ease}
@@ -2834,6 +2836,7 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .apc-list{display:flex;flex-wrap:wrap;gap:8px}
 .apc-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-family:var(--sans);font-size:13px;font-weight:500;color:#0f2a3a;background:var(--green-soft);border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:6px 12px;line-height:1.3}
 .apc-chip.has-logo{padding:4px 12px 4px 4px}
+.apc-logo+.apc-logo{margin-left:-4px}
 .apc-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:28px;max-width:104px;padding:3px 6px;background:#fff;border:1px solid rgba(15,42,58,.12);border-radius:999px;overflow:hidden}
 .apc-logo img{display:block;height:100%;width:auto;max-width:92px;object-fit:contain}
 .apc-wide{grid-column:1/-1}
@@ -2873,6 +2876,22 @@ body:has(#pg-events){background:#faf6ec;background-image:radial-gradient(rgba(15
 #pg-events .event-btn{background:var(--ev-green)!important;border-color:var(--ev-green)!important;color:#fff!important;border-radius:999px!important;font-family:"Hind Siliguri",var(--sans)!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important;font-size:14px!important}
 #pg-events .event-btn:hover{background:var(--ev-navy)!important;border-color:var(--ev-navy)!important}
 #pg-events .event-actions span{color:var(--ev-teal)}
+/* Events & News (29 Dec 2026): three equal boxes per row, one- or two-line descriptions; details open on click */
+#pg-events .event-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:28px 22px}
+#pg-events .event-card{height:400px!important}
+#pg-events .event-card > a:first-child{height:100px!important}
+#pg-events .ev-band{display:flex;align-items:center;justify-content:center;flex-shrink:0;height:100px;background:var(--ev-green-soft);font-size:40px;text-decoration:none;border-bottom:2px solid rgba(15,42,58,.12)}
+#pg-events .event-card:first-child .ev-band{background:rgba(255,255,255,.45)}
+#pg-events .event-title{font-size:19px!important;-webkit-line-clamp:2}
+#pg-events .event-desc{-webkit-line-clamp:2!important;font-size:14px;line-height:1.5}
+#pg-events .event-actions{display:none}
+#pg-events .event-footer{justify-content:flex-end}
+#pg-events .news-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:340px!important}
+#pg-events .news-card{height:340px!important}
+#pg-events .news-card-headline{font-size:17px!important}
+#pg-events .news-card-desc{-webkit-line-clamp:2!important}
+@media(max-width:1000px){#pg-events .event-grid,#pg-events .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){#pg-events .event-grid,#pg-events .news-grid{grid-template-columns:minmax(0,1fr)!important}#pg-events .news-grid{grid-auto-rows:auto!important}}
 #pg-events .ev-news-panel{background:var(--ev-navy);border-radius:32px;padding:clamp(24px,4vw,44px);margin-top:56px;color:#fff}
 #pg-events .ev-news-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-bottom:24px}
 #pg-events .ev-news-head .section-title{color:#fff!important;font-size:clamp(34px,4vw,52px);margin:0;padding:0;text-transform:none}
@@ -3329,8 +3348,9 @@ const NAV = [
     {text:"AI Inference",id:"ai-inference"},
     {text:"World Bank EDGE AIPA",id:"gov-aipa"}
   ]},
-  {text:"Consulting",id:"consulting"},
-  {text:"Research",id:"research"},
+  // Consulting and Research share one tab (29 Dec 2026): Research content follows the consulting cards.
+  // Muktopaath Demand Radar moved to Social Good (29 Dec 2026).
+  {text:"Consulting & Research",id:"consulting",also:["research"]},
   // Social Good has three parts (29 Dec 2026): AI for Teachers, Swaccho with everything about it,
   // and Muktopaath Demand Radar (moved here from Consulting).
   {text:"Social Good",id:"social-good",subtabs:[
@@ -3590,7 +3610,6 @@ const RESEARCH = [
 ];
 
 const WRITINGS = [
-  {type:"Article",year:"2024",title:"Why Excellent Service Is Not Always Good for Your Organization",venue:"Medium · Personal Blog",abstract:"A thought-provoking piece examining the paradox of excellence in service — when optimizing for outstanding customer service can create hidden organizational costs, dependency cultures, and strategic blind spots that actually hurt long-term performance.",tags:["Service Design","Organizational Strategy","Leadership","Management"],url:"https://medium.com/@bhuiyan.hadi/you-may-curious-to-know-why-excellent-service-is-not-always-good-for-your-organization-7a4369720005"},
   {type:"Policy Contribution",year:"2021–2022",title:"National Blockchain Policy — Bangladesh",venue:"Government of Bangladesh · Ministry of ICT",abstract:"Contributed as a subject matter expert to Bangladesh's National Blockchain Policy Framework, helping define regulatory and adoption guidelines for blockchain technology across public and private sectors.",tags:["Blockchain","Policy","4IR","Government"],url:"http://bd.linkedin.com/in/mahadib/"},
   {type:"Policy Contribution",year:"2021",title:"SME Digitization Policy",venue:"Government of Bangladesh",abstract:"Provided expert input on the SME Digitization Policy, focusing on digital platform adoption, social CRM integration, and AI-readiness frameworks for small and medium-sized enterprises in Bangladesh.",tags:["SME","Digitization","Policy","Bangladesh"],url:"http://bd.linkedin.com/in/mahadib/"},
   {type:"Policy / Standards",year:"2022",title:"Consumer Protection Digital System",venue:"Bangladesh Standards and Testing Institution (BSTI)",abstract:"Contributed to the design and framework of a digital consumer protection system for BSTI — integrating product authentication (Zachai platform) and digital tracking for consumer goods across Bangladesh.",tags:["Consumer Protection","Digital Standards","BSTI","Zachai"],url:"https://www.zachai.xyz"},
@@ -4212,6 +4231,8 @@ function pageAbout(){
           <div><b>350+</b><span>senior managers trained</span></div>
           <div><b>16</b><span>AIPA cohorts</span></div>
           <div><b>120+</b><span>brands on CommEngine</span></div>
+          <div><b>3</b><span>products built from scratch to market</span></div>
+          <div><b>3</b><span>national policy contributions</span></div>
         </div>
       </header>
 
@@ -4380,6 +4401,8 @@ function pageProducts(){
     <div class="sub-label"><h3>Programs</h3><div class="sub-label-line"></div></div>
     <div class="prog-cards">${programs}</div>`;
 }
+// Events grid (29 Dec 2026): cards without a picture get a small icon band so every box has the same layout.
+const EV_ICON = {"LinkedIn Post":"💼","Webinar":"🎥","AI Briefing":"🧠","Panel / Speaker":"🎤","Policy":"📜","Program Launch":"🚀","Certification":"🎓","Award Ceremony":"🏆","Social Initiative":"🤝"};
 function pageEvents(activeFilter){
   activeFilter = activeFilter || 'All';
   const categories = ['All', ...new Set(EVENTS.map(e=>e.type))];
@@ -4395,9 +4418,10 @@ function pageEvents(activeFilter){
   const cards = filtered.map(ev=>{
     const thumb = ytThumb(ev.url||'');
     return `
-    <div class="event-card" data-type="${ev.type}"${ev.thumb?' style="height:510px!important"':''}>
+    <div class="event-card" data-type="${ev.type}">
       ${thumb ? `<a href="${ev.url}" target="_blank" rel="noopener" style="display:block;flex-shrink:0;height:130px;overflow:hidden;position:relative"><img src="${thumb}" alt="${ev.title}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="background:rgba(0,0,0,0.55);border-radius:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,2 14,8 5,14"/></svg></div></div></a>` : ''}
       ${ev.thumb ? `<a href="${ev.url}" style="display:block;flex-shrink:0;height:130px;overflow:hidden"><img src="${ev.thumb}" alt="${ev.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></a>` : ''}
+      ${!thumb && !ev.thumb ? `<a href="${ev.url}"${/^https?:/.test(ev.url||'')?' target="_blank" rel="noopener"':''} class="ev-band" aria-hidden="true" tabindex="-1">${EV_ICON[ev.type]||'📌'}</a>` : ''}
       <div class="event-header" style="${thumb?'padding-top:10px':''}">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="event-avatar">HB</div>
@@ -4477,15 +4501,7 @@ function researchSection(){
     <div class="sub-label"><h3>📄 IEEE Publications</h3><div class="sub-label-line"></div></div>
     <div class="research-grid">${papers}</div>
     <div class="sub-label"><h3>✍️ Policy Contributions & Academic Reviews</h3><div class="sub-label-line"></div></div>
-    <div class="writing-grid">${writings}</div>
-    <div class="notice">
-      <span style="font-size:20px">📚</span>
-      <div>
-        <div style="font-weight:800;font-size:13px;color:var(--green-deep);margin-bottom:4px">IEEE Xplore Archive</div>
-        <p class="notice-text">All three IEEE publications are indexed through IEEE Xplore Digital Library. Search "Hadi Bhuiyan" or "Mahadib" with the respective conference names to access the full papers.</p>
-        <a href="https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=bhuiyan+ICCIT" target="_blank" class="btn-dark">Search IEEE Xplore →</a>
-      </div>
-    </div>`;
+    <div class="writing-grid">${writings}</div>`;
 }
 
 function pageResearch(){
@@ -4551,9 +4567,12 @@ function consultingSection(){
 
 function pageConsulting(){
   return `
-    <h2 class="section-title">Consulting</h2>
+    <h2 class="section-title">Consulting &amp; Research</h2>
     <p class="section-sub">Advisory engagements across enterprise AI strategy, digital banking, data-center infrastructure, operational governance and public-sector innovation.</p>
-    ${consultingSection()}`;
+    ${consultingSection()}
+    <h2 class="section-title cr-research-head" id="research">Research &amp; Writings</h2>
+    <p class="section-sub">IEEE publications, policy contributions, academic reviews &amp; writings</p>
+    ${researchSection()}`;
 }
 
 function pageRecognition(){
@@ -4862,21 +4881,21 @@ function aiaccClients(mint){
 const APC_LOGO = "assets/logos/clients/";
 const AIPA_CLIENT_GROUPS = [
   {prog:"AISA", full:"AI Strategy Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logo:"beximco-pharma.png"},
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
     {n:"Dhaka Bank Limited",logo:"dhaka-bank.png"},
     {n:"Rahimafrooz",logo:"rahimafrooz.png"},
     {n:"Ispahani Group",logo:"ispahani.png"},
     {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
   {prog:"AIPA", full:"AI Proficiency Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logo:"beximco-pharma.png"},
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
     {n:"Japan Solartech",logo:"japan-solartech.png"},
     {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
-    {n:"ABC Real Estate"},
+    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
     {n:"ICMAB",logo:"icmab.png"}]},
   {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:[
-    {n:"ABC Real Estate"},
+    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
     {n:"Grameen Danone",logo:"grameen-danone.png"},
     {n:"Rethinking Leadership 5 (Banking)"},
     {n:"Rethinking Leadership 6 (Insurance)"},
@@ -4886,8 +4905,8 @@ const AIPA_CLIENT_GROUPS = [
     {n:"Prime Minister's Office",logo:"prime-ministers-office.png"},
     {n:"Local Government Engineering Department (LGED)"},
     {n:"National Board of Revenue",logo:"nbr.png"},
-    {n:"Directorate General of Health Services"},
-    {n:"Department of Youth Development"},
+    {n:"Directorate General of Health Services",logo:"dghs.png"},
+    {n:"Department of Youth Development",logo:"dyd.png"},
     {n:"National Cyber Security Agency",logo:"ncsa.png"},
     {n:"EDGE Environment Journalists"}]}
 ];
@@ -4903,7 +4922,7 @@ function aipaClientsByProgramme(){
         ${AIPA_CLIENT_GROUPS.map(g=>`
         <div class="apc-col${g.wide?' apc-wide':''}">
           <div class="apc-head">${g.logo?`<img class="apc-head-logo" src="${APC_LOGO}${g.logo}" alt="" loading="lazy" decoding="async">`:''}<b>${g.prog}</b><span>${g.full}</span></div>
-          <div class="apc-list">${g.items.map(c=>`<span class="apc-chip${c.logo?' has-logo':''}">${c.logo?`<span class="apc-logo"><img src="${APC_LOGO}${c.logo}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="apc-name">${c.n}</span></span>`).join('')}</div>
+          <div class="apc-list">${g.items.map(c=>{const ls=c.logos||(c.logo?[c.logo]:[]);return `<span class="apc-chip${ls.length?' has-logo':''}">${ls.map(f=>`<span class="apc-logo"><img src="${APC_LOGO}${f}" alt="" loading="lazy" decoding="async"></span>`).join('')}<span class="apc-name">${c.n}</span></span>`;}).join('')}</div>
         </div>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:18px">
@@ -8212,6 +8231,77 @@ agents-repository/
     related:[
       {label:"All thoughts →",page:"thoughts"}
     ]
+  },
+  {
+    id:"blog-excellent-service-not-always-good",
+    lang:"en",
+    title:"Why Excellent Service Is Not Always Good for Your Organization",
+    dek:"It may sound strange, the headline. but trust me. I’m not fooling you!",
+    date:"11 May 2018",
+    readTime:"5 min",
+    tags:["Service Design","Customer Service","Service Management","Leadership"],
+    hashtags:["#ServiceDesign","#CustomerService","#ServiceExcellence","#SLA"],
+    shareSummary:[
+      "Excellent service, given every time, slowly becomes what customers expect as usual.",
+      "Five service categories, from criminal to excellent, and how much of the work should sit in each.",
+      "Keep good service steady; keep excellent service on demand."
+    ],
+    metaTitle:"Why Excellent Service Is Not Always Good for Your Organization | Hadi Bhuiyan",
+    metaDesc:"Why delivering excellent service every time can hurt an organization: five service categories, from criminal to excellent, and how much of the work should sit in each.",
+    summary:"A lesson from a 2010 emergency delivery: five service categories, from criminal to excellent, and why excellent service should stay on demand rather than become the customer's normal.",
+    body:`
+<p>Back in the year 2010, on a mid-December melancholic night, I was sitting upset at customer office. An Emergency Solution Delivery took place on the afternoon of December 15, worked continuously two days around and finalized the plan for commercial launch. Standard agreed delivery timeline was four working days.</p>
+<p>Although the last moment they changed many features, our previous Proof of Concept did not work, and everything we need to start from scratch again!</p>
+<p>We had a trekking plan that weekend, the team ready and excited for some serene trails, backpack &amp; tent packed — and we missed that journey for those ‘just some change’ work.</p>
+<p>What do you think? Customer Manager come and applauded us with big hug and clap and say we love you?</p>
+<p>No.</p>
+<p>Next week they said our service fulfillment manager as they expect this solution delivery a bit earlier than provided.</p>
+<p>We submitted within forty hours of submission despite ‘just some change’ and scratch plan formulation, and according to agreed formal service level agreement ( SLA ) — four working day was standard. This was one of our best customer and relation was really great!</p>
+<p>So, what the problem? Real problem?</p>
+<p>Our service account manager, Kim Johnston, a warm-hearted grizzly bear:), who continuously speak in British-English, Japanese, Indonesian mix with different accent and colloquial: comes forward to my desk, with his usual witty attitude, and do some mocking with this example. He always warns us to follow decorum and norms with the customer, most of the time team ignored as we had an informal good relation with customer,their office was alike almost our home.</p>
+<p>After some weeks , Kim arranged a Bootcamp for two days for service management handling with rigorous exercise, kind of a military style though . Sweet punishment :)</p>
+<p>Just want to share some insight learned from our sweet-bitter experience, in a nutshell.</p>
+<p>Consider this as Some applicable ‘here and there chitchats’ for service management — whatever you’re doing — from traffic management to software services or from technician service to lawyer firm: everywhere.</p>
+<p>Just segregate service standard in around five categories and shared opinion how those should be managed, mostly in terms of ‘TIME’ factor. This is an opinion from experience , not something called strategies or rules and based on my decade of the journey in the service sector — mostly in IT and digital service industries.</p>
+<p>Lets Begin.</p>
+<h2>Least expected or not expected at all — Criminal standard service category.</h2>
+<p>Which is beyond service level agreement, beyond logical reason, and beyond the limit, negatively.</p>
+<p>Straightforward No, No, No.</p>
+<p>Your system or organization should be designed with capacity for worse scenario and for an optimum number of customers or issue handling. At no point, no one allowed providing service which is beyond the limit in terms of time or standard.</p>
+<h2>Next to it, rarely expected — Bad standard service category.</h2>
+<p>Intentionally no one wants to provide bad service which is the least quality and/or beyond standard time, and no one also expected to get it anywhere.</p>
+<p>Since nothing is perfect in the world, even after with yours’ best effort, some services can unintentionally fall into this category. Varies with industry segment, experts said 5% or less service may fall into this category.</p>
+<p>If more, perhaps this is not ‘unintentional’, you actually know those loopholes but not want to resolve those loopholes so those happened.</p>
+<p>Keep focused on those loopholes that create ‘bad’ standard services and ensure not another example happened again with the same cause.</p>
+<h2>Average category.</h2>
+<p>30–40% of your service may be fit in this category, a standard system with optimum resource and optimum customer base usually run in this sphere for most of the time. This provides service with standard quality but almost reaching standard timeline.</p>
+<p>As a user/customer, someone has begun to think about it — unfair.</p>
+<p>But it will happen and if you add-up extensive resource to avoid it and system will unsustainable in long run.</p>
+<p>Suppose you run a help call center, and at peak hour at afternoon — 100 calls per minute reached. Center appointed 70 agents, 30 people have to keep waiting with a standard call-support time, heuristically.</p>
+<p>Now if customer expects instant &amp; uninterrupted service, almost hundred agents will be required, who ’s do not have any engagement at any other hour in a day.</p>
+<p>All services except premium services have to accept the similar trade-off. This trade-off challenge is continuous, never-ending, to make system near-perfect.</p>
+<h2>Good service. A smile on customers face :)</h2>
+<p>You must keep at least 50% of the service in this category. On time, standard quality service that makes your customer pleased. Simple math.</p>
+<p>You may try to apply continuous development to increase this sphere, add-up from ‘average’ sphere , but be practical also. No one expecting resource scale up without a clear signal of increased exposure or business forecast. Service should moreover a balance in between ‘good’ and ‘average’ category, in a healthy ecosystem.</p>
+<h2>Excellent service. Devils lies here, trust me.</h2>
+<p>‘Marvelous’, your customer uttered and give a warm hug. Or, a praiseworthy email to team with warm words. Yes, you can expect this response once you confident after providing excellent service.</p>
+<p>Customer asking a service in distress that usually takes three days minimum. You managed that, follow up with focus, even sent a guy to ensure timely delivery — great ! bravo! Clap!</p>
+<p>A good advice for you — don’t fall into the trap, keep your system’s excellent service on demand and not more than 10–15% of total handling!</p>
+<p>Many of you do not come with the argument.</p>
+<p>Why? Why you have the objection to keeping in control, which actually benefits the people ??</p>
+<p>Cause, in the long term, you are making big damage to the system and its organization.</p>
+<p>People are slaves of habits and everything becomes ‘usual’ in this mundane world. When you do three-day standard work in a day for 30–40% of your customer or same percent of issues, the user will throw it at the ‘average’ expression.</p>
+<p>Gradually its become ‘usual’ to them, and it will ‘expected’ usually. Believe, this will must have happened.</p>
+<p>Now your systems started growing, customer or issue will also grow accordingly; and pressure increases slowly.</p>
+<p>Now misery started!</p>
+<p>With designed resource, still, you’re providing support with agreed scope — which in between ‘good’ or ‘average’ sphere, but customer expecting ‘usual’ service which is actually excellent or near to excellent!!</p>
+<p>And you’re starting getting dissatisfaction gestures! God, you’re providing standard timely service and same time customer started accusing you or your organization! bitter and hilarious though, but you created it.</p>
+<p>So, understand your system and future traction, understand your capacity model and Service Level Agreement before calibrating your service.</p>
+<p>keep up with ‘Good’ service always don’t mind so much for ‘average’ ones, must avoid criminal or intentional bad services.</p>
+<p>And be cautious for ‘excellent’ services, make it on-demand on-situation basis, not trapped in. Keep the distinction line clear.</p>
+<p>Stay in line, stay good.</p>
+<p style="font-size:15px"><em>First published on <a href="https://medium.com/@bhuiyan.hadi/you-may-curious-to-know-why-excellent-service-is-not-always-good-for-your-organization-7a4369720005" target="_blank" rel="noopener">Medium</a>, 11 May 2018.</em></p>
+`
   }
 ];
 // Posts with pinLast always sit at the end of the Thoughts list; a higher value sits lower.
@@ -8730,7 +8820,7 @@ const PAGE_META = {
   events:{t:"Events and News — Hadi Bhuiyan",d:"Events, milestones and news — key appearances, program launches, awards, social initiatives and press coverage, from Microsoft panels to the AI-PA corporate cohorts."},
   'consulting-research':{t:"Consulting & Research — Hadi Bhuiyan",d:"Advisory engagements across digital banking (UCB), Tier-IV data-center feasibility, enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Polar), plus IEEE publications and national policy contributions (Blockchain, SME digitization, consumer protection)."},
   research:{t:"Research & Writings — Hadi Bhuiyan",d:"IEEE publications, national policy contributions (Blockchain, SME digitization, consumer protection) and academic reviewing."},
-  consulting:{t:"Consulting — Hadi Bhuiyan",d:"Advisory engagements: enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Ispahani, Rahimafrooz, Polar), digital banking (UCB), Tier-IV data-center feasibility, KPI/SLA optimization (LafargeHolcim) and BSTI 4IR innovation design."},
+  consulting:{t:"Consulting & Research — Hadi Bhuiyan",d:"Advisory engagements: enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Ispahani, Rahimafrooz, Polar), digital banking (UCB), Tier-IV data-center feasibility, KPI/SLA optimization (LafargeHolcim) and BSTI 4IR innovation design."},
   certifications:{t:"Certifications — Hadi Bhuiyan",d:"PMP Trained, ITIL v4, BABOK, CxO Conclave (IBA-DU), Microsoft for Startups Founders Fellow and more."},
   recognition:{t:"Recognition — Hadi Bhuiyan",d:"Awards and recognition including the BASIS National ICT Award and Retail Digital Innovation Award."},
   experience:{t:"Experience — Hadi Bhuiyan",d:"20+ years across Nokia Siemens Networks, Huawei, Robi Axiata, Premier University, CommEngine and BuildNation."},
@@ -8814,6 +8904,8 @@ function showPage(id, updateHistory = true){
   if(id === 'ai-interview') id = 'aipa-survey';
   // Consulting and Research are separate tabs now — send the old combined link to Consulting.
   if(id === 'consulting-research') id = 'consulting';
+  // Research now sits inside the Consulting & Research tab (29 Dec 2026).
+  if(id === 'research'){ showPage('consulting', updateHistory); setTimeout(()=>{ const el=document.getElementById('research'); if(el) el.scrollIntoView({block:'start'}); }, 60); return; }
   currentPage = id;
   applyPageMeta(id);
   // render page
@@ -9110,11 +9202,12 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 .hm-links a small{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .hm-links a:hover small{opacity:1}
 .hm-links a:hover{background:var(--n);color:#fff}
-.hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hm-stats div{background:#fff;border:2px solid var(--n);border-radius:20px;padding:14px 16px}
-.hm-stats div:nth-child(2),.hm-stats div:nth-child(3){background:var(--g);color:#fff}
-.hm-stats b{display:block;font:700 clamp(26px,2.6vw,34px)/1 var(--sans)}
-.hm-stats span{display:block;font-size:13px;line-height:1.35;margin-top:6px;opacity:.9}
+/* Hero stat boxes about 20% smaller, six key highlights (29 Dec 2026) */
+.hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-stats div{background:#fff;border:2px solid var(--n);border-radius:16px;padding:11px 13px}
+.hm-stats div:nth-child(2),.hm-stats div:nth-child(3),.hm-stats div:nth-child(6){background:var(--g);color:#fff}
+.hm-stats b{display:block;font:700 clamp(21px,2.1vw,27px)/1 var(--sans)}
+.hm-stats span{display:block;font-size:11.5px;line-height:1.35;margin-top:5px;opacity:.9}
 /* experience */
 .hm-exp-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .hm-logo{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--n);display:grid;place-items:center;overflow:hidden;font:700 14px var(--sans)}
