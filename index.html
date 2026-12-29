@@ -2768,7 +2768,7 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 #pg-aipa-survey .iv-form[hidden]{display:none}
 #pg-aipa-survey .iv-form iframe{display:block;width:100%;height:min(85vh,900px);border:0}
 #pg-aipa-survey .iv-note{font-size:18px;line-height:1.7;color:#0f2a3a;background:#f9c74f;border:1.5px solid #0f2a3a;border-radius:14px;padding:10px 16px;margin-top:16px;display:inline-block}
-/* Fakir Fashions programme beside the survey (23 Dec 2026) */
+/* FFL programme beside the survey (23 Dec 2026) */
 .iv-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:1000px){.iv-row{grid-template-columns:1fr}}
 .iv-prog{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:12px;font-family:var(--sans)}
@@ -3289,7 +3289,7 @@ const NAV = [
   {text:"AI Accelerator",id:"aipa",subtabs:[
     // AIBS and the AIPA session plan now sit inside the AIPA tab (23 Dec 2026).
     {text:"AI Proficiency Accelerator (AIPA)",id:"aipa",also:["aibs","aipa-session-plan","programs"]},
-    {text:"AIPA Survey (Fakir Fashions Limited)",id:"aipa-survey",hl:true},
+    {text:"AIPA Survey (FFL)",id:"aipa-survey",hl:true},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
     {text:"World Bank EDGE AIPA",id:"gov-aipa"}
@@ -6138,10 +6138,10 @@ function toggleAIPASurveyForm(){
   } else box.setAttribute('hidden','');
   const t = document.getElementById('iv-form-toggle'); if(t) t.textContent = open ? 'Hide the form' : 'Answer through the Google Form';
 }
-// Fakir Fashions Limited programme: 6 x 2h regrouped into 4 x 3h (two 90-minute parts, 30-minute break), 23 Dec 2026.
-const FAKIR_PROGRAMME = {
-  pdf: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pdf?v=8",
-  pptx: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pptx?v=8",
+// FFL programme: 6 x 2h regrouped into 4 x 3h (two 90-minute parts, 30-minute break), 23 Dec 2026.
+const FFL_PROGRAMME = {
+  pdf: "/assets/ffl/ai-at-work-ffl-4-sessions.pdf?v=9",
+  pptx: "/assets/ffl/ai-at-work-ffl-4-sessions.pptx?v=9",
   sessions: [
     ["Core habits and everyday writing","Getting started and core habits","Everyday office writing"],
     ["Reusable outputs, numbers and files","Prompt library, reports and your sheets","Files, plans and Claude Projects"],
@@ -6149,18 +6149,18 @@ const FAKIR_PROGRAMME = {
     ["Apps and automation","Apps with Claude artifacts and Claude Code","Automating regular operations"]
   ]
 };
-function fakirProgrammeCard(){
-  const P = FAKIR_PROGRAMME;
-  return `<section class="iv-prog iv-prog-min" id="fakir-programme">
+function fflProgrammeCard(){
+  const P = FFL_PROGRAMME;
+  return `<section class="iv-prog iv-prog-min" id="ffl-programme">
         <div class="iv-prog-acts">
           <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme</a>
-          <a class="iv-dl iv-dl-alt" href="${P.pdf}" download="AI-at-Work-Fakir-Fashions-4-sessions.pdf">Download PDF</a>
+          <a class="iv-dl iv-dl-alt" href="${P.pdf}" download="AI-at-Work-FFL-4-sessions.pdf">Download PDF</a>
         </div>
       </section>`;
 }
 function pageAIPASurvey(){
   return `
-    <h2 class="section-title iv-title iv-title-en">AIPA Survey<span>Fakir Fashions Limited</span></h2>
+    <h2 class="section-title iv-title iv-title-en">AIPA Survey<span>FFL</span></h2>
     <div class="iv">
       <div class="iv-row">
       <section class="iv-card">
@@ -6178,7 +6178,7 @@ function pageAIPASurvey(){
         <p class="iv-note">If the window does not open, press the button again or allow pop-ups in your browser.</p>
         <p class="iv-alt">If you are unable to talk with the avatar, you can answer through the Google Form instead. <button type="button" class="iv-form-btn" id="iv-form-toggle" onclick="toggleAIPASurveyForm()">Answer through the Google Form</button></p>
       </section>
-      ${fakirProgrammeCard()}
+      ${fflProgrammeCard()}
       </div>
       <div class="iv-frame iv-form" id="iv-form" hidden></div>
     </div>`;
@@ -8625,7 +8625,7 @@ PAGE_META['product-commengine'] = {t:"CommEngine — SocialCRM & AI Profiling | 
 PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiyan",d:"Jachai: product authentication. Live preview from Hadi Bhuiyan's Products."};
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
-PAGE_META['aipa-survey'] = {t:"AIPA Survey (Fakir Fashions Limited) | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, with a Google Form as an alternative."};
+PAGE_META['aipa-survey'] = {t:"AIPA Survey (FFL) | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, with a Google Form as an alternative."};
 PAGE_META['gov-aipa'] = {t:"World Bank EDGE AIPA — AI Proficiency Accelerator for LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
