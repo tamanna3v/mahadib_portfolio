@@ -2785,6 +2785,16 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ao-strip .ao-pill-dark{margin-right:10px}
 .ao-strip b{color:#0f2a3a}
 .ao-links{display:flex;gap:18px;flex-wrap:wrap}
+.ao-aibs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;background:#fff;border:2.5px solid #0f2a3a;border-radius:24px;padding:18px 20px;font-family:var(--sans);color:#2b4250}
+.ao-aibs-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ao-aibs-main p{margin:0;font-size:15px;line-height:1.6}
+.ao-aibs-main p b{color:#0f2a3a}
+.ao-aibs-topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ao-aibs-topics li{background:#d8f1e3;border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;color:#0f2a3a}
+.ao-aibs-facts{margin:0;display:grid;gap:8px;align-content:start;background:#f9c74f;border:2px solid #0f2a3a;border-radius:18px;padding:14px 16px;transform:rotate(.6deg)}
+.ao-aibs-facts dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3a3000}
+.ao-aibs-facts dd{margin:1px 0 0;font-size:15px;font-weight:700;color:#0f2a3a;line-height:1.35}
+@media (max-width:800px){.ao-aibs{grid-template-columns:1fr}.ao-aibs-facts{transform:none}}
 @media (max-width:900px){.ao-grid{grid-template-columns:1fr}.ao-card,.ao-card:nth-child(3){transform:none}}
 /* AIPA Survey tab */
 #pg-aipa-survey .iv-title{font-size:clamp(34px,4.4vw,56px)!important;margin-bottom:20px;font-family:"Hind Siliguri",var(--sans)!important}
@@ -5022,6 +5032,7 @@ function aipaOptionsHTML(){
           <ol class="ao-list">${t.sessions.map(([h,d])=>`<li><span class="ao-n">${String(++n).padStart(2,'0')}</span><div><b>${h}</b><small>${d}</small></div></li>`).join('')}</ol>
         </article>`).join('')}
       </div>
+      ${go('aipa-session-plan','AIPA detailed session plan')}
       </div>
       <div class="ao-box ao-box-aisa">
         <div class="ao-head"><span class="ao-pill ao-pill-dark">AISA · 2 sessions</span><h2>AI Strategy Accelerator</h2></div>
@@ -5040,9 +5051,19 @@ function aipaOptionsHTML(){
       <div class="ao-strip">
         <div><span class="ao-pill ao-pill-dark">AI for Work · 1 session</span><b>AI for Work is a single session:</b> AI used safely and well in everyday work, for a general audience, no prerequisite.</div>
       </div>
-      <div class="ao-strip">
-        <div><span class="ao-pill ao-pill-dark">AIBS · 1 day</span><b>Not ready for 12 sessions? Start with the AI Briefing Session:</b> a complete, practical picture of AI in a single day, 4 or 8 hours, no prerequisite.</div>
-        <div class="ao-links">${go('aibs','One-day briefing')}${go('aipa-session-plan','Detailed session plan')}</div>
+      <div class="ao-aibs">
+        <div class="ao-aibs-main">
+          <div class="ao-head"><span class="ao-pill ao-pill-dark">AIBS · 1 day</span><h2>AI Briefing Session</h2></div>
+          <p><b>Not ready for 12 sessions?</b> A complete, practical picture of AI in a single day: what it is, where it fits, what it can and cannot do, and how to work with it independently. It stands on its own; AIPA or AISA can follow when relevant.</p>
+          <ul class="ao-aibs-topics"><li>How AI works</li><li>How to work with it</li><li>Where it fits</li><li>What it means for the organisation</li><li>Hands-on use</li><li>Time for the organisation's own questions</li></ul>
+          ${go('aibs','AIBS curriculum')}
+        </div>
+        <dl class="ao-aibs-facts">
+          <div><dt>Format</dt><dd>4 or 8 hours</dd></div>
+          <div><dt>Delivery</dt><dd>2-hour blocks, completed in one day</dd></div>
+          <div><dt>Audience</dt><dd>Anyone; mixed groups work well</dd></div>
+          <div><dt>Prerequisite</dt><dd>None</dd></div>
+        </dl>
       </div>
     </div>
   </section>`;
