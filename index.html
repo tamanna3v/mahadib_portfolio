@@ -643,8 +643,8 @@ nav{
 .event-filter-btn{border:none;border-radius:0;padding:7px 16px;font-size:12px;font-weight:500;font-family:var(--sans);cursor:pointer;letter-spacing:-0.005em;transition:background .18s,color .18s,box-shadow .18s;background:var(--paper-2);color:var(--muted)}
 .event-filter-btn:hover{background:var(--line-soft);color:var(--ink)}
 .event-filter-btn.active{background:var(--ink);color:#fff;box-shadow:none}
-.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:360px}
-@media(max-width:700px){.event-grid{grid-template-columns:1fr;grid-auto-rows:360px}}
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;grid-auto-rows:minmax(360px,auto)}
+@media(max-width:700px){.event-grid{grid-template-columns:1fr;grid-auto-rows:minmax(360px,auto)}}
 .event-card{border:none;border-radius:0;overflow:hidden;transition:box-shadow .25s ease,transform .25s ease;display:flex;flex-direction:column;height:360px}
 .event-card:hover{box-shadow:none;transform:translateY(-2px)}
 /* per-type accent colors */
@@ -1248,7 +1248,7 @@ footer{text-align:center;padding:36px 0 32px;color:var(--muted);font-size:13px;b
 }
 
 /* ════════════════════════════════════════════════════════════════
-   AI INFERENCE — FULL-SCREEN PRESENTATION DECK
+   FULL-SCREEN PRESENTATION DECK (EasyFlow)
    Each .aipa-slide becomes a viewport-filling, scroll-snapping panel.
    Scoped to body.deck-mode so other pages that reuse .aipa-slide
    (AIPA, FutureMind) keep their normal stacked layout.
@@ -2500,7 +2500,7 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .lg-cta span{font-size:14px;color:var(--muted)}
 @media(max-width:1000px){.lg-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-fact:nth-child(3){padding-left:0;border-left:none}.lg-sessions,.lg-outcomes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:640px){.lg-facts,.lg-sessions,.lg-outcomes,.lg-credits{grid-template-columns:minmax(0,1fr)}.lg-fact,.lg-fact + .lg-fact{padding-left:0;border-left:none;border-bottom:1px solid var(--line)}.lg-tags{margin-top:-24px}}
-/* Government Officials AIPA deck */
+/* World Bank EDGE AIPA deck */
 .ga-jump{position:sticky;top:calc(var(--nav-h,64px) + 46px);z-index:30;display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin:-24px 0 28px;background:#fff;border-bottom:1px solid var(--line)}
 .ga-jump a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-family:var(--label);font-size:12.5px;font-weight:500;letter-spacing:.08em;color:var(--ink);text-decoration:none}
 .ga-jump a span{font-weight:700;color:var(--accent)}
@@ -2551,10 +2551,10 @@ footer{background:var(--ink);color:#fff;font-family:var(--label);font-weight:500
 .ga-slide:not(#ga-lged){min-height:440px}
 .ga-slide:not(#ga-lged) .lg-facts{margin-top:28px}
 @media(max-width:640px){.ga-jump{top:auto;position:static}.ga-slide{min-height:0}}
-/* Government Officials page, poster (CPD) style: mint dotted background, rounded coloured cards, pill labels */
-body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-gradient(rgba(15,42,58,.11) 1.2px,transparent 1.3px)!important;background-size:22px 22px!important}
-#pg-gov-aipa .gx-title{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.08;margin-bottom:22px}
-#pg-gov-aipa .gx-title span{display:block;font-size:.5em;font-weight:600;color:#0f9455;margin-top:8px;letter-spacing:0}
+/* World Bank EDGE AIPA page, poster (CPD) style: mint dotted background, rounded coloured cards, pill labels */
+body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;background-image:radial-gradient(rgba(15,42,58,.11) 1.2px,transparent 1.3px)!important;background-size:22px 22px!important}
+#pg-gov-aipa .gx-title,#pg-ai-inference .gx-title{font-size:clamp(34px,4.4vw,58px)!important;line-height:1.08;margin-bottom:22px}
+#pg-gov-aipa .gx-title span,#pg-ai-inference .gx-title span{display:block;font-size:.5em;font-weight:600;color:#0f9455;margin-top:8px;letter-spacing:0}
 .gx{display:flex;flex-direction:column;gap:26px}
 .gx-pill{display:inline-flex;align-items:center;border:2px solid #0f2a3a;border-radius:999px;padding:5px 14px;background:#fff;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.3;color:#0f2a3a}
 .gx-pill-dark{background:#0f2a3a;color:#fff}
@@ -2583,13 +2583,110 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .gx-mint{background:#d8f1e3}.gx-sky{background:#dbeafa}.gx-peach{background:#fde2cf}.gx-yellow{background:#f9c74f}.gx-lilac{background:#e9e1f7}
 .gx-yellow .gx-num{color:#0f2a3a}
 .gx-navy{background:#0f2a3a}.gx-navy h4,.gx-navy .gx-tag{color:#fff}.gx-navy p{color:#d7e6ee}.gx-navy .gx-num{color:#f9c74f}.gx-navy .gx-go{color:#fff;border-bottom-color:#f9c74f}
-#pg-gov-aipa .gx-title::after{content:none!important;display:none!important}
+#pg-gov-aipa .gx-title::after,#pg-ai-inference .gx-title::after{content:none!important;display:none!important}
 .gx .ga-deck{gap:26px}
 .gx .ga-slide{min-height:0!important;padding:clamp(20px,3vw,40px);gap:14px}
 @media (max-width:1000px){.gx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.gx .ec-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.gx-grid{grid-template-columns:1fr}.gx-card,.gx-card:nth-child(even){transform:none}.gx .ga-jump{position:static}}
 @media (prefers-reduced-motion:reduce){.gx-card{transition:none}}
+/* AI Inference tab: consultancy page in the same poster (CPD) style as World Bank EDGE AIPA */
+.ci{--n:#0f2a3a;--g:#17b26a;--gd:#0b7a45;--y:#f9c74f;gap:34px}
+.ci h4,.ci p,.ci ul,.ci ol,.ci dl,.ci dd,.ci figure{margin:0}
+.ci ul,.ci ol{list-style:none;padding:0}
+.ci li{margin:0!important}
+.ci h4{font-family:var(--sans)!important;font-weight:700;color:var(--n);line-height:1.3;letter-spacing:-.005em}
+.ci .gx-navy h4{color:#fff}
+.ci .gx-card{padding:20px 22px 24px}
+.ci-hero{position:relative;overflow:hidden;background:var(--n);border-radius:28px;color:#fff;padding:clamp(24px,4vw,52px)}
+.ci-hero::before{content:"";position:absolute;inset:0 0 0 auto;width:52%;background:#173f4f;clip-path:polygon(34% 0,100% 0,100% 100%,8% 100%)}
+.ci-hero::after{content:"";position:absolute;top:0;right:0;width:24%;height:58%;background:var(--gd);clip-path:polygon(0 0,100% 0,100% 100%)}
+.ci-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(26px,4vw,56px);align-items:center}
+.ci-flag{display:inline-block;font-family:var(--sans);font-size:14px;background:var(--y);color:var(--n);border-radius:999px;padding:6px 16px;font-weight:700}
+.ci .ci-h{font-family:var(--sans);font-weight:700;font-size:clamp(31px,4vw,52px);line-height:1.12;letter-spacing:-.02em;color:#fff;margin:20px 0 0;text-wrap:balance}
+.ci-h em{font-style:normal;color:var(--y)}
+.ci .ci-lead{margin:18px 0 0;font-size:17.5px;line-height:1.6;color:#dbe8ee;max-width:54ch}
+.ci-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ci a.ci-btn{display:inline-flex;align-items:center;border:2px solid var(--y);border-radius:999px;padding:10px 22px;background:var(--y);color:var(--n);font-family:var(--sans);font-size:15.5px;font-weight:700;text-decoration:none}
+.ci a.ci-btn:hover{background:#fff;border-color:#fff;color:var(--n)}
+.ci .ci-for{margin:24px 0 0;font-size:14px;line-height:1.55;color:#b7cad4;max-width:58ch}
+.ci-for b{color:#fff;margin-right:4px}
+.ci-stack{background:#fff;border-radius:24px;padding:18px;color:var(--n);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ci-stack figcaption{font-family:var(--sans);font-weight:700;font-size:15px;margin:0 2px 12px}
+.ci-stack-body{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:10px}
+.ci-stack ol{display:grid;gap:8px}
+.ci-stack li{border:2px solid var(--n);border-radius:14px;padding:9px 14px;font-family:var(--sans)}
+.ci-stack li b{display:block;font-size:15.5px;line-height:1.3}
+.ci-stack li small{display:block;font-size:13px;line-height:1.4;color:#2b4250}
+.ci-l-launcher{background:#fde2cf}.ci-l-agents{background:#dbeafa}.ci-l-rag{background:#d8f1e3}.ci-l-sys{background:#f1f4f5}
+.ci-stack .ci-l-inf{background:var(--y);padding:14px;box-shadow:4px 4px 0 var(--n)}
+.ci-stack .ci-l-inf b{font-size:18px}
+.ci-spine{background:var(--n);border-radius:14px;display:grid;place-items:center}
+.ci-spine span{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-family:var(--sans);font-size:13px;font-weight:600;white-space:nowrap}
+.ci-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ci-tech span{border:1.5px solid #b9c7cd;border-radius:999px;padding:2px 11px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--n)}
+.ci-sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ci-sector{border:2.5px solid var(--n);border-radius:24px;padding:18px 18px 12px}
+.ci-sector h4{font-size:19px;padding-bottom:10px;border-bottom:2px solid var(--n)}
+.ci-av{width:64px;height:64px;border-radius:50%;border:2px solid var(--n);display:grid;place-items:center;overflow:hidden;font-family:var(--sans);font-weight:700;font-size:20px;color:var(--n)}
+.ci-av img{width:100%;height:100%;object-fit:cover}
+.ci-contact{display:flex;flex-direction:column;gap:3px;font-family:var(--sans);font-size:15px;color:#cfdfe7}
+.ci-contact b{font-size:20px;color:#fff}
+.ci .ci-contact a{color:var(--y);font-weight:600;text-decoration:none}
+.ci .ci-contact a:hover{text-decoration:underline}
+.ci .gx-sechead{flex-wrap:nowrap}
+.ci-decs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.ci-decs .gx-card{grid-column:span 2}.ci-decs .gx-card:nth-child(n+4){grid-column:span 3}
+.ci-decs .ci-tech{margin-top:auto;padding-top:4px}
+.ci-decs .ci-tech span{background:rgba(255,255,255,.7);border-color:rgba(15,42,58,.35)}
+.ci-span{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin-bottom:10px;font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--n)}
+.ci-span span{border-bottom:3px solid var(--y);padding:0 4px 5px}
+.ci-span span:first-child{border-color:var(--g)}
+.ci-phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ci-phases li{background:var(--pb);color:var(--pc,#0f2a3a);padding:20px 20px 22px 34px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);margin-right:-11px!important}
+.ci-phases li:first-child{padding-left:22px;border-radius:22px 0 0 22px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.ci-phases li:last-child{margin-right:0!important;border-radius:0 22px 22px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,18px 50%)}
+.ci-phases li:nth-child(1){--pb:#c9ebd8}.ci-phases li:nth-child(2){--pb:#8fd8b3}.ci-phases li:nth-child(3){--pb:#fdf0c4}.ci-phases li:nth-child(4){--pb:#f9c74f}.ci-phases li:nth-child(5){--pb:#0f2a3a;--pc:#fff}
+.ci-phases h4{font-size:18px;color:inherit}
+.ci-phases p{font-size:14.5px;line-height:1.5;color:inherit;margin-top:6px}
+.ci-sector li{padding:6px 0;font-family:var(--sans);font-size:15px;line-height:1.4;color:var(--n)}
+.ci-sector ul{margin-top:6px}
+.ci-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ci-tiers div{border-radius:18px;padding:18px 20px}
+.ci-tiers b{font-family:var(--sans);font-weight:700;font-size:23px;line-height:1.2;color:var(--n)}
+.ci-tiers h4{font-size:17px;margin-top:4px}
+.ci-tiers p{font-size:15px;line-height:1.55;color:#2b4250;margin-top:4px}
+.ci .ci-note{grid-column:1/-1;margin:0;font-size:14.5px}
+.ci-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.ci-team article{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ci-team h4{font-size:16.5px}
+.ci .ci-team h4 a{color:var(--n);text-decoration:underline;text-decoration-color:#9fc7b1;text-underline-offset:4px}
+.ci-team b{display:block;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.4;color:var(--gd);margin-top:2px}
+.ci-team p{font-size:13.5px;line-height:1.5;color:#2b4250;margin-top:3px}
+.ci-foot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--n);border-radius:26px;padding:clamp(22px,3.4vw,38px);color:#fff}
+.ci-foot h4{font-size:21px;color:#fff}
+.ci-foot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;margin-top:14px}
+.ci-foot li{position:relative;padding-left:28px;font-family:var(--sans);font-size:15px;line-height:1.45}
+.ci-foot li::before{content:"✓";position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--y);color:var(--n);font-size:12px;font-weight:700;line-height:19px;text-align:center}
+.ci .ci-foot p{margin-top:14px;font-size:14px;line-height:1.55;color:#cfdfe7}
+@media (max-width:1100px){.ci-sectors{grid-template-columns:repeat(2,minmax(0,1fr))}.ci-team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .ci-hero-in,.ci-foot{grid-template-columns:1fr}
+  .ci-hero::before{width:100%;clip-path:polygon(60% 0,100% 0,100% 100%,30% 100%)}
+  .ci-hero::after{height:26%}
+  .ci-span{display:none}
+  .ci-phases{grid-template-columns:1fr;gap:10px}
+  .ci .ci-phases li{clip-path:none;border-radius:18px;margin:0!important;padding:14px 20px}
+}
+@media (max-width:640px){
+  .ci{gap:28px}
+  .ci-hero{border-radius:22px}
+  .ci-decs,.ci-tiers{grid-template-columns:1fr}
+  .ci-decs .gx-card,.ci-decs .gx-card:nth-child(n+4){grid-column:auto}
+  .ci-sectors{gap:12px}.ci-sector{padding:14px}.ci-sector h4{font-size:16px}.ci-sector li{font-size:14px}
+  .ci-team{grid-template-columns:1fr;gap:16px}.ci-team article{flex-direction:row;gap:14px}.ci-av{flex:0 0 52px;width:52px;height:52px;font-size:17px}
+  .ci-foot ul{grid-template-columns:1fr}
+}
 /* AIPA tab: format options and AI for Work (poster style) */
 .ao{padding:clamp(28px,4vw,48px) 0}
 .ao-wrap{width:min(1240px,calc(100% - 40px));margin:0 auto;display:flex;flex-direction:column;gap:22px}
@@ -2690,6 +2787,9 @@ body:has(#pg-gov-aipa){background:#e8f5ee!important;background-image:radial-grad
 .iv-dl:hover{background:#24465c}
 .iv-dl.iv-dl-alt{background:#f9c74f;color:#0f2a3a}
 .iv-dl.iv-dl-alt:hover{background:#f2a600}
+.iv-prog.iv-prog-min{align-self:start}
+.iv-prog-min .iv-prog-acts{margin-top:0;flex-direction:column}
+.iv-prog-min .iv-dl{text-align:center;font-size:18px;padding:14px 22px}
 .iv-prog-foot{margin:0;font-size:13.5px;color:#4f5b6e}
 .iv-frame{background:#fff;border:2.5px solid #0f2a3a;border-radius:26px;overflow:hidden;min-height:180px;display:grid;place-items:center;scroll-margin-top:calc(var(--nav-h,64px) + 60px)}
 .iv-frame p{margin:0;padding:24px;font-size:16px;color:#2b4250;text-align:center}
@@ -3196,7 +3296,7 @@ const NAV = [
     {text:"AIPA Survey (Fakir Fashions Limited)",id:"aipa-survey",hl:true},
     {text:"AI Strategy Accelerator (AISA)",id:"management-aisa"},
     {text:"AI Inference",id:"ai-inference"},
-    {text:"Government Officials · World Bank–EDGE AI Proficiency Accelerator",id:"gov-aipa"}
+    {text:"World Bank EDGE AIPA",id:"gov-aipa"}
   ]},
   {text:"Consulting",id:"consulting",subtabs:[
     {text:"Consulting",id:"consulting"},
@@ -3433,6 +3533,7 @@ const DIFFERENTIATORS = [
 ];
 
 const EVENTS = [
+  {type:"LinkedIn Post",title:"Rethinking Leadership: Insurance Sector Edition",date:"December 2026",org:"BuildNation Limited",location:"Dhaka, Bangladesh",desc:"The two-day Insurance Sector Edition of Rethinking Leadership in the Age of Disruption, led by Mahtab Uddin Ahmed, has concluded. Hadi Bhuiyan joined as a Guest Contributor.",tags:["RethinkingLeadership", "InsuranceLeadership", "BuildNation", "LeadershipDevelopment"],thumb:"/assets/events/rethinking-leadership-insurance.jpg",url:"/thoughts/rethinking-leadership-insurance",btnLabel:"Read More →"},
   {type:"Webinar",title:"Claude/ChatGPT Project Structure ও Memory Management",date:"December 8, 2026 · 8:45–10:15 PM",org:"AIPA Monthly · Expert-Level Co-Work AI Webinar · BuildNation Limited",location:"Online (Invitation Only CPD)",desc:"২য় ওয়েবিনার (১ম ওয়েবিনার: ১ ডিসেম্বর, সম্পন্ন)। Claude-এ ধাপে ধাপে AI project structure তৈরি করা হাতে-কলমে শিখবেন; ChatGPT ও Claude-এ memory management প্র্যাকটিস করবেন; এমন একটা পরিষ্কার কাঠামো নিয়ে যাবেন, যা পরদিন থেকেই কাজে লাগাতে পারবেন। ১ ঘণ্টা ৩০ মিনিট, কমপ্লিমেন্টারি। অংশগ্রহণ: AIPA, Rethinking Leadership ও পার্টনার অর্গানাইজেশনের L&amp;D প্রোগ্রামের পার্টিসিপ্যান্টরা এবং BuildNation-এর বিভিন্ন প্রোগ্রামের সিনিয়র কর্পোরেট ম্যানেজমেন্ট ও L&amp;D প্রফেশনালরা। পরবর্তী ওয়েবিনার: বৃহস্পতিবার, ১৪ জানুয়ারি — Agentic AI Basic (MCP, Connector, Plugin, Skill)।",tags:["AIPAMonthly","Webinar","Claude","ChatGPT","ProjectStructure","MemoryManagement"],url:"https://bit.ly/webniar_aipa_reg",btnLabel:"Register →"},
   {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Cyber Security for Officials of the Prime Minister's Office",date:"September 1, 2026",org:"Governance Innovation Unit (GIU), Prime Minister's Office &amp; EDGE Project, BCC",location:"Prime Minister's Office, Old Sangsad Bhaban, Dhaka",desc:"Delivered a 4-hour AI briefing for officials of the Prime Minister's Office, organised by the Governance Innovation Unit (GIU) together with the Enhancing Digital Government &amp; Economy (EDGE) Project, Bangladesh Computer Council. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools in government work alongside essential cyber security practices.",tags:["AIBriefing","PrimeMinistersOffice","GIU","EDGEProject","CyberSecurity","DigitalGovernment"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
   {type:"AI Briefing",title:"Strategic Use of AI Tools &amp; Fact Checking (Batch 01)",date:"August 31, 2026",org:"Bangladesh Computer Council (BCC), EDGE Project",location:"Project Office, EDGE Project, Dhaka",desc:"Delivered a 3-hour AI briefing for Batch 01, organised by the Bangladesh Computer Council under the Enhancing Digital Government &amp; Economy (EDGE) Project. Trainer: Hadi Bhuiyan, Digital/AI Product Manager, Product &amp; Market Custodian, FutureMind AI &amp; CommEngine. The session covered the strategic use of AI tools and practical fact-checking techniques for verifying AI-generated content.",tags:["AIBriefing","BCC","EDGEProject","FactChecking","DigitalGovernment","AITools"],url:"https://www.linkedin.com/in/mahadib/",btnLabel:"View on LinkedIn →"},
@@ -3943,13 +4044,14 @@ function pageResources(){
     </article>`).join('');
   return `
     <h2 class="section-title">Resources</h2>
-    <p class="section-sub">Study rules, concept notes and curated free courses for self-paced learning</p>
+    <p class="section-sub">Concept notes, VAT compliance articles and curated free courses</p>
 
-    <div class="sub-label"><h3>Study rules for free courses</h3><div class="sub-label-line"></div></div>
-    <div class="rs-rules">${STUDY_RULES.map((r,i)=>`
-      <article class="rs-rule"><span class="rs-rule-n">${String(i+1).padStart(2,'0')}</span><h4>${r.t}</h4><p>${r.d}</p></article>`).join('')}</div>
-    <p class="rs-courtesy">Courtesy: <a href="https://www.facebook.com/shahabubnabid" target="_blank" rel="noopener">Md Shahabub Alam ↗</a></p>
+    <div class="blog-topics" role="toolbar" aria-label="Resource sections">
+      <button type="button" class="blog-topic rs-tab active" data-tab="general" aria-pressed="true" onclick="showResourceTab('general')">General</button>
+      <button type="button" class="blog-topic rs-tab" data-tab="parenting" aria-pressed="false" onclick="showResourceTab('parenting')">Parenting</button>
+    </div>
 
+    <div class="rs-panel" data-panel="general">
     <div class="sub-label"><h3>Concept note</h3><div class="sub-label-line"></div></div>
     <article class="rs-concept">
       <span class="event-type">Concept</span>
@@ -3971,8 +4073,34 @@ function pageResources(){
       </div>
     </article>
 
+    <div class="sub-label"><h3>VAT Compliance</h3><div class="sub-label-line"></div></div>
+    <div class="blog-list">${BLOG_POSTS.filter(b=>b.tags.includes('VAT Compliance')).map((b,i)=>`
+      <button type="button" class="blog-card bc-c${i%4}" onclick="showPage('${b.id}')">
+        <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
+        <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
+        <div class="blog-card-sub" lang="${b.lang}">${b.dek}</div>
+        <div class="blog-card-cta">Read article →</div>
+      </button>`).join('')}</div>
+
     <div class="sub-label"><h3>Courses</h3><div class="sub-label-line"></div></div>
-    <div class="rs-courses">${courses}</div>`;
+    <div class="rs-courses">${courses}</div>
+    </div>
+
+    <div class="rs-panel" data-panel="parenting" hidden>
+    <div class="blog-list">${BLOG_POSTS.filter(b=>b.tags.includes('Parenting') && b.resourceOnly).map((b,i)=>`
+      <button type="button" class="blog-card bc-c${i%4}" onclick="showPage('${b.id}')">
+        <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
+        <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
+        <div class="blog-card-sub" lang="${b.lang}">${b.dek}</div>
+        <div class="blog-card-cta">Read article →</div>
+      </button>`).join('')}</div>
+    </div>`;
+}
+function showResourceTab(key){
+  document.querySelectorAll('.rs-tab').forEach(el=>{
+    const on = el.dataset.tab === key; el.classList.toggle('active', on); el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.rs-panel').forEach(el=>{ el.hidden = el.dataset.panel !== key; });
 }
 
 function pageAbout(){
@@ -4040,9 +4168,9 @@ function pageAbout(){
           <h1 class="hm-name">Hadi Bhuiyan<span>.</span></h1>
           <p class="hm-tagline">Enterprise &amp; SaaS Builder, Digital/AI Product Manager, Volunteer, ‘Retired’ Trekker</p>
           <div class="hm-links">
-            <a href="mailto:bhuiyan.hadi@gmail.com">✉️ bhuiyan.hadi@gmail.com</a>
-            <a href="tel:+8801833180420">📞 +880 18 33180420</a>
-            <a href="https://bd.linkedin.com/in/mahadib/" target="_blank" rel="noopener">💼 LinkedIn</a>
+            <a href="tel:+8801833180420"><small>Phone</small>📞 +880 1833 180420</a>
+            <a href="mailto:bhuiyan.hadi@gmail.com"><small>Email</small>✉️ bhuiyan.hadi@gmail.com</a>
+            <a href="https://bd.linkedin.com/in/mahadib/" target="_blank" rel="noopener"><small>LinkedIn</small>💼 linkedin.com/in/mahadib</a>
           </div>
         </div>
         <div class="hm-stats">
@@ -4230,8 +4358,9 @@ function pageEvents(activeFilter){
   const cards = filtered.map(ev=>{
     const thumb = ytThumb(ev.url||'');
     return `
-    <div class="event-card" data-type="${ev.type}">
+    <div class="event-card" data-type="${ev.type}"${ev.thumb?' style="height:510px!important"':''}>
       ${thumb ? `<a href="${ev.url}" target="_blank" rel="noopener" style="display:block;flex-shrink:0;height:130px;overflow:hidden;position:relative"><img src="${thumb}" alt="${ev.title}" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="background:rgba(0,0,0,0.55);border-radius:0;width:40px;height:40px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="white"><polygon points="5,2 14,8 5,14"/></svg></div></div></a>` : ''}
+      ${ev.thumb ? `<a href="${ev.url}" style="display:block;flex-shrink:0;height:130px;overflow:hidden"><img src="${ev.thumb}" alt="${ev.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></a>` : ''}
       <div class="event-header" style="${thumb?'padding-top:10px':''}">
         <div style="display:flex;align-items:center;gap:10px">
           <div class="event-avatar">HB</div>
@@ -5056,309 +5185,98 @@ ${aipaFacilitatorsHTML()}
 `;
 }
 
+// AI Inference tab: presented as a consultancy practice in the poster (CPD) style, no day or hour schedule (24 Dec 2026).
+const CI_DECISIONS = [
+  {tone:"yellow",t:"Inference and GPU sizing",d:"Cloud, on-premise or hybrid for each workload, with model size matched to GPU memory, latency and concurrency.",tech:["vLLM","Ollama","TGI","llama.cpp"]},
+  {tone:"mint",t:"Retrieval (RAG)",d:"Which documents go in, how answers are cited, and where a ready no-code framework is enough.",tech:["Qdrant","Milvus","pgvector","Dify","LlamaIndex"]},
+  {tone:"lilac",t:"Fine-tuning",d:"Whether adapting the model is justified for a use case, or retrieval already does the job.",tech:["LoRA","QLoRA"]},
+  {tone:"sky",t:"Agents, sandbox and launcher",d:"Workflows are tested behind approval gates, then released to staff and approved partners through a no-code launcher.",tech:["n8n","LangGraph","CrewAI","AutoGen"]},
+  {tone:"peach",t:"Integration and security",d:"Connections to ERP, TMS, HRMS and middleware, with role-based access, document-level permissions, prompt-injection testing and audit logs.",tech:["MCP","Function calling","APIs"]}
+];
+const CI_PATH = [
+  {t:"Discovery",d:"Use cases ranked with leadership and engineering; documents and data sensitivity reviewed."},
+  {t:"Scope document",d:"Architecture, budget tier and user demand written up, reviewed and signed off."},
+  {t:"Proof of concept",d:"One prototype with sample documents and a limited user set."},
+  {t:"Pilot",d:"Real documents, monitoring and departmental rollout."},
+  {t:"Production",d:"Hardened infrastructure, system integration and a support process."}
+];
+const CI_SECTORS = [
+  {tone:"mint",t:"FMCG &amp; Manufacturing",c:["Distributor query desk","Inventory report summariser","Procurement document assistant","Dealer support workflow"]},
+  {tone:"sky",t:"Pharmaceuticals",c:["SOP &amp; cGMP assistant","QA deviation report drafting","Batch record search","Audit preparation assistant"]},
+  {tone:"peach",t:"Financial Services",c:["Compliance circular search","Loan checklist assistant","Complaint summarisation","Fraud investigation summariser"]},
+  {tone:"lilac",t:"Telco &amp; Services",c:["Customer care knowledge desk","Tariff &amp; plan comparison agent","Network-incident summariser","Service-desk ticket assistant"]}
+];
+const CI_TIERS = [
+  {tone:"mint",t:"Lab &amp; PoC",p:"~ 10 Lakh BDT",d:"7B–14B models and a small RAG demonstration on one department's documents."},
+  {tone:"sky",t:"Department Pilot",p:"~ 20 Lakh BDT",d:"14B–34B models, several RAG applications and early agentic flows."},
+  {tone:"yellow",t:"Enterprise Foundation",p:"~ 30–40 Lakh BDT",d:"Larger local models serving many departments, with monitoring and disaster recovery."}
+];
+const CI_TEAM = [
+  {init:"HB",img:"assets/hadi-bhuiyan.jpg",tone:"mint",n:"Hadi Bhuiyan",r:"Engagement Lead",o:"Co-Founder, CommEngine &amp; BuildNation",li:"linkedin.com/in/mahadib"},
+  {init:"KT",tone:"sky",n:"Kanij Fatema Tamanna",r:"Software Solution Architect",o:"ImpactEngine; CommEngine Limited",li:"linkedin.com/in/kftamanna"},
+  {init:"RA",tone:"peach",n:"Mohd. Ruhul Ameen",r:"AI / AR Architect",o:"PhD, Marshall University; Founder, Ruhul Engineering",li:"linkedin.com/in/ameenruhul"},
+  {init:"TI",tone:"lilac",n:"Talemul Islam",r:"Workflow Automation Specialist",o:"Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz",li:"linkedin.com/in/talemul"},
+  {init:"DS",tone:"yellow",n:"Debabrata Sarkar",r:"Infrastructure Specialist",o:"Former Infrastructure Expert at a2i and MySh",li:"linkedin.com/in/debabrata-sarkar"}
+];
+const CI_DELIVERABLES = ["AI use-case discovery matrix","RAG readiness and fine-tuning feasibility","Data and document readiness checklist","Security and governance checklist","Deployment and infrastructure recommendation","Phased implementation roadmap"];
 function pageAIInference(){
+  const head = (n,title) => `<div class="gx-sechead"><span class="gx-pill gx-pill-dark">${n}</span><h3>${title}</h3></div>`;
+  const stack = [["launcher","Launcher","Internal users and approved partners"],["agents","Agents &amp; workflow sandbox","Tested behind approval gates"],["rag","RAG &amp; vector database","Answers with citations"],["inf","AI inference","Cloud · hybrid · on-premise"],["sys","Existing systems","ERP · TMS · HRMS · middleware"]];
   return `
-<h2 class="section-title">AI Inference</h2>
-<p class="section-sub">Enterprise AI &amp; CoWork Implementation Stack · Consultation Proposal · Doc № AI-CW-2026-01 · FutureMind AI Group</p>
+    <h2 class="section-title gx-title">AI Inference<span>Enterprise AI &amp; CoWork consultancy</span></h2>
+    <div class="gx ci">
+      <section class="ci-hero">
+        <div class="ci-hero-in">
+          <div class="ci-hero-txt">
+            <span class="ci-flag">Consultancy</span>
+            <p class="ci-h">What to build first, where it runs, and <em>what it will cost</em></p>
+            <p class="ci-lead">A consulting engagement that takes regulated enterprises from broad AI interest to a defensible implementation roadmap.</p>
+            <div class="ci-cta"><a class="ci-btn" href="mailto:mahadib@buildnation.com.bd">Discuss an engagement →</a></div>
+            <p class="ci-for"><b>For</b> CTOs, CIOs, IT managers, AI and data teams, and digital-transformation owners</p>
+          </div>
+          <figure class="ci-stack" aria-label="The enterprise AI stack covered by the consultancy">
+            <figcaption>The stack under review</figcaption>
+            <div class="ci-stack-body">
+              <ol>${stack.map(([k,t,d])=>`<li class="ci-l-${k}"><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+              <div class="ci-spine"><span>Security · identity · audit</span></div>
+            </div>
+          </figure>
+        </div>
+      </section>
 
-<!-- SLIDE 1: HERO -->
-<div class="aipa-slide aipa-ink">
-  <div class="aipa-big-num">AI</div>
-  <span class="aipa-tag">CONSULTATION PROPOSAL · TWO-DAY ENGAGEMENT · BUILDNATION LIMITED</span>
-  <div class="aipa-headline-xl">Enterprise <em style="color:#b9d4b8;font-style:italic">AI &amp; CoWork</em><br>Implementation Stack<br>Consultation.</div>
-  <p class="aipa-body" style="color:rgba(241,241,236,0.8);max-width:580px;margin-bottom:24px">A structured, two-day consultation to take regulated enterprises in FMCG, pharmaceuticals, financial services, and telco &amp; services from broad AI interest to a defensible implementation roadmap — grounded in inference infrastructure, retrieval, workflow sandboxing, and a no-code application launcher fit for legacy enterprise estates.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">
-    <span class="aipa-suite-tag">RAG &amp; Vector DBs</span>
-    <span class="aipa-suite-tag">PEFT / LoRA / QLoRA</span>
-    <span class="aipa-suite-tag">Tool Calling · MCP</span>
-    <span class="aipa-suite-tag">Agentic Orchestration</span>
-    <span class="aipa-suite-tag">vLLM Inference</span>
-    <span class="aipa-suite-tag">N8N Workflow Sandbox</span>
-    <span class="aipa-suite-tag">No-Code Launcher</span>
-    <span class="aipa-suite-tag">ERP · TMS · HRMS Integration</span>
-  </div>
-  <div class="aipa-kpi-grid">
-    <div class="aipa-kpi-box"><div class="aipa-kpi-val">10h</div><div class="aipa-kpi-lbl">Total Engagement</div></div>
-    <div class="aipa-kpi-box"><div class="aipa-kpi-val">5</div><div class="aipa-kpi-lbl">Workstreams Covered</div></div>
-    <div class="aipa-kpi-box"><div class="aipa-kpi-val">3</div><div class="aipa-kpi-lbl">Sectors Mapped</div></div>
-    <div class="aipa-kpi-box"><div class="aipa-kpi-val">1</div><div class="aipa-kpi-lbl">Scope Document Out</div></div>
-  </div>
-  <div style="margin-top:24px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:0;padding:18px 22px">
-    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#b9d4b8;margin-bottom:6px">Consultation Outcome</div>
-    <div style="font-size:17px;font-weight:700;color:#fff;line-height:1.5">Building a <em style="color:#b9d4b8">Scope, Cost and Roadmap</em> document for future implementation.</div>
-  </div>
-</div>
+      <section id="ci-decisions">
+        ${head('01','What gets decided')}
+        <div class="ci-decs">${CI_DECISIONS.map(m=>`<article class="gx-card gx-${m.tone}"><h4>${m.t}</h4><p>${m.d}</p><div class="ci-tech">${m.tech.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('')}</div>
+      </section>
 
-<!-- SLIDE 2: EXECUTIVE SUMMARY -->
-<div class="aipa-slide aipa-light">
-  <div class="aipa-big-num" style="color:var(--green-deep)">01</div>
-  <span class="aipa-tag" style="color:#7a7a75">SECTION 01 · EXECUTIVE SUMMARY</span>
-  <div class="aipa-headline-lg">From broad AI interest to an executable plan — in two working days.</div>
-  <p class="aipa-body" style="color:#4a4a46;max-width:680px;margin-bottom:14px">Most enterprises today have moved past general curiosity about generative AI. The harder question is operational: <em>what</em> should we build first, <em>where</em> should it run, <em>what</em> will it cost, and <em>how</em> do we connect it to the systems we already depend on without disturbing them. This engagement is designed to answer those questions.</p>
-  <p class="aipa-body" style="color:#4a4a46;max-width:680px;margin-bottom:24px">Day one is a six-hour, multi-party strategy and discovery consultation that pairs the client's leadership and engineering teams with our product, infrastructure, AI workflow and solution-architecture facilitators. Day two is a focused four-hour compilation and refactoring session — consolidating the day-one decisions into a scope document covering technical, commercial and demand dimensions, ready to drive procurement, vendor selection and the implementation roadmap.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--line-soft);border-radius:0;overflow:hidden;margin-bottom:24px">
-    ${[["DURATION","10 hours — Day 1: 6 hours · Day 2: 4 hours"],["FORMAT","Executive and technical strategy consultation with structured working sessions"],["AUDIENCE","CTOs, CIOs, IT managers, AI and data teams, software leads, digital-transformation owners and enterprise decision-makers"],["SECTORS","FMCG · Pharmaceuticals · Financial Services (extensible to manufacturing and other regulated estates)"],["PRIMARY OUTCOME","A consolidated scope document — technical, commercial and demand — and a phased implementation roadmap covering PoC, pilot and production"]].map(([k,v],i)=>`
-    <div style="padding:14px 18px;border-bottom:1px solid var(--line-soft);${i%2===0?'border-right:1px solid var(--line-soft)':''}">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#9a9a95;margin-bottom:4px">${k}</div>
-      <div style="font-size:13px;font-weight:500;color:var(--ink);line-height:1.5">${v}</div>
-    </div>`).join('')}
-    <div style="padding:14px 18px;border-right:1px solid var(--line-soft)"></div>
-  </div>
-</div>
+      <section id="ci-path">
+        ${head('02','From discovery to production')}
+        <div class="ci-span"><span>The consultation</span><span>Implementation that follows</span></div>
+        <ol class="ci-phases">${CI_PATH.map(s=>`<li><h4>${s.t}</h4><p>${s.d}</p></li>`).join('')}</ol>
+      </section>
 
-<!-- SLIDE 3: FIVE WORKSTREAMS -->
-<div class="aipa-slide aipa-ink">
-  <div class="aipa-big-num">02</div>
-  <span class="aipa-tag">SECTION 02 · ENGAGEMENT OBJECTIVES</span>
-  <div class="aipa-headline-lg">Five workstreams.<br>One coordinated outcome.</div>
-  <p class="aipa-body" style="color:rgba(241,241,236,0.8);max-width:620px;margin-bottom:22px">The engagement is shaped around five workstreams the client has prioritised. They map directly to the day-one modules and feed into the day-two scope document.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px">
-    ${[
-      ["01","AI Inference Building &amp; Requirements","Define the inference foundation — model class, GPU sizing, latency and concurrency targets, and the cloud / on-premise / hybrid posture appropriate for the data class involved."],
-      ["02","AI Workflow Sandbox","Design an ETN-style sandbox where business workflows can be assembled, tested and observed before promotion to production — orchestrated through n8n-class tooling with approval gates."],
-      ["03","No-Code Application Launcher","A window-agnostic launcher through which internal users and approved external partners can run sanctioned AI applications under role-based controls, without each one requiring a custom front-end."],
-      ["04","Cybersecurity &amp; Legacy Connectivity","Address the actual integration surface: ERP, TMS, data middleware and HRMS. Define connectivity, identity, audit and data-classification boundaries before any pilot reaches production."]
-    ].map(([n,t,d])=>`
-    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:0;padding:20px">
-      <div style="font-size:11px;font-weight:800;color:#b9d4b8;margin-bottom:6px">${n}</div>
-      <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.3">${t}</div>
-      <p style="font-size:12px;color:rgba(241,241,236,0.6);line-height:1.6;margin:0">${d}</p>
-    </div>`).join('')}
-  </div>
-  <div style="background:rgba(185,212,184,0.08);border:1px solid rgba(185,212,184,0.2);border-radius:0;padding:20px">
-    <div style="font-size:13px;font-weight:800;color:#b9d4b8;margin-bottom:8px">05 · Scope Document — Technical · Commercial · Demand</div>
-    <p style="font-size:13px;color:rgba(241,241,236,0.7);line-height:1.6;margin:0">The consolidated outcome of the engagement: a single document the client can use to drive procurement, vendor selection, budgeting and the forward implementation roadmap.</p>
-  </div>
-  <div style="margin-top:20px;padding:16px 20px;border-left:3px solid #b9d4b8;background:rgba(185,212,184,0.06);border-radius:0">
-    <div style="font-size:12px;font-weight:700;color:#b9d4b8;margin-bottom:4px">Central question we will answer together</div>
-    <div style="font-size:14px;color:rgba(241,241,236,0.8);font-style:italic;line-height:1.6">What type of AI &amp; CoWork system should we build first, what infrastructure does it require, and how should we phase the implementation to reduce risk while creating measurable business value?</div>
-  </div>
-</div>
+      <section id="ci-sectors">
+        ${head('03','High-value use cases by sector')}
+        <div class="ci-sectors">${CI_SECTORS.map(s=>`<article class="ci-sector gx-${s.tone}"><h4>${s.t}</h4><ul>${s.c.map(c=>`<li>${c}</li>`).join('')}</ul></article>`).join('')}</div>
+      </section>
 
-<!-- SLIDE 4: DAY 1 SCHEDULE -->
-<div class="aipa-slide aipa-light">
-  <div class="aipa-big-num" style="color:var(--green-deep)">03</div>
-  <span class="aipa-tag" style="color:#7a7a75">SECTION 03 · DAY 1</span>
-  <div class="aipa-headline-lg">Day 1 — Strategy &amp; discovery consultation.</div>
-  <p class="aipa-body" style="color:#6b6b66;margin-bottom:20px">Six hours · multi-party consultation</p>
-  <p class="aipa-body" style="color:#4a4a46;max-width:640px;margin-bottom:22px">Day one runs as a working session, not a lecture. Each module pairs a concise briefing with structured argumentation, demonstrations where relevant, and a worked client decision — so that by the end of the day the organisation has made eight to ten substantive choices that will shape the scope document.</p>
-  <div style="border:1.5px solid var(--line-soft);border-radius:0;overflow:hidden">
-    <div style="display:grid;grid-template-columns:100px 1fr 1fr;background:var(--paper-2);padding:10px 18px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#9a9a95;gap:16px">
-      <span>Time</span><span>Module</span><span>Focus &amp; Client Decisions</span>
-    </div>
-    ${[
-      ["09:00–09:30","Opening &amp; framing","EXECUTIVE","Welcome, objective alignment, introduction of facilitators, confirmation of the five workstreams, and a shared view of the enterprise AI &amp; CoWork stack and maturity ladder."],
-      ["09:30–10:30","Inference, cloud · local · hybrid, GPU basics","TECHNICAL","Training versus inference, model sizing, latency and concurrency, GPU memory, and the deployment posture appropriate for sensitive enterprise data. Closes with a posture decision per identified workload."],
-      ["10:30–11:45","RAG &amp; vector databases","TECHNICAL","Document ingestion, chunking, embeddings, retrieval, reranking, citations and document-level access control. Live demonstration on a representative document set. Closes with a candidate-document shortlist."],
-      ["11:45–12:15","Ready RAG frameworks &amp; CustomGPT-class systems","MIXED","Where no-code is sufficient and where it is not: Dify, Flowise, AnythingLLM, OpenWebUI, LlamaIndex and LangChain compared against compliance and audit requirements."],
-      ["12:15–13:00","Working lunch &amp; sector breakout","DISCUSSION","Sector-specific use-case shortlisting for FMCG, pharmaceuticals and financial services in parallel breakouts, recombined into a single ranked list."],
-      ["13:00–13:45","Fine-tuning, PEFT, LoRA, QLoRA","TECHNICAL","When fine-tuning is justified and when retrieval is sufficient. Dataset design, GPU implications, and a fine-tuning feasibility verdict for each shortlisted use case."],
-      ["13:45–14:30","Tool calling, APIs, MCP &amp; enterprise integration","TECHNICAL","Read-only versus write-action tools, permission boundaries, audit logging, and concrete integration sketches for the ERP, TMS, HRMS and middleware surfaces in scope."],
-      ["14:30–15:15","Agents, agentic RAG &amp; multi-agent orchestration","TECHNICAL","Single agent with approval, n8n workflow sandboxing, LangGraph stateful workflows, and OpenClaw-style multi-agent routing — selected to match the workflow sandbox workstream."],
-      ["15:15–15:30","Proposal-building activity","WORKING","Use-case selection, architecture selection, budget tier, no-code launcher placement, and explicit next-step ownership ahead of day two."]
-    ].map(([time,mod,type,desc],i)=>`
-    <div style="display:grid;grid-template-columns:100px 1fr 1fr;padding:12px 18px;gap:16px;border-top:1px solid var(--line-soft);background:${i%2===0?'transparent':'rgba(0,0,0,0.02)'}">
-      <span style="font-size:11px;color:#7a7a75;font-weight:600;padding-top:2px">${time}</span>
-      <div>
-        <span style="font-size:13px;font-weight:700;color:var(--ink)">${mod}</span>
-        <span style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);background:var(--paper-2);border-radius:0;padding:2px 6px;margin-left:6px;vertical-align:middle">${type}</span>
-      </div>
-      <p style="font-size:12px;color:#4a4a46;line-height:1.5;margin:0">${desc}</p>
-    </div>`).join('')}
-  </div>
-</div>
+      <section id="ci-infra">
+        ${head('04','Indicative budget tiers')}
+        <div class="gx-band ci-tiers">${CI_TIERS.map(t=>`<div class="gx-${t.tone}"><b>${t.p}</b><h4>${t.t}</h4><p>${t.d}</p></div>`).join('')}
+          <p class="ci-note">Planning envelopes, not quotations. The scope document prices GPU, server, storage, power and cooling, software, monitoring and implementation at current vendor rates.</p>
+        </div>
+      </section>
 
-<!-- SLIDE 5: MODULE DEEP DIVE -->
-<div class="aipa-slide aipa-ink">
-  <div class="aipa-big-num">04</div>
-  <span class="aipa-tag">SECTION 04 · MODULE DEEP DIVE</span>
-  <div class="aipa-headline-lg">Inside each day-one module.</div>
-  <div style="display:flex;flex-direction:column;gap:22px">
-    ${[
-      ["M1","60 MIN","Inference, cloud / local / hybrid, GPU basics","We separate training from inference, define the metrics that actually determine user experience, and align the deployment posture to the sensitivity of the data involved.",["Latency, throughput, time-to-first-token, context length, concurrency, GPU memory","Cloud API, on-premise inference, and hybrid routing with data classification","Decision: deployment posture per shortlisted workload"],"Local inference servers reviewed: <strong>vLLM, Ollama, Text Generation Inference, llama.cpp</strong>, and OpenAI-compatible endpoints. Model sizing 7B / 14B / 30–34B / 70B versus frontier cloud models — matched against GPU memory and target concurrency."],
-      ["M2","75 MIN","Retrieval-Augmented Generation &amp; vector databases","RAG is presented as the most practical first enterprise AI &amp; CoWork architecture for document-heavy organisations — and the right starting point for most of the use cases we expect to surface.",["Document parsing (incl. OCR), chunking strategies, embedding models","Retrieval, reranking, query rewriting, multi-hop retrieval, citation accuracy","Document-level access control and evaluation for groundedness and hallucination"],"Vector stores covered: <strong>Qdrant, Milvus, Weaviate, pgvector, Chroma, FAISS</strong> — selection guided by deployment posture, scale, and existing database estate."],
-      ["M3","45 MIN","Fine-tuning, PEFT, LoRA, QLoRA","We deliberately separate the cases where retrieval is sufficient from the cases where adaptation of the model itself is warranted — to prevent over-investment in fine-tuning where it does not pay back.",["RAG versus fine-tuning decision matrix per shortlisted use case","Dataset design for classification, extraction, and tone adaptation","GPU and operational implications of maintaining adapters"],"<strong>LoRA</strong> freezes pretrained weights and trains low-rank adapters; <strong>QLoRA</strong> further reduces memory by quantising the base model — together they make adaptation viable on constrained GPU envelopes."],
-      ["M4","45 MIN","Tool calling, APIs, MCP &amp; legacy connectivity","This module addresses the cybersecurity-and-legacy-connectivity workstream directly. We separate read-only lookups from write actions, and require explicit human approval for state-changing operations against systems of record.",["Connectivity sketches for ERP, TMS, data middleware and HRMS","Identity, role-based access, permission boundaries, audit logging","Prompt-injection threat modelling for document-driven agents"],"Function-calling flow standardised through <strong>MCP</strong> (Model Context Protocol) so that tools, file systems, and search services attach to AI applications through a consistent, auditable interface."],
-      ["M5","45 MIN","Agents, agentic RAG &amp; the workflow sandbox","This module materialises the workflow-sandbox and no-code-launcher workstreams. We move from chatbot to single agent with approval, then to orchestrated multi-agent workflows where the architecture clearly justifies it.",["Agentic RAG with retrieval, tool selection, and human-in-the-loop escalation","n8n-style workflow sandboxing with deterministic steps and approval gates","No-code launcher: window-agnostic surface for internal and external users"],"Orchestration options reviewed: <strong>LangGraph</strong> (stateful, durable execution), <strong>CrewAI</strong>, <strong>AutoGen / Microsoft Agent Framework</strong>, and OpenClaw-style multi-agent routing with isolated workspaces and channel bindings."]
-    ].map(([id,dur,title,desc,bullets,note])=>`
-    <div style="display:grid;grid-template-columns:80px 1fr;gap:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08)">
-      <div>
-        <div style="font-size:13px;font-weight:900;color:#b9d4b8">${id}</div>
-        <div style="font-size:11px;color:rgba(241,241,236,0.4);font-weight:600;margin-top:2px">${dur}</div>
-      </div>
-      <div>
-        <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.3">${title}</div>
-        <p style="font-size:13px;color:rgba(241,241,236,0.65);line-height:1.6;margin:0 0 10px">${desc}</p>
-        <ul style="margin:0 0 12px;padding-left:18px">${bullets.map(b=>`<li style="font-size:12px;color:rgba(241,241,236,0.55);line-height:1.6;margin-bottom:3px">${b}</li>`).join('')}</ul>
-        <div style="background:rgba(185,212,184,0.07);border:1px solid rgba(185,212,184,0.15);border-radius:0;padding:10px 14px;font-size:11px;color:rgba(241,241,236,0.55);line-height:1.65;font-family:var(--mono)">${note}</div>
-      </div>
-    </div>`).join('')}
-  </div>
-</div>
+      <section id="ci-team">
+        ${head('05','The consulting team')}
+        <div class="gx-band ci-team">${CI_TEAM.map(p=>`<article><div class="ci-av gx-${p.tone}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:p.init}</div><div><h4><a href="https://${p.li}" target="_blank" rel="noopener">${p.n}</a></h4><b>${p.r}</b><p>${p.o}</p></div></article>`).join('')}</div>
+      </section>
 
-<!-- SLIDE 6: DAY 2 -->
-<div class="aipa-slide aipa-light">
-  <div class="aipa-big-num" style="color:var(--green-deep)">05</div>
-  <span class="aipa-tag" style="color:#7a7a75">SECTION 05 · DAY 2</span>
-  <div class="aipa-headline-lg">Day 2 — Compilation &amp; refactoring.</div>
-  <p class="aipa-body" style="color:#6b6b66;margin-bottom:16px">Four hours · joint working session with client IT and engineering</p>
-  <p class="aipa-body" style="color:#4a4a46;max-width:660px;margin-bottom:24px">Day two is not a second consultation. It is a focused, four-hour working session held between our facilitators and the client IT and engineering team, with the sole purpose of consolidating day-one decisions into a single scope document — technical, commercial and demand — that the organisation can act on.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-    ${[
-      ["00:00–00:45","Block 1","Decision review &amp; gap closure",["Replay of day-one decisions: posture, architecture, use-case shortlist","Identification of open items and assumptions that require validation","Confirmation of data classifications driving each workload's deployment"]],
-      ["00:45–01:45","Block 2","Technical scope — inference, RAG, sandbox, launcher",["Reference architecture refactored against the client's actual estate","GPU envelope, vector store, orchestration layer and launcher placement","ERP / TMS / middleware / HRMS connector inventory with permission boundaries"]],
-      ["01:45–02:30","Block 3","Commercial scope &amp; budget tier confirmation",["Tier selection (T1 / T2 / T3) against the candidate use cases","Cost element breakdown — hardware, software, integration, training, support","Optional add-ons: prototype RAG, n8n demo, vendor quotation comparison"]],
-      ["02:30–03:15","Block 4","Demand scope &amp; phased roadmap",["User-base sizing, change-management and training requirements","Phase 1 → 4 roadmap: discovery, PoC, pilot, production","Success metrics, evaluation framework, and go / no-go gates"]],
-      ["03:15–04:00","Block 5 · Closing","Walk-through of the scope document &amp; sign-off path",["Joint review of the consolidated scope document section by section","Identification of internal approvers and the steps required to convert the document into a contracted statement of work","Handover of supporting artefacts: use-case matrix, RAG-readiness assessment, governance checklist, infrastructure recommendation, and proposal skeleton"]]
-    ].map(([time,block,title,bullets],i)=>`
-    <div style="background:var(--paper-2);border:1.5px solid var(--line-soft);border-radius:0;padding:18px 20px;${i===4?'grid-column:1/-1':''}">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:4px">${time} · ${block}</div>
-      <div style="font-size:16px;font-weight:800;color:var(--ink);margin-bottom:12px;line-height:1.3">${title}</div>
-      <ul style="margin:0;padding-left:16px">${bullets.map(b=>`<li style="font-size:12px;color:#4a4a46;line-height:1.6;margin-bottom:4px">${b}</li>`).join('')}</ul>
-    </div>`).join('')}
-  </div>
-</div>
-
-<!-- SLIDE 7: SECTOR USE CASES -->
-<div class="aipa-slide aipa-ink">
-  <div class="aipa-big-num">06</div>
-  <span class="aipa-tag">SECTION 06 · SECTOR USE-CASE MAP</span>
-  <div class="aipa-headline-lg">High-value use cases by sector.</div>
-  <p class="aipa-body" style="color:rgba(241,241,236,0.8);max-width:660px;margin-bottom:22px">The day-one sector breakout draws from a curated list of use cases known to produce defensible business value in regulated estates. We narrow this list to the candidates that match the client's documents, integrations and data sensitivity.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:22px">
-    ${[
-      ["SECTOR 01","FMCG &amp; Manufacturing",[["Sales report &amp; territory assistant","RAG"],["Distributor query desk","RAG · TOOL"],["Inventory report summariser","RAG · TOOL"],["Maintenance SOP assistant","RAG"],["Procurement document assistant","RAG"],["Dealer support workflow","AGENT"],["Executive dashboard narrative","TOOL · LLM"]]],
-      ["SECTOR 02","Pharmaceuticals",[["SOP &amp; cGMP assistant","RAG"],["Regulatory guideline search","RAG"],["QA deviation report drafting","RAG · FT"],["Batch record search","RAG · TOOL"],["Pharmacovigilance literature","RAG"],["Audit preparation assistant","AGENT"],["Training &amp; onboarding assistant","RAG"]]],
-      ["SECTOR 03","Financial Services",[["Policy &amp; circular assistant","RAG"],["Compliance circular search","RAG"],["Loan checklist assistant","RAG · TOOL"],["Branch operations assistant","RAG · TOOL"],["Complaint summarisation","RAG · FT"],["Fraud investigation summariser","AGENT"],["Internal developer assistant","RAG · TOOL"]]],
-      ["SECTOR 04","Telco &amp; Services",[["Customer care knowledge desk","RAG"],["Tariff &amp; plan comparison agent","RAG · TOOL"],["Field-engineer SOP assistant","RAG"],["Network-incident summariser","RAG · FT"],["Billing &amp; complaint triage","AGENT"],["Regulatory &amp; BTRC filing search","RAG"],["Service-desk ticket assistant","RAG · TOOL"]]]
-    ].map(([num,name,cases])=>`
-    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0;padding:18px">
-      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#b9d4b8;margin-bottom:6px">${num}</div>
-      <div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:12px;line-height:1.2">${name}</div>
-      ${cases.map(([c,t])=>`<div style="display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05)"><span style="font-size:11px;color:rgba(241,241,236,0.7)">${c}</span><span style="font-size:9px;font-weight:700;color:#b9d4b8;white-space:nowrap;margin-left:8px">${t}</span></div>`).join('')}
-    </div>`).join('')}
-  </div>
-  <div style="background:rgba(185,212,184,0.07);border:1px solid rgba(185,212,184,0.15);border-radius:0;padding:16px 20px">
-    <div style="font-size:13px;font-weight:800;color:#b9d4b8;margin-bottom:6px">Why these four sectors together</div>
-    <p style="font-size:12px;color:rgba(241,241,236,0.6);line-height:1.65;margin:0">FMCG, pharmaceuticals, financial services and telco &amp; services share three defining characteristics: a document-heavy operating model, a meaningful regulatory or audit perimeter, and a legacy systems estate that any new AI capability must integrate with respectfully — not replace prematurely. The same consultation framework therefore applies cleanly across all four, with sector-specific use cases substituted in the relevant modules.</p>
-  </div>
-</div>
-
-<!-- SLIDE 8: INFRASTRUCTURE TIERS -->
-<div class="aipa-slide aipa-light">
-  <div class="aipa-big-num" style="color:var(--green-deep)">07</div>
-  <span class="aipa-tag" style="color:#7a7a75">SECTION 07 · BUDGET-TIER INFRASTRUCTURE PLANNING</span>
-  <div class="aipa-headline-lg">Indicative infrastructure tiers.</div>
-  <p class="aipa-body" style="color:#4a4a46;max-width:660px;margin-bottom:22px">The tiers below are planning envelopes, not quotations. Final hardware selection is made on the basis of current vendor pricing, warranty terms, power and cooling constraints and the target workload determined in the day-two technical scope block.</p>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px">
-    ${[
-      ["TIER 1","Lab &amp; PoC","~ 10 Lakh BDT","var(--paper-2)","var(--green)","AI lab, proof-of-concept, small RAG demonstration, local model testing for a single department's documents.","7B–14B model inference · small RAG corpus · small LoRA experimentation · limited concurrency · single GPU class"],
-      ["TIER 2","Department Pilot","~ 20 Lakh BDT","var(--paper-2)","var(--green-deep)","Departmental AI server and serious pilot — supports multiple RAG applications with better concurrency and meaningful integration depth.","14B–34B local models depending on GPU · multiple RAG apps · tool-calling workflows · early agentic flows · monitoring baseline"],
-      ["TIER 3","Enterprise Foundation","~ 30–40 Lakh BDT","var(--accent-soft)","var(--accent)","Enterprise pilot and production-like private AI foundation supporting multi-department use under governance.","Private RAG · agentic workflows · larger local models · access control · monitoring · multi-department launcher · DR backbone"]
-    ].map(([tier,name,price,bg,col,desc,cap])=>`
-    <div style="background:${bg};border:1.5px solid ${col}33;border-radius:0;padding:22px">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:${col};margin-bottom:6px">${tier}</div>
-      <div style="font-size:22px;font-weight:900;color:var(--ink);margin-bottom:4px;line-height:1.2">${name}</div>
-      <div style="font-size:14px;font-weight:700;color:${col};margin-bottom:12px">${price}</div>
-      <p style="font-size:12px;color:#4a4a46;line-height:1.55;margin:0 0 12px">${desc}</p>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#9a9a95;margin-bottom:6px">Capability</div>
-      <p style="font-size:11px;color:#6b6b66;line-height:1.6;margin:0">${cap}</p>
-    </div>`).join('')}
-  </div>
-  <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px">Cost elements that the scope document will price</div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
-    ${[["COMPUTE","GPU","Primary accelerator for inference and adapter training."],["PLATFORM","Server &amp; RAM","PCIe lanes, reliability, expansion, document-processing memory."],["STORAGE","NVMe + NAS","Models, vectors, indexes, logs, retention and DR."],["FACILITY","UPS &amp; Cooling","Sustained GPU workload protection and uptime hygiene."],["SOFTWARE","Inference Stack","vLLM / TGI / Ollama / llama.cpp and API serving."],["SOFTWARE","Vector DB","Embeddings, metadata, retrieval and reranking."],["SECURITY","Monitoring","Access control, audit logs, GPU and request observability."],["SERVICES","Implementation","Deployment, documentation, staff training, and support."]].map(([cat,name,desc])=>`
-    <div style="background:var(--paper-2);border:1px solid var(--line-soft);border-radius:0;padding:14px">
-      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:4px">${cat}</div>
-      <div style="font-size:14px;font-weight:800;color:var(--ink);margin-bottom:6px">${name}</div>
-      <p style="font-size:11px;color:#6b6b66;line-height:1.5;margin:0">${desc}</p>
-    </div>`).join('')}
-  </div>
-</div>
-
-<!-- SLIDE 9: GOVERNANCE & ROADMAP -->
-<div class="aipa-slide aipa-ink">
-  <div class="aipa-big-num">08</div>
-  <span class="aipa-tag">SECTION 08 · GOVERNANCE, ROADMAP &amp; DELIVERABLES</span>
-  <div class="aipa-headline-lg">Governance, roadmap and packaged deliverables.</div>
-  <div style="font-size:15px;font-weight:800;color:#b9d4b8;margin-bottom:12px">Security &amp; governance controls in scope</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.08);border-radius:0;overflow:hidden;margin-bottom:26px">
-    ${[["Role-based access &amp; identity","Integration with the enterprise identity provider and per-application role definitions."],["Document-level permission filtering","Retrieval respects existing access controls; users only see citations they are entitled to."],["Human-in-the-loop approval","All write actions and sensitive responses require explicit human approval before execution."],["Tool permission boundaries","Hardened boundaries around APIs, databases and MCP servers, with deny-by-default posture."],["Prompt-injection testing","Threat modelling and adversarial testing for documents and tools that can influence agent behaviour."],["Audit logging &amp; evaluation","Prompts, retrieved documents, tool calls, outputs and approvals — plus hallucination and groundedness scoring."]].map(([t,d])=>`
-    <div style="background:rgba(255,255,255,0.04);padding:16px 20px">
-      <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">${t}</div>
-      <p style="font-size:11px;color:rgba(241,241,236,0.55);line-height:1.55;margin:0">${d}</p>
-    </div>`).join('')}
-  </div>
-  <div style="font-size:15px;font-weight:800;color:#b9d4b8;margin-bottom:14px">Four-phase implementation roadmap</div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px">
-    ${[["PHASE 01","Discovery","Use-case selection, document audit, data-sensitivity mapping, stakeholder interviews, success-metric definition.","→ Prioritised use cases"],["PHASE 02","Proof of Concept","Build one RAG or tool-calling prototype using sample documents and a limited user set.","→ Working demo + feedback"],["PHASE 03","Pilot","Add authentication, real documents, evaluation set, monitoring, approval workflow and departmental rollout.","→ Governed pilot"],["PHASE 04","Production","Harden infrastructure, integrate enterprise systems, train users and define the support process.","→ Enterprise AI &amp; CoWork service"]].map(([ph,name,desc,out])=>`
-    <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0;padding:16px">
-      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#b9d4b8;margin-bottom:6px">${ph}</div>
-      <div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:8px">${name}</div>
-      <p style="font-size:11px;color:rgba(241,241,236,0.55);line-height:1.6;margin:0 0 10px">${desc}</p>
-      <div style="font-size:11px;font-weight:700;color:#b9d4b8">${out}</div>
-    </div>`).join('')}
-  </div>
-  <div style="font-size:15px;font-weight:800;color:#b9d4b8;margin-bottom:14px">Packaged deliverables</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-    ${["AI use-case discovery matrix","Fine-tuning feasibility assessment","RAG readiness assessment","Agentic workflow opportunity map","Data and document readiness checklist","Security and governance checklist","Cloud / local / hybrid deployment recommendation","Phased PoC → pilot → production roadmap","Budget-tier infrastructure recommendation","Consolidated scope document (technical, commercial, demand)"].map(d=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)">
-      <span style="color:#b9d4b8;font-size:14px;flex-shrink:0">→</span>
-      <span style="font-size:12px;color:rgba(241,241,236,0.7)">${d}</span>
-    </div>`).join('')}
-  </div>
-</div>
-
-<!-- SLIDE 10: TEAM & CONTACT -->
-<div class="aipa-slide aipa-light">
-  <div class="aipa-big-num" style="color:var(--green-deep)">09</div>
-  <span class="aipa-tag" style="color:#7a7a75">SECTION 09 · ENGAGEMENT TEAM &amp; COMMERCIALS</span>
-  <div class="aipa-headline-lg">Engagement team &amp; commercial positioning.</div>
-  <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px">Facilitators</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px">
-    ${[["01","Hadi Bhuiyan","Product Lead","Co-Founder, CommEngine &amp; BuildNation","https://linkedin.com/in/mahadib"],["02","Kanij Fatema Tamanna","Software Solution Architect","ImpactEngine; CommEngine Limited","https://linkedin.com/in/kftamanna"],["03","Mohd. Ruhul Ameen","AI / AR Architect","PhD, Marshall University; Founder, Ruhul Engineering","https://linkedin.com/in/ameenruhul"],["04","Talemul Islam","Workflow Automation Specialist","Former Head of Engineering, Praava Health; ERP Specialist, RahimAfrooz","https://linkedin.com/in/talemul"],["05","Debabrata Sarkar","Infrastructure Specialist","Former Infrastructure Expert at a2i and MySh","https://linkedin.com/in/debabrata-sarkar"]].map(([n,name,role,org,li])=>`
-    <div style="background:var(--paper-2);border:1.5px solid var(--line-soft);border-radius:0;padding:16px 20px;display:flex;gap:14px;align-items:flex-start">
-      <div style="font-size:11px;font-weight:900;color:#9a9a95;margin-top:2px;flex-shrink:0">${n}</div>
-      <div>
-        <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:2px">${name}</div>
-        <div style="font-size:11px;font-weight:700;color:var(--green);font-family:var(--mono);margin-bottom:4px">${role}</div>
-        <div style="font-size:12px;color:#6b6b66;margin-bottom:6px">${org}</div>
-        <a href="${li}" target="_blank" style="font-size:11px;font-weight:700;color:var(--green-deep)">${li.replace('https://','')}</a>
-      </div>
-    </div>`).join('')}
-  </div>
-  <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px">Commercial positioning</div>
-  <p class="aipa-body" style="color:#4a4a46;max-width:680px;margin-bottom:16px">This engagement is positioned as a consulting-led <em>implementation readiness</em> consultation rather than a generic AI training session. The value lies less in the explanation of tools and more in helping the organisation decide <em>what to build, what not to build, what infrastructure is justified</em>, and <em>how to move safely</em> from proof-of-concept to pilot under appropriate governance.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px">
-    ${[["CORE PACKAGE","Two-day engagement","Six-hour strategy and discovery consultation on day one, four-hour compilation and refactoring session on day two, and a consolidated scope, cost and roadmap document at the end."],["ARCHITECTURE","Recommendation set","Cloud / local / hybrid recommendation, vector-store selection, orchestration layer, and integration boundaries for the selected use cases."],["BUDGET","Tier &amp; cost-element plan","Tier selection with priced cost elements covering hardware, software, integration, training and support."],["OPTIONAL ADD-ONS","Beyond the consultation","Full technical proposal, vendor quotation comparison, prototype RAG, n8n workflow demo, AI server specification, security review and staff training."]].map(([cat,name,desc])=>`
-    <div style="background:var(--paper-2);border:1.5px solid var(--line-soft);border-radius:0;padding:18px 20px">
-      <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:6px">${cat}</div>
-      <div style="font-size:16px;font-weight:900;color:var(--ink);margin-bottom:8px">${name}</div>
-      <p style="font-size:12px;color:#4a4a46;line-height:1.6;margin:0">${desc}</p>
-    </div>`).join('')}
-  </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-    <div style="background:var(--paper-2);border:1.5px solid #b9d4b8;border-radius:0;padding:20px">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:8px">Engagement Lead</div>
-      <div style="font-size:20px;font-weight:900;color:var(--ink);margin-bottom:4px">Hadi Bhuiyan</div>
-      <div style="font-size:12px;font-weight:700;color:var(--green);font-family:var(--mono);margin-bottom:8px">Product Lead · BuildNation Limited</div>
-      <div style="font-size:12px;color:#4a4a46;margin-bottom:2px">FutureMind AI Group — a BuildCon® initiative</div>
-    </div>
-    <div style="background:var(--paper-2);border:1.5px solid var(--line-soft);border-radius:0;padding:20px">
-      <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:10px">Direct Contact</div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:13px;color:var(--ink)"><span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#9a9a95;letter-spacing:1px;margin-right:8px">Mobile</span>+880 1833 180 420</div>
-        <div style="font-size:13px;color:var(--ink)"><span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#9a9a95;letter-spacing:1px;margin-right:8px">Email</span><a href="mailto:mahadib@buildnation.com.bd" style="color:var(--green-deep)">mahadib@buildnation.com.bd</a></div>
-        <div style="font-size:13px;color:var(--ink)"><span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#9a9a95;letter-spacing:1px;margin-right:8px">LinkedIn</span><a href="https://linkedin.com/in/mahadib" target="_blank" style="color:var(--green-deep)">linkedin.com/in/mahadib</a></div>
-      </div>
-    </div>
-  </div>
-  <div style="margin-top:20px;background:var(--paper-2);border:1.5px solid #b9d4b8;border-radius:0;padding:18px 22px">
-    <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);margin-bottom:6px">Next Step</div>
-    <div style="font-size:16px;font-weight:700;color:var(--ink)">Confirm engagement dates, share document samples under NDA, and lock the day-one participant list.</div>
-  </div>
-  <p style="font-size:10px;color:#bfbfb9;text-align:right;margin-top:14px">Document № AI-CW-2026-01 · Confidential — Client Use · FutureMind AI Group · buildnation.com.bd</p>
-</div>`;
+      <section class="ci-foot">
+        <div><h4>What the client receives</h4><ul>${CI_DELIVERABLES.map(d=>`<li>${d}</li>`).join('')}</ul><p>Optional: prototype RAG, n8n workflow demo, vendor quotation comparison, AI server specification, security review, staff training.</p></div>
+        <div class="ci-contact"><b>Hadi Bhuiyan</b><span>BuildNation Limited</span><a href="tel:+8801833180420">+880 1833 180 420</a><a href="mailto:mahadib@buildnation.com.bd">mahadib@buildnation.com.bd</a><span>FutureMind AI Group, a BuildCon® initiative</span></div>
+      </section>
+    </div>`;
 }
 
 /* ── LEGACY AI INFERENCE SLIDES (kept for reference, not rendered) ── */
@@ -6115,7 +6033,7 @@ function lgedSlide(){
     </div>`;
 }
 
-// Government Officials AIPA — one deck, one slide per government cohort
+// World Bank EDGE AIPA — one deck, one slide per government cohort
 const GOV_EDGE = "World Bank–supported EDGE Project, ICT Division";
 function govSlide({id,n,code,title,sub,facts,body}){
   return `
@@ -6127,7 +6045,7 @@ function govSlide({id,n,code,title,sub,facts,body}){
       <div class="lg-facts">${facts.map(([k,v])=>`<div class="lg-fact"><div class="lg-fact-k">${k}</div><div class="lg-fact-v">${v}</div></div>`).join('')}</div>`}
   </section>`;
 }
-// EDGE overview chart for the Government Officials AIPA page: shares (%) only, no participant counts.
+// EDGE overview chart for the World Bank EDGE AIPA page: shares (%) only, no participant counts.
 const EDGE_STATS = {
   period:"June – December 2026",
   profession:[["Engineers",30.9,"#257de0"],["Administration & project management",26.0,"#f47230"],["ICT (programmers & analysts)",17.9,"#00b894"],["Revenue & customs",10.6,"#f2a600"],["Journalists",9.7,"#ee7fac"],["Health officers & other",4.9,"#008a17"]],
@@ -6170,9 +6088,9 @@ function edgeChartSlide(){
       <span class="gx-pill">${GOV_EDGE}</span>
     </div>
     <div class="ec-grid">${pie}${bar}</div>
-    <p class="ec-src">Who joined the EDGE AI trainings for government officials and journalists, shown as shares only. Source: training registration list as of 22 December 2026; some batch lists may be incomplete; percentages are rounded to one decimal.</p>`;
+    <p class="ec-src">Who joined the EDGE AI trainings for officials and journalists, shown as shares only. Source: training registration list as of 22 December 2026; some batch lists may be incomplete; percentages are rounded to one decimal.</p>`;
 }
-// EDGE curriculum slide for the Government Officials AIPA page (moved from the former EDGE Thoughts post, 23 Dec 2026).
+// EDGE curriculum slide for the World Bank EDGE AIPA page (moved from the former EDGE Thoughts post, 23 Dec 2026).
 function edgeHowSlide(){
   return `
     <h3 class="ga-slide-title">AI as a Colleague</h3>
@@ -6246,8 +6164,8 @@ function toggleAIPASurveyForm(){
 }
 // Fakir Fashions Limited programme: 6 x 2h regrouped into 4 x 3h (two 90-minute parts, 30-minute break), 23 Dec 2026.
 const FAKIR_PROGRAMME = {
-  pdf: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pdf?v=6",
-  pptx: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pptx?v=6",
+  pdf: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pdf?v=8",
+  pptx: "/assets/fakir/ai-at-work-fakir-fashions-4-sessions.pptx?v=8",
   sessions: [
     ["Core habits and everyday writing","Getting started and core habits","Everyday office writing"],
     ["Reusable outputs, numbers and files","Prompt library, reports and your sheets","Files, plans and Claude Projects"],
@@ -6257,18 +6175,11 @@ const FAKIR_PROGRAMME = {
 };
 function fakirProgrammeCard(){
   const P = FAKIR_PROGRAMME;
-  return `<section class="iv-prog" id="fakir-programme">
-        <span class="ao-pill ao-pill-dark">The programme</span>
-        <h3>AI at Work: 10 Commercial Workflows, Live with AI</h3>
-        <p class="iv-prog-sub"><b>4 sessions × 3 hours.</b> Each session is a 90-minute part, a 30-minute break, then a second 90-minute part. Project work on participants' own tasks follows every session.</p>
-        <ol class="iv-prog-list">
-          ${P.sessions.map((x,i)=>`<li><span class="ps">Session ${i+1} · ${x[0]}</span><span class="pp"><i>Part A</i> ${x[1]} · <i>Part B</i> ${x[2]}</span></li>`).join('')}
-        </ol>
+  return `<section class="iv-prog iv-prog-min" id="fakir-programme">
         <div class="iv-prog-acts">
-          <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme (PDF)</a>
-          <a class="iv-dl iv-dl-alt" href="${P.pptx}" download>Download the slides (PPT)</a>
+          <a class="iv-dl" href="${P.pdf}" target="_blank" rel="noopener">View the programme</a>
+          <a class="iv-dl iv-dl-alt" href="${P.pdf}" download="AI-at-Work-Fakir-Fashions-4-sessions.pdf">Download PDF</a>
         </div>
-        <p class="iv-prog-foot">Astha IT &amp; Ulka Ventures · Program Directors: Rezwan Al Islam and Hadi Bhuiyan · Trainers: Hadi Bhuiyan, Talemul Islam, Sakif Amzad Al Haque</p>
       </section>`;
 }
 function pageAIPASurvey(){
@@ -6296,7 +6207,7 @@ function pageAIPASurvey(){
       <div class="iv-frame iv-form" id="iv-form" hidden></div>
     </div>`;
 }
-// Cohort cards for the Government Officials page: compact, poster-style (23 Dec 2026).
+// Cohort cards for the World Bank EDGE AIPA page: compact, poster-style (23 Dec 2026).
 const GOV_COHORTS = [
   {id:"lged",tone:"mint",tag:"LGED",title:"Local Government Engineering Department",sub:"Engineers and project managers nominated through the EDGE Project.",pills:["December 2026","6 hours · 2 days","Full curriculum below"],go:"ga-lged"},
   {id:"nbr",tone:"sky",tag:"NBR",title:"National Board of Revenue",sub:"Revenue and customs officials in the AIPA cohort.",pills:["June 2026","AIPA cohort","Facilitator: Hadi Bhuiyan"]},
@@ -6317,7 +6228,7 @@ function govCohortCard(c,i){
 function pageGovAIPA(){
   const jump = [["edge","01","EDGE at a glance"],["cohorts","02","Cohorts"],["curriculum","03","AI as a Colleague"],["lged","04","LGED curriculum"]];
   return `
-    <h2 class="section-title gx-title">Government Officials<span>World Bank–EDGE AI Proficiency Accelerator</span></h2>
+    <h2 class="section-title gx-title">World Bank EDGE AIPA<span>AI Proficiency Accelerator under the World Bank–supported EDGE Project</span></h2>
     <div class="gx">
       <section class="gx-band" id="ga-edge">${edgeChartSlide()}</section>
       <nav class="ga-jump" aria-label="Sections">${jump.map(([id,n,t])=>`<a href="#ga-${id}" onclick="document.getElementById('ga-${id}').scrollIntoView({behavior:'smooth',block:'start'});return false"><span>${n}</span>${t}</a>`).join('')}</nav>
@@ -6965,6 +6876,193 @@ function pageEasyFlow(){
 // ── BLOG ─────────────────────────────────────────────────
 const BLOG_POSTS = [
   {
+    id:"blog-fire-to-software",
+    lang:"bn",
+    title:"আগুনের গল্প থেকে সফটওয়্যার",
+    dek:"কালাহারির আগুন, উরুকের কাদার ফলক, জ্যাকার্ডের তাঁত, ঢাকার প্রথম কম্পিউটার, এক্সেল, তারপর এআই। প্রতিবার আমরা নিজের ভেতর থেকে একটা করে জিনিস বাইরে রেখে এসেছি।",
+    date:"29 December 2026",
+    readTime:"৫ মিনিট",
+    tags:["AI Anthropology","History","Future of Work","Bangladesh"],
+    hashtags:["#AIAnthropology","#FutureOfWork","#ArtificialIntelligence","#Bangladesh"],
+    shareSummary:[
+      "একসময় মানুষ যা জানত, সবই থাকত মাথার ভেতরে।",
+      "স্মৃতি গেছে কাদায়, হাতের কাজ কার্ডে, অঙ্ক এক্সেলে। এখন বাইরে যাচ্ছে চিন্তার প্রথম ড্রাফট।",
+      "দেড় মিনিটের একটা ক্লে অ্যানিমেশনসহ।"
+    ],
+    metaTitle:"From Firelight to Software: An AI Anthropology Story (Bangla) | Hadi Bhuiyan",
+    metaDesc:"From hunter-gatherers around a fire to clay tablets, the Jacquard loom, Dhaka's first computer, Excel and AI: a short story of what people have moved outside their own heads. With an 89-second clay animation. (Bangla)",
+    summary:"From hunter-gatherers around a fire to clay tablets, punched cards, Dhaka's first computer, Excel and AI: what people have moved outside their own heads, and what stays with us. With a short clay animation.",
+    body:`
+<figure style="margin:0 0 30px"><video controls playsinline preload="none" poster="/assets/blog/fire-to-software/poster.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;display:block;background:#171b3d" aria-label="আগুনের গল্প থেকে সফটওয়্যার: ৮৯ সেকেন্ডের ক্লে অ্যানিমেশন"><source src="/assets/blog/fire-to-software/fire-to-software.mp4" type="video/mp4"/></video><figcaption style="text-align:center;font-size:14px;margin-top:8px">পুরো গল্পটা দেড় মিনিটে। লাল মাটির দলাটা খেয়াল করবেন।</figcaption></figure>
+<p>তো গল্পটা শুরু করি একটা আগুনের পাশ থেকে। ১৯৭৪ সাল, কালাহারি মরুভূমি, জু-হোয়ানসি নামের একটা হান্টার-গ্যাদারার গোষ্ঠীর কিছু মানুষ রাতে আগুন ঘিরে বসে আছে। পলি উইসনার নামের একজন অ্যানথ্রোপোলজিস্ট তাদের কথাবার্তা নোট করছেন।</p>
+<p>উনি দেখলেন, দিনের বেলা এদের আলাপ মূলত খাবার, শিকার আর কার ওপর কার রাগ, এসব নিয়ে। গল্প মাত্র ৬%। অথচ রাতে আগুনের পাশে বসলে সেই গল্পই হয়ে যাচ্ছে ৮১%।</p>
+<p>অবশ্য উইসনার নিজেই বলেছেন, আজকের একটা গোষ্ঠী দেখে আদিম মানুষকে পুরোপুরি বোঝা যায় না। তবে মানুষের ইতিহাসের প্রায় পুরো সময়টা আমরা আসলে এভাবেই কাটিয়েছি, শিকার করে আর কুড়িয়ে খেয়ে।</p>
+<p>তখন মানুষ যা জানত, সবই থাকত মাথার ভেতরে। কোন ফল বিষাক্ত, কোন দিকে গেলে পানি পাওয়া যাবে, কাকে বিশ্বাস করা যায়, সব। বয়স্ক একজন মানুষ মারা গেলে তার জানাটাও তার সাথে চলে যেত, যদি না সেটা আগেই গল্প হয়ে আরেকজনের মাথায় ঢুকে থাকে।</p>
+<p>আমরা অনেকেই ভাবি, লেনদেন জিনিসটা শুরু হয়েছে কৃষির পরে। আসলে কেনিয়ার ওলোরগেসাইলিতে তিন লাখ বছরেরও বেশি পুরোনো পাথরের টুল পাওয়া গেছে, যেটার পাথর এসেছে আশি কিলোমিটারের বেশি দূর থেকেও। গবেষকদের ধারণা, তখনই দলগুলোর মধ্যে একটা এক্সচেঞ্জ চলত, মানে বাজার আসার বহু আগে।</p>
+<p>তারপর প্রায় ১২ হাজার বছর আগে, এখনকার ইরাক, সিরিয়া আর ইসরায়েলের দিকটায়, কিছু মানুষ কুড়ানো বাদ দিয়ে বীজ বুনতে শুরু করল। পৃথিবীর আরও কয়েকটা জায়গায় মানুষ আলাদাভাবে একই কাজ শিখেছে। আস্তে আস্তে মানুষ এক জায়গায় থিতু হলো, গ্রাম হলো, গোলা হলো।</p>
+<p>শুনতে বিশাল প্রোগ্রেস মনে হয়, তাই না? অথচ ইউরোপের পুরোনো কঙ্কাল মেপে দেখা গেছে, প্রথম দিকের কৃষকরা জিন অনুযায়ী যতটা লম্বা হওয়ার কথা, গড়ে তার চেয়ে প্রায় চার সেন্টিমিটার খাটো ছিল। অর্থাৎ নতুন টেকনোলজিতে দল বড় হয়েছে ঠিকই, কিন্তু শুরুর দামটা দিয়েছে সাধারণ মানুষ, নিজের শরীর দিয়ে।</p>
+<p>গোলায় ফসল জমল, সাথে জমল হিসাব। কে কত বস্তা দিল, কে কত পাবে, মন্দিরের ভাগ কত। একটা গ্রামের হিসাব মাথায় রাখা যায়, একটা শহরের হিসাব রাখা যায় না।</p>
+<p>প্রায় ৫,৩০০ বছর আগে উরুক শহরে এই হিসাবটাই উঠল ভেজা কাদার ওপর, কাঠি দিয়ে দাগ কেটে। মজার ব্যাপার হলো, সেখানে কোনো কবিতা ছিল না, ছিল শস্য, মাছ আর পশুর হিসাব। মানে মেসোপটেমিয়ায় লেখালেখির শুরুটা হয়েছে একজন অ্যাকাউন্ট্যান্টের হাতে, কবির হাতে না।</p>
+<p>এরপর কাদা থেকে প্যাপিরাস, প্যাপিরাস থেকে কাগজ, কাগজ থেকে আমাদের লাল মলাটের হালখাতা। জিনিস বদলেছে, কিন্তু ফিলোসফিটা একই থেকে গেছে। একজন মানুষ লেখে, আরেকজন মানুষ মেলায়, হাজার হাজার বছর এভাবেই চলেছে।</p>
+<p>১৮০১ সালে প্যারিসের একটা এক্সিবিশনে জোসেফ মারি জ্যাকার্ড একটা তাঁত দেখালেন। কার্ডের মধ্যে ফুটো করা, সেই ফুটো পড়ে তাঁত নিজেই নকশা তুলছে। আগে নকশার সুতা টানার জন্য পাশে আরেকজন মানুষ লাগত, এখন আর তাকে লাগছে না।</p>
+<p>স্মৃতি আগেই গিয়েছিল কাদায়, এবার হাতের কাজটাও চলে গেল কার্ডে। লিওঁ শহরের তাঁতিরা এত খেপেছিল যে জ্যাকার্ডকে জান নিয়ে পালাতে হয়েছে। তো চাকরি যাওয়ার এই ভয়টা এআই নিয়ে আসেনি, এটা দুইশ বছরের পুরোনো ভয়।</p>
+<p>আর সত্যি বলতে, ভয়টা একেবারে অমূলকও ছিল না। একটা পরিচিত হিসাবে দেখা যায়, ১৭৮০ থেকে ১৮৪০ সালের মধ্যে ব্রিটেনে শ্রমিকপ্রতি উৎপাদন বেড়েছে ৪৬%, আর মজুরি বেড়েছে মাত্র ১২%। পরে মজুরি বেড়েছে, কিন্তু মাঝখানে যে ষাটটা বছর গেল, সেটা অনেকের পুরো জীবন।</p>
+<p>এই ফুটো করা কার্ডের আইডিয়াটাই পরে চার্লস ব্যাবেজ নিলেন তার অ্যানালিটিক্যাল ইঞ্জিনের জন্য। হারম্যান হলেরিথ আবার কার্ড দিয়ে ১৮৯০ সালের আমেরিকার আদমশুমারি গুনে ফেললেন। অর্থাৎ সফটওয়্যারের বংশতালিকায় একজন তাঁতি আছে, আর আমরা মসলিনের দেশের মানুষ, তাঁতি আমাদের কাছে অচেনা কেউ না।</p>
+<p>এবার আসি ঢাকায়। ১৯৬৪ সালে আইবিএম পাকিস্তান সরকারকে একটা ১৬২০ মডেলের কম্পিউটার গিফট করল, বসার কথা লাহোরে। কিন্তু যন্ত্রটা চালাতে পারেন এমন মানুষ পুরো পাকিস্তানে পাওয়া গেল একজন, ঢাকার মোহাম্মদ হানিফউদ্দিন মিয়া।</p>
+<p>ওনাকে লাহোরে ভালো বেতনের চাকরি অফার করা হলো, উনি গেলেন না। শেষমেশ যন্ত্রটাকেই ঢাকায় আসতে হলো, বসল টিএসসির পাশে। টুল কোথায় বসবে সেটা টুল ঠিক করেনি, ঠিক করেছে টুলটা চালাতে জানা একজন মানুষ।</p>
+<p>১৯৭৯ সালে এলো ভিজিক্যালক, তারপর এক্সেল। একটা ঘরে সংখ্যা বদলালে পুরো শিট নিজে নিজে বদলে যায়, যেটা করতে আগে একজন মানুষের সারাদিন লাগত। আমেরিকায় এরপর হিসাবের ক্লার্কের চাকরি কমেছে প্রায় চার লাখ, আবার অ্যাকাউন্ট্যান্টের চাকরি বেড়েছে প্রায় ছয় লাখ।</p>
+<p>আমাদের সময়ে দেখতাম, এসএসসি পাস করার পরে লোকজন অ্যাপটেকের মতো জায়গায় পয়সা খরচ করে এক্সেল শিখতে যেত। পরে সেই এক্সেলই একটা পার্সোনাল স্কিল হয়ে গেল, আলাদা করে বলার মতো আর কিছু থাকল না। আমার ধারণা, এআইও দুই বছরের মধ্যে ঠিক এরকম একটা পার্সোনাল স্কিল হয়ে যাবে।</p>
+<p>এর মধ্যে ইআরপি এলো, সিআরএম এলো, ক্লাউড এলো। ক্লাউড অবশ্য এসেছে অনেক আগেই, কিন্তু আমি যখন নোকিয়া সিমেন্স ছেড়ে রবিতে আসি, ২০১৩ সালের দিকে, মূলত তখনই দেখলাম সার্ভিসগুলো ক্লাউডে যাওয়া শুরু করল। একটা টেকনোলজি আসা আর সেটা আসলেই কাজে লাগা, এই দুইটার মাঝখানে বেশ কিছু বছর থাকে।</p>
+<p>তবে ডস থেকে ক্লাউড, এত কিছুর পরেও ফিলোসফিটা কিন্তু সেই উরুকেরই। মানুষ ঘর পূরণ করে, সফটওয়্যার জমা রাখে, আর যতটুকু নিয়ম লিখে দেওয়া আছে ঠিক ততটুকুই করে।</p>
+<p>এআইও কিন্তু হুট করে আকাশ থেকে পড়েনি। ২০০৫ সালে আমি একটা পেপার লিখেছিলাম, নিউরাল নেটওয়ার্ক আর ফাজি লজিক দিয়ে রাস্তার ট্রাফিক কন্ট্রোল করা নিয়ে। নিউরাল নেটওয়ার্ক তখনও ছিল, শুধু স্ট্রাকচারটা ছিল অন্যরকম।</p>
+<p>২০১৭ সালে গুগলের গবেষকরা একটা পেপার বের করলেন, নাম "অ্যাটেনশন ইজ অল ইউ নিড"। নিউরাল নেটওয়ার্কের পুরোনো স্ট্রাকচারের জায়গায় একেবারে ডিফারেন্ট একটা স্ট্রাকচার এলো, যেটা একসাথে প্রচুর হিসাব চালাতে পারে। মূলত সেখান থেকেই, বিশাল কম্পিউটিং পাওয়ারের ওপর, আজকের এই এআই বিল্ড হয়েছে।</p>
+<p>এতদিন যন্ত্রের ভাষাটা আমাদেরই শিখতে হয়েছে। প্রথমে কার্ডের ফুটো, তারপর কোড, তারপর মেনু আর বাটন। এই প্রথম উল্টোটা হচ্ছে, যন্ত্র আমাদের ভাষা ধরছে, আমরা কথা বলেই কাজ দিচ্ছি।</p>
+<p>পেছনে তাকালে দেখবেন, প্রতিবার আমরা নিজের ভেতর থেকে একটা করে জিনিস বাইরে রেখে এসেছি। স্মৃতি রেখেছি কাদায়, হাতের কাজ কার্ডে, অঙ্ক এক্সেলের ঘরে। এখন বাইরে যাচ্ছে চিন্তার প্রথম ড্রাফটটা।</p>
+<p>কিন্তু কাদায় লেখা হিসাবটা ঠিক কি না, সেটা কাদা কোনোদিন বলেনি। এক্সেলও বলেনি লোনটা দেওয়া উচিত হবে কি না। প্রতিবার একজন মানুষকেই দেখতে হয়েছে, তারপর সই করতে হয়েছে।</p>
+<p>আজও ঢাকার কোনো অফিসে হয়তো কয়েকজন মানুষ একটা আলো ঘিরে বসে আছে, আগুনের আলো না, ল্যাপটপের আলো। যন্ত্রটা গল্পের পরের শব্দটা আন্দাজ করতে পারে। কিন্তু কোন গল্পটা বলা দরকার, আর সেটা সত্যি কি না, সেই দায়টা এখনও আমাদের।</p>
+<h2>তথ্যগুলো কোথা থেকে নেওয়া</h2>
+<ul style="font-size:16px">
+<li>আগুনের পাশের গল্প: <a href="https://www.eurekalert.org/news-releases/518005" target="_blank" rel="noopener">EurekAlert, University of Utah</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4191796" target="_blank" rel="noopener">PNAS 2014</a></li>
+<li>আদিম বিনিময়: <a href="https://newsdesk.si.edu/photos/early-human-innovation-refit-point" target="_blank" rel="noopener">Smithsonian</a>; <a href="https://mediarelations.gwu.edu/node/1896" target="_blank" rel="noopener">GWU</a></li>
+<li>কৃষির শুরু: <a href="https://livescience.com/archaeology/who-were-the-first-farmers" target="_blank" rel="noopener">Live Science</a>; <a href="https://www.worldhistory.org/article/1886" target="_blank" rel="noopener">World History Encyclopedia</a></li>
+<li>কৃষকের উচ্চতা: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9169634" target="_blank" rel="noopener">PNAS 2022</a></li>
+<li>উরুকের কাদার ফলক: <a href="https://www.metmuseum.org/essays/the-origins-of-writing" target="_blank" rel="noopener">The Met</a>; <a href="https://cdli.ucla.edu/staff/englund/publications/englund2011a.pdf" target="_blank" rel="noopener">R. K. Englund</a></li>
+<li>জ্যাকার্ডের তাঁত: <a href="https://spectrum.ieee.org/the-jacquard-loom-a-driver-of-the-industrial-revolution" target="_blank" rel="noopener">IEEE Spectrum</a>; <a href="https://history.computer.org/jacquard.html" target="_blank" rel="noopener">IEEE Computer Society</a></li>
+<li>উৎপাদন ও মজুরি: <a href="https://www.nuffield.ox.ac.uk/Users/Allen/engelspause.pdf" target="_blank" rel="noopener">Robert Allen</a>; ভিন্নমত: <a href="https://warwick.ac.uk/fac/soc/economics/research/workingpapers/2020/twerp_1268_-_crafts.pdf" target="_blank" rel="noopener">Nicholas Crafts</a></li>
+<li>ব্যাবেজ ও হলেরিথ: <a href="https://columbia.edu/cu/computinghistory/jacquard.html" target="_blank" rel="noopener">Columbia University</a></li>
+<li>ঢাকার প্রথম কম্পিউটার: <a href="https://www.tbsnews.net/node/94324" target="_blank" rel="noopener">The Business Standard</a>; <a href="https://en.banglapedia.org/index.php/Computer" target="_blank" rel="noopener">Banglapedia</a></li>
+<li>স্প্রেডশিট ও চাকরি: <a href="https://bbc.in/2WrcYgl" target="_blank" rel="noopener">BBC, Tim Harford</a>, মূল হিসাব NPR Planet Money-র</li>
+<li>অ্যাটেনশন পেপার: <a href="https://research.google/pubs/attention-is-all-you-need/" target="_blank" rel="noopener">Google Research</a></li>
+<li>২০০৫ সালের পেপার: <em>An Interactive And Analytical Model Based Fuzzy Logic Controller For Traffic Flow Control</em>, IEEE 8th ICCIT, ঢাকা, ২৩ ডিসেম্বর ২০০৫</li>
+</ul>
+<p style="font-size:15px"><em>ব্রিটেনের মজুরির হিসাবটা নিয়ে অর্থনীতিবিদদের মধ্যে বিতর্ক আছে, দুই পক্ষের লিংকই দেওয়া আছে। এক্সেল, ক্লাউড আর এআইয়ের দুই বছরের কথাটা নিজের অভিজ্ঞতা আর ধারণা থেকে বলা।</em></p>
+<p style="font-size:13px">অ্যানিমেশনের ক্লে স্টাইল: <a href="https://github.com/petergpt/cpp-3d-styles" target="_blank" rel="noopener">C++ 3D Styles</a> (MIT)</p>
+`,
+    related:[
+      {label:"See the AI Briefing Session (AIBS) →",page:"aibs"},
+      {label:"See the AI Proficiency Accelerator (AIPA) →",page:"aipa"}
+    ]
+  },
+  {
+    id:"blog-rethinking-leadership-insurance",
+    eventOnly:true,
+    lang:"en",
+    title:"Rethinking Leadership in the Age of Disruption: Insurance Sector Edition",
+    dek:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    date:"24 December 2026",
+    readTime:"2 min",
+    tags:["Event", "Rethinking Leadership", "Leadership", "Insurance", "BuildNation"],
+    hashtags:["#RethinkingLeadership", "#InsuranceLeadership", "#BuildNation", "#LeadershipDevelopment"],
+    shareSummary:["The Insurance Sector Edition of Rethinking Leadership in the Age of Disruption has concluded.", "Led by Mahtab Uddin Ahmed, a two-day programme by BuildNation."],
+    metaTitle:"Rethinking Leadership: Insurance Sector Edition | Hadi Bhuiyan",
+    metaDesc:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    summary:"Two days with insurance industry leaders, led by Mahtab Uddin Ahmed: AI, data security, crisis management, behavioural economics and ethical leadership.",
+    body:`
+<p>The Insurance Sector Edition of <strong>Rethinking Leadership in the Age of Disruption</strong>, a two-day programme by BuildNation, has concluded. Industry leaders examined what leadership in the insurance sector now demands, from AI and data security to crisis management and ethical leadership.</p>
+<h2>About the programme</h2>
+<p>Rethinking Leadership is led by <strong>Mahtab Uddin Ahmed</strong>, former CEO of Robi and founder of BuildCon Consultancies. It is designed for C-level executives and department heads, and uses a personal coaching approach built around the real problems leaders face.</p>
+<p>The course covers transformational and digital leadership, behavioural economics, data-driven decision-making, leadership assessment, operational efficiency and cybersecurity for leaders.</p>
+<h2>Contributors</h2>
+<ul>
+<li><strong>Mahtab Uddin Ahmed</strong>, Core Facilitator</li>
+<li><strong>Mir Nadia Nivin</strong>, Chairman, Insurance Development and Regulatory Authority (IDRA), Chief Guest</li>
+<li>Guest Contributors: Dr. Asif Naimur Rashid, Hadi Bhuiyan, Professor (Dr.) Abhijit K. Chattoraj and Kamran Bakr</li>
+</ul>
+<figure style="margin:28px auto;max-width:406px"><img src="/assets/events/rethinking-leadership-insurance.jpg" alt="BuildNation LinkedIn post announcing the close of the Insurance Sector Edition of Rethinking Leadership" width="406" height="736" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block"/><figcaption style="text-align:center;font-size:14px;margin-top:8px">BuildNation's announcement on LinkedIn</figcaption></figure>
+`,
+    related:[
+      {label:"All events →",page:"events"}
+    ]
+  },
+  {
+    id:"blog-teenage-life-skills",
+    resourceOnly:true,
+    lang:"bn",
+    title:"টিনএজ সন্তানের জীবনদক্ষতা: ঘরে কোথা থেকে শুরু করা যায়",
+    dek:"১৩টি দক্ষতা চার ভাগে, আর পরিবারে চর্চা শুরুর কয়েকটি ধাপ।",
+    date:"24 December 2026",
+    readTime:"২ মিনিট",
+    tags:["Parenting"],
+    metaTitle:"Life skills for teenagers: where parents can start (Bangla) | Hadi Bhuiyan",
+    metaDesc:"Thirteen life skills for teenagers in four groups, with a few steps to start at home.",
+    summary:"Thirteen life skills for teenagers and simple steps to practise them at home.",
+    body:`
+<p>শুধু রেজাল্ট দিয়ে সব হয় না। গুছিয়ে কথা বলা, মন খারাপ সামলানো, টাকার হিসাব রাখা, এগুলোও শেখার জিনিস।</p>
+<p>এখানের তালিকাটা নেওয়া হয়েছে Teenage Life Skill Academy-র কোর্সের বিষয় থেকে। ওখানে ১৪টা বলা হলেও শেষেরটা আসলে সার্টিফিকেট আর অনুষ্ঠান, তাই দক্ষতা ধরা হলো ১৩টা।</p>
+<table class="sg-table">
+<thead><tr><th>ভাগ</th><th>দক্ষতা</th></tr></thead>
+<tbody>
+<tr><td>নিজেকে জানা</td><td data-l="দক্ষতা">সাইকোমেট্রিক টেস্ট ও ক্যারিয়ার ভাবনা, আবেগ সামলানো, রাগ ও সময় ব্যবস্থাপনা</td></tr>
+<tr><td>মানুষের সাথে চলা</td><td data-l="দক্ষতা">পাবলিক স্পিকিং, সামাজিক দক্ষতা, জেন্ডার বিষয়ে শিক্ষা, সাজগোজ-শিষ্টাচার-পরিচ্ছন্নতা</td></tr>
+<tr><td>সুস্থ ও নিরাপদ থাকা</td><td data-l="দক্ষতা">স্বাস্থ্য, উদ্বেগ ও বিষণ্নতা বিষয়ে সচেতনতা, সোশ্যাল মিডিয়া সচেতনতা, আত্মরক্ষা</td></tr>
+<tr><td>বাস্তব কাজ</td><td data-l="দক্ষতা">সমস্যা সমাধান, টাকা ব্যবস্থাপনা, উদ্যোক্তা দক্ষতা</td></tr>
+</tbody>
+</table>
+<style>.pt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 28px;font-family:"Hind Siliguri",var(--sans)}.pt-box{aspect-ratio:1;border:2.5px solid #0f2a3a;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;color:#0f2a3a}.pt-box b{font-size:28px;line-height:1}.pt-box span{font-size:16px;line-height:1.45}.pt-box.bx1{background:#f9c74f}.pt-box.bx2{background:#e3f5ea}.pt-box.bx3{background:#faf6ec}@media(max-width:700px){.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<h2>ঘরেই যেভাবে শুরু করা যায়</h2>
+<div class="pt-grid">
+<div class="pt-box bx1"><b>১</b><span>একসাথে বসে এক-দুইটা দক্ষতা বেছে নেওয়া যায়</span></div>
+<div class="pt-box bx2"><b>২</b><span>ছোট দায়িত্ব দেওয়া যায়, যেমন হাতখরচের হিসাব</span></div>
+<div class="pt-box bx3"><b>৩</b><span>আগে পুরো কথাটা শোনা যায়, বিচার পরে</span></div>
+<div class="pt-box bx4"><b>৪</b><span>সপ্তাহে একদিন একটু গল্প করা যায়, কতটা এগোলো</span></div>
+</div>
+<p><em>অনেকদিন ধরে মন খারাপ, ভয় বা আচরণে বড় বদল চোখে পড়লে শুধু ট্রেনিং দিয়ে হয় না। তখন একজন মানসিক স্বাস্থ্য বিশেষজ্ঞের সাথে কথা বলা দরকার।</em></p>
+`,
+    related:[
+      {label:"All resources →",page:"resources"}
+    ]
+  },
+  {
+    id:"blog-claude-vat-bin",
+    pinLast:2,
+    lang:"bn",
+    title:"Claude-এর বিলে ১৫% VAT: BIN যোগ করলে ফেরত মিলতে পারে, কিন্তু দায় কি শেষ?",
+    dek:"বিলিংয়ে BIN যোগ করার ৫টি ধাপ, পুরোনো বিলের VAT ফেরত নিয়ে সতর্কতা, আর reverse charge-এর যে হিসাবটা ভুললে চলবে না।",
+    date:"24 December 2026",
+    readTime:"৩ মিনিট",
+    tags:["Claude", "VAT", "BIN", "Tax", "Bangladesh"],
+    hashtags:["#Claude", "#VAT", "#BIN", "#Bangladesh", "#ReverseCharge"],
+    shareSummary:["Claude-এর বিলে ১৫% VAT? ব্যবসার BIN থাকলে অ্যাকাউন্টে যোগ করা যায়।", "পুরোনো বিলের টাকা ফেরতের নিশ্চয়তা নেই।", "Reverse charge-এ VAT-এর দায় দেশের ক্রেতার দিকে সরে আসে।"],
+    metaTitle:"Claude bills in Bangladesh: adding a BIN, the 15% VAT and reverse charge (Bangla) | Hadi Bhuiyan",
+    metaDesc:"How to add a BIN to a Claude Pro or Max account, why refunds on past invoices are not guaranteed, and what reverse-charge VAT means for a Bangladeshi business.",
+    summary:"Adding a BIN can remove the 15% VAT from Claude invoices, but under reverse charge the liability moves to the Bangladeshi buyer.",
+    body:`
+<p>Claude Pro বা Max-এর বিলে বাংলাদেশের ব্যবহারকারীদের ১৫% VAT যোগ হতে দেখা যায়। ব্যবসার BIN (Business Identification Number) থাকলে সেটা অ্যাকাউন্টে যোগ করা যায়।</p>
+<p>Claude Community-তে এক ব্যবহারকারী জানিয়েছেন, BIN যোগ করার পরদিনই তিনি আগের কয়েক মাসের বিল মিলিয়ে প্রায় ৭২ ডলার VAT ফেরত পাওয়ার ইমেইল পেয়েছেন। খবরটা ভালো, তবে পুরো ছবিটা আরেকটু বড়।</p>
+<h2>BIN যোগ করার ধাপ</h2>
+<ol>
+<li>Claude-এ লগ ইন করে <strong>Settings</strong> খুলুন।</li>
+<li><strong>Billing</strong>-এ যান।</li>
+<li>পেমেন্ট মেথডের পাশে <strong>Update</strong> চাপুন।</li>
+<li><strong>Tax ID / VAT ID</strong> ঘরে ব্যবসার BIN লিখুন।</li>
+<li><strong>Save</strong> চাপুন।</li>
+</ol>
+<h2>পুরোনো বিলের VAT ফেরত আসবে?</h2>
+<p>নিশ্চয়তা নেই। <a href="https://support.claude.com/en/articles/9889408-add-or-update-your-paid-claude-account-s-tax-or-vat-id" target="_blank" rel="noopener">Claude Help Center</a> বলছে, বিলিং তথ্যের পরিবর্তন শুধু পরের বিলগুলোতে কার্যকর হয়, পুরোনো ইনভয়েস বদলানো হয় না।</p>
+<p>ওই ব্যবহারকারী তবু পুরোনো বিলের টাকা ফেরত পেয়েছেন, একই কার্ডে। এটাকে নিয়ম না ধরে একজনের অভিজ্ঞতা হিসেবে দেখা ভালো।</p>
+<h2>আসল কথা: VAT মাফ হয় না, দায় সরে আসে</h2>
+<p>একে বলে <strong>reverse charge</strong>। বিদেশি প্রতিষ্ঠান VAT না নিলে সেই VAT দেশের ক্রেতার পক্ষ থেকে সরকারের কোষাগারে জমা হওয়ার কথা।</p>
+<p><a href="https://lookuptax.com/tax-changes/bangladesh/imported-services-reverse-charge-2026" target="_blank" rel="noopener">Finance Act 2026-এর পরিবর্তন</a> অনুযায়ী, ১ জুলাই ২০২৬ থেকে প্রথম তফসিলে ছাড় পাওয়া সেবা বাদে সব আমদানি করা সেবায় ১৫% VAT প্রযোজ্য। বিদেশে টাকা পাঠানো ব্যাংক বা অনুমোদিত ডিলারের সেই VAT কেটে জমা দেওয়ার কথা।</p>
+<p>সেবাটি ব্যবসার কাজে ব্যবহার হলে এই VAT-এর <strong>input tax credit</strong> নেওয়ার সুযোগ থাকে। তবে শর্ত আছে। তাই ফেরত আসা টাকাকে সরাসরি লাভ ধরে নেওয়া ঠিক নয়।</p>
+<h2>BIN যোগ করার আগে যা দেখে নেওয়া দরকার</h2>
+<table class="sg-table">
+<thead><tr><th>প্রশ্ন</th><th>কেন জরুরি</th></tr></thead>
+<tbody>
+<tr><td>BIN কি নিজের ব্যবসার?</td><td>অন্যের বা অন্য প্রতিষ্ঠানের BIN দেওয়া যাবে না।</td></tr>
+<tr><td>সাবস্ক্রিপশনটা কি ব্যবসার কাজে?</td><td>ব্যক্তিগত ব্যবহারে input credit-এর যুক্তি থাকে না।</td></tr>
+<tr><td>ব্যাংক কি কার্ড পেমেন্টে VAT কাটছে?</td><td>কার্ড স্টেটমেন্ট আর ট্রেজারি চালান মিলিয়ে দেখা দরকার।</td></tr>
+<tr><td>VAT রিটার্নে কীভাবে দেখানো হবে?</td><td>ট্যাক্স কনসালট্যান্টের কাছ থেকে নিশ্চিত হওয়া দরকার।</td></tr>
+</tbody>
+</table>
+<h2>শেষ কথা</h2>
+<p>ব্যবসার BIN থাকলে এবং Claude ব্যবসার কাজে লাগলে তথ্যটা যোগ করা যুক্তিসঙ্গত। তবে আগে হিসাবটা বুঝে নেওয়া ভালো।</p>
+<p><em>এটি সাধারণ তথ্য, কর বা আইনি পরামর্শ নয়। আইনের ব্যাখ্যা নেওয়া হয়েছে একটি তৃতীয় পক্ষের কর-তথ্য সাইট থেকে। সিদ্ধান্তের আগে NBR-এর মূল বিধান বা ট্যাক্স কনসালট্যান্টের সাথে মিলিয়ে নিন।</em></p>
+`,
+    related:[
+      {label:"All thoughts →",page:"thoughts"}
+    ]
+  },
+  {
     id:"blog-facebook-security-settings",
     lang:"bn",
     title:"ডিজিটাল সিকিউরিটি ২: ফেসবুক যেন আপনার ফোনের সব ছবি না দেখে, ধাপে ধাপে ছবিসহ",
@@ -7382,7 +7480,7 @@ const BLOG_POSTS = [
     id:"blog-tools-stack",
     lang:"bn",
     title:"প্রতিদিনের কাজে AI টুল: আমজনতা থেকে ডেভেলপার",
-    dek:"প্রতিদিনের কাজের ২৩টি টুল, সহজ থেকে কঠিন: আমজনতার টুল দিয়ে শুরু, ডেভেলপারের টুলে শেষ। প্রতিটির কাজ, দাম আর ক্যাটাগরি। সঙ্গে টাকা না থাকলে ১০টি ফ্রি বিকল্প, আর ক্লায়েন্ট খোঁজার ১০টি ওপেন সোর্স GitHub টুল।",
+    dek:"প্রতিদিনের কাজের ২৩টি টুল, সহজ থেকে কঠিন: আমজনতার টুল দিয়ে শুরু, ডেভেলপারের টুলে শেষ। প্রতিটির কাজ, দাম আর ক্যাটাগরি। সঙ্গে প্রোডাক্ট ম্যানেজারের ১৪টি কাজের AI টুল, টাকা না থাকলে ১০টি ফ্রি বিকল্প, আর ক্লায়েন্ট খোঁজার ১০টি ওপেন সোর্স GitHub টুল।",
     date:"18 December 2026",
     readTime:"৩ মিনিট",
     tags:["Tools","AI","Developer Tools","Free Tools","Lead Generation"],
@@ -7394,7 +7492,7 @@ const BLOG_POSTS = [
       "Total ~$20/month, ১০টি ফ্রি বিকল্প আর ক্লায়েন্ট খোঁজার ১০টি GitHub টুল"
     ],
     metaTitle:"AI Tools in Everyday Use: From Everyone to Developers | Hadi Bhuiyan",
-    metaDesc:"23 everyday tools ordered from easiest to hardest, from everyone to developers, in six groups (everyday AI and productivity, code, domain and deploy, email and payments, backend and data, monitoring), each with its role, price and category hashtag. Total ~$20/month. Plus 10 free alternatives to paid tools (video, chatbot, study, image, coding, voice, design, presentation, math) and 10 open-source GitHub tools for finding clients.",
+    metaDesc:"23 everyday tools ordered from easiest to hardest, from everyone to developers, in six groups (everyday AI and productivity, code, domain and deploy, email and payments, backend and data, monitoring), each with its role, price and category hashtag. Total ~$20/month. Plus AI tools for 14 product manager tasks, 10 free alternatives to paid tools (video, chatbot, study, image, coding, voice, design, presentation, math) and 10 open-source GitHub tools for finding clients.",
     summary:"A tools-only list of 23 everyday tools, ordered from easiest to hardest (everyone first, developers last), in six groups: everyday AI and productivity, code, domain and deploy, email and payments, backend and data, and monitoring. Each box shows the tool, its role, its price (free, free plan, $20/mo, $12/yr or 2.9% per transaction) and a category hashtag. Total ~$20/month. A second section, \"no money? free alternatives\", lists 10 problem-to-solution boxes: Dreamina or Google Flow instead of Higgsfield/HeyGen, ChatGPT Free, Gemini and Microsoft Copilot instead of ChatGPT Plus, NotebookLM for papers, Leonardo AI instead of Midjourney, Google Antigravity instead of Claude Code, TTSMaker instead of ElevenLabs, Photopea instead of Photoshop, Adobe Express instead of Canva Pro, Gamma for slides and Gemini for maths and science problems. A third section lists 10 open-source GitHub tools for finding clients: Google Maps Scraper (local business leads), Huginn (web-monitoring agents), Firecrawl (websites to clean AI-ready data), Check If Email Exists (email verification), Remote Jobs (remote-friendly companies), Listmonk (self-hosted newsletters), Twenty (open-source CRM), OpenProspect (prospect finding), OpenOutreach (AI B2B lead finding) and Sales Outreach Automation (AI lead research and personalised messages), with a responsible-use note on site terms, data protection and spam.",
     body:`
 <style>
@@ -7444,6 +7542,31 @@ const BLOG_POSTS = [
 .st .st-intro{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--st-navy)}
 .st .st-warn{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--st-navy);background:var(--st-cream);border:2px dashed rgba(15,42,58,.35);border-radius:12px;padding:10px 12px}
 .st .st-save{margin:10px 0 0;display:inline-block;font-size:17px;font-weight:600;background:var(--st-yellow);border:2.5px solid var(--st-navy);border-radius:14px;padding:8px 14px;box-shadow:3px 3px 0 var(--st-navy)}
+.st .st-tree{position:relative;margin:0 0 26px;padding-left:34px}
+.st .st-tree::before{content:"";position:absolute;left:14px;top:34px;bottom:34px;border-left:3px solid var(--st-green);border-radius:3px}
+.st .st-root{position:relative;margin:0 0 22px -34px;display:inline-flex;align-items:center;gap:12px;background:var(--st-navy);color:#fff;border-radius:999px;padding:8px 20px 8px 8px;font-size:18px;font-weight:600;line-height:1.2;box-shadow:0 0 0 4px var(--st-gtint)}
+.st .st-root small{display:block;font-size:12.5px;font-weight:500;opacity:.8}
+.st .st-root-ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--st-yellow);color:var(--st-navy);border:3px solid var(--st-green);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.st .st-tree .st-group{position:relative;display:grid;grid-template-columns:minmax(170px,210px) 1fr;align-items:center;gap:12px 26px;margin:0 0 18px}
+.st .st-tree .st-group::before{content:"";position:absolute;left:-20px;top:50%;width:20px;border-top:3px solid var(--st-green)}
+.st .st-tree .st-gh{margin:0;justify-content:flex-start;background:#fff;border:2.5px solid var(--st-green);border-radius:999px;padding:6px 14px 6px 6px;font-size:15px;box-shadow:2px 2px 0 var(--st-navy)}
+.st .st-tree .st-gh::after{display:none}
+.st .st-tree .st-gh small{display:block}
+.st .st-tree .st-gn{flex-basis:26px;height:26px;font-size:12.5px;border-width:2px}
+.st .st-tree .st-grid{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.st .st-tree .st-grid::before{content:"";position:absolute;left:-26px;top:50%;width:26px;border-top:2px dashed var(--st-green)}
+.st .st-tree .st-card{width:104px;min-width:0;align-items:center;text-align:center;gap:4px;padding:10px 6px 8px;border-radius:16px;border-width:2px;box-shadow:2px 2px 0 var(--st-navy)}
+.st .st-tree .st-top{flex-direction:column;gap:6px}
+.st .st-tree .st-mono{flex-basis:auto;width:44px;height:44px;border-radius:12px;font-size:16px}
+.st .st-tree .st-name{font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.st .st-tree .st-role{font-size:11px;margin-top:2px}
+.st .st-tree .st-foot{justify-content:center;padding-top:2px}
+.st .st-tree .st-tags{display:none}
+.st .st-tree .st-price{font-size:11px;padding:0 7px;border-width:1.5px;white-space:normal;line-height:1.3}
+.st .st-tree .st-top>div{min-width:0;width:100%}
+@media (max-width:700px){.st .st-tree .st-group{grid-template-columns:1fr}.st .st-tree .st-group::before{top:20px}.st .st-tree .st-grid::before{display:none}.st .st-tree .st-card{width:calc(33.33% - 7px)}.st .st-tree .st-card{padding:10px 3px 8px}.st .st-tree .st-name{font-size:11.5px;overflow-wrap:normal;word-break:keep-all}.st .st-tree .st-role{font-size:10.5px}.st .st-tree .st-price{font-size:10px;white-space:nowrap;padding:0 5px}}
+.st .st-pm{margin-top:6px}
+.st .st-pm .st-card{padding-bottom:10px}
 @keyframes st-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes st-count{from{transform:translateY(0)}to{transform:translateY(-4em)}}
 @supports (animation-timeline:view()){
@@ -7455,6 +7578,8 @@ const BLOG_POSTS = [
 @media (prefers-reduced-motion:reduce){.st .st-card,.st .st-total,.st .st-strip{animation:none!important}.st .st-card{transition:none}}
 </style>
 <section class="st" aria-label="প্রতিদিনের কাজে AI টুল: আমজনতা থেকে ডেভেলপার">
+<div class="st-tree">
+<div class="st-root"><span class="st-root-ic" aria-hidden="true">AI</span><span>প্রতিদিনের AI টুল স্ট্যাক<small>সহজ থেকে কঠিন</small></span></div>
 <div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">1</span><span>Everyday AI & Productivity <small>সবার জন্য</small></span></h3>
 <ul class="st-grid"><li class="st-card" style="--i:0;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">CG</span><div><span class="st-name">ChatGPT</span><span class="st-role">AI assistant</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#AIAssistant</span></span></div></li>
 <li class="st-card" style="--i:1;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Ge</span><div><span class="st-name">Gemini</span><span class="st-role">AI assistant</span></div></div><div class="st-foot"><span class="st-price">free plan</span><span class="st-tags"><span class="st-tag">#AIAssistant</span></span></div></li>
@@ -7484,8 +7609,43 @@ const BLOG_POSTS = [
 <div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">6</span><span>Monitoring <small>ডেভেলপার</small></span></h3>
 <ul class="st-grid"><li class="st-card" style="--i:21;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ph</span><div><span class="st-name">PostHog</span><span class="st-role">analytics</span></div></div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#Analytics</span></span></div></li>
 <li class="st-card" style="--i:22;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Se</span><div><span class="st-name">Sentry</span><span class="st-role">error tracking</span></div></div><div class="st-foot"><span class="st-price">free</span><span class="st-tags"><span class="st-tag">#ErrorTracking</span></span></div></li></ul></div>
+</div>
 <div class="st-total"><div class="st-tl">Total</div><div class="st-big"><span aria-hidden="true">~$</span><span class="st-roll" aria-hidden="true"><span class="st-strip"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></span></span><span class="st-sr">~$20/month</span><small aria-hidden="true">/month</small></div></div>
-<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">7</span><span>টাকা নেই? ফ্রি বিকল্প</span></h3>
+<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">7</span><span>প্রোডাক্ট ম্যানেজারের টুল</span></h3>
+<div class="st-tree st-pm">
+<div class="st-root"><span class="st-root-ic" aria-hidden="true">PM</span><span>Product Manager-দের AI টুল<small>১৪টি কাজ, প্রতিটির জন্য টুল</small></span></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">1</span><span>Market Research <small>বাজার ও প্রতিযোগী খোঁজা</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:101;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Px</span><div><span class="st-name">Perplexity</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">2</span><span>PRD Writing <small>প্রোডাক্ট রিকোয়ারমেন্ট লেখা</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:102;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">CP</span><div><span class="st-name">ChatPRD</span></div></div></li><li class="st-card" style="--i:103;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">No</span><div><span class="st-name">Notion</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">3</span><span>Smart Scheduling <small>ক্যালেন্ডার নিজে সাজায়</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:104;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Mo</span><div><span class="st-name">Motion</span></div></div></li><li class="st-card" style="--i:105;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Rc</span><div><span class="st-name">Reclaim.ai</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">4</span><span>Task Management <small>কাজ ভাগ ও ট্র্যাক</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:106;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">CU</span><div><span class="st-name">ClickUp</span></div></div></li><li class="st-card" style="--i:107;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">As</span><div><span class="st-name">Asana</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">5</span><span>Project Tracking <small>প্রজেক্টের অগ্রগতি</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:108;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Mn</span><div><span class="st-name">monday.com</span></div></div></li><li class="st-card" style="--i:109;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">No</span><div><span class="st-name">Notion</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">6</span><span>Risk &amp; Delay Detection <small>দেরি আগেই ধরা</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:110;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Wr</span><div><span class="st-name">Wrike</span></div></div></li><li class="st-card" style="--i:111;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Fc</span><div><span class="st-name">Forecast</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">7</span><span>Meeting Notes <small>মিটিংয়ের নোট ও সারাংশ</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:112;--g:#e0f2ef"><div class="st-top"><span class="st-mono" aria-hidden="true">Ot</span><div><span class="st-name">Otter.ai</span></div></div></li><li class="st-card" style="--i:113;--g:#e0f2ef"><div class="st-top"><span class="st-mono" aria-hidden="true">Ff</span><div><span class="st-name">Fireflies.ai</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">8</span><span>Team Communication <small>টিমের যোগাযোগ</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:114;--g:#ffe3c2"><div class="st-top"><span class="st-mono" aria-hidden="true">Sl</span><div><span class="st-name">Slack (AI সহ)</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">9</span><span>Presentations <small>স্লাইড বানানো</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:115;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">Ga</span><div><span class="st-name">Gamma</span></div></div></li><li class="st-card" style="--i:116;--g:#d8f0e2"><div class="st-top"><span class="st-mono" aria-hidden="true">Ba</span><div><span class="st-name">Beautiful.ai</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">10</span><span>Documentation <small>ডকুমেন্টেশন</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:117;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">No</span><div><span class="st-name">Notion</span></div></div></li><li class="st-card" style="--i:118;--g:#fff1c7"><div class="st-top"><span class="st-mono" aria-hidden="true">Cn</span><div><span class="st-name">Confluence</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">11</span><span>User Feedback <small>ইউজারের মতামত বিশ্লেষণ</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:119;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">TS</span><div><span class="st-name">TheySaid</span></div></div></li><li class="st-card" style="--i:120;--g:#fde4e1"><div class="st-top"><span class="st-mono" aria-hidden="true">Dt</span><div><span class="st-name">Dovetail</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">12</span><span>Prototyping <small>প্রোটোটাইপ বানানো</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:121;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Lv</span><div><span class="st-name">Lovable</span></div></div></li><li class="st-card" style="--i:122;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">Cu</span><div><span class="st-name">Cursor</span></div></div></li><li class="st-card" style="--i:123;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">DD</span><div><span class="st-name">Devin Desktop</span><span class="st-role">আগে Windsurf</span></div></div></li><li class="st-card" style="--i:124;--g:#dcebf7"><div class="st-top"><span class="st-mono" aria-hidden="true">v0</span><div><span class="st-name">v0.app</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">13</span><span>Writing Assistant <small>লেখায় সাহায্য</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:125;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Gr</span><div><span class="st-name">Grammarly</span></div></div></li><li class="st-card" style="--i:126;--g:#e9e4f7"><div class="st-top"><span class="st-mono" aria-hidden="true">Ja</span><div><span class="st-name">Jasper</span></div></div></li></ul></div>
+<div class="st-group"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">14</span><span>Resource Planning <small>লোকবল পরিকল্পনা</small></span></h3>
+<ul class="st-grid"><li class="st-card" style="--i:127;--g:#e0f2ef"><div class="st-top"><span class="st-mono" aria-hidden="true">RG</span><div><span class="st-name">ResourceGuru</span></div></div></li><li class="st-card" style="--i:128;--g:#e0f2ef"><div class="st-top"><span class="st-mono" aria-hidden="true">Fl</span><div><span class="st-name">Float</span></div></div></li></ul></div>
+</div>
+<p class="st-note">মূল ছবির তালিকা থেকে দুটি বদল: Tome-এর প্রেজেন্টেশন অ্যাপ ৩০ এপ্রিল ২০২৫-এ বন্ধ হয়ে গেছে, তাই বাদ দেওয়া হয়েছে। Windsurf ২ জুন ২০২৬ থেকে Devin Desktop নামে চলছে, আর v0.dev এখন v0.app। দাম সময়ের সঙ্গে বদলায়, তাই এই অংশে দাম দেওয়া হয়নি।</p>
+</div>
+<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">8</span><span>টাকা নেই? ফ্রি বিকল্প</span></h3>
 <ul class="st-grid st-fgrid"><li class="st-card st-fx" style="--i:23;--g:#e0f2ef"><p class="st-prob"><span class="st-pn" aria-hidden="true">1</span><span>Higgsfield বা HeyGen এর টাকা নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Dr</span><div><span class="st-sol">Solution:</span> <span class="st-name">Dreamina</span><span class="st-role">(প্রতিদিন ফ্রি ক্রেডিট, ভিডিও বানানো যায়)</span></div></div><p class="st-alt">আরেকটা অপশন Google Flow (প্রতিদিন ফ্রি ক্রেডিট)</p><div class="st-foot"><span class="st-links"><a href="https://dreamina.capcut.com" target="_blank" rel="noopener">dreamina.capcut.com ↗</a><a href="https://labs.google/flow" target="_blank" rel="noopener">labs.google/flow ↗</a></span><span class="st-tags"><span class="st-tag">#Video</span></span></div></li>
 <li class="st-card st-fx" style="--i:24;--g:#ffe3c2"><p class="st-prob"><span class="st-pn" aria-hidden="true">2</span><span>ChatGPT Plus কেনা সম্ভব না</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">CG</span><div><span class="st-sol">Solution:</span> <span class="st-name">ChatGPT Free, Gemini আর Microsoft Copilot</span></div></div><p class="st-alt">প্রতিদিনকার কাজের জন্যে এই তিনটাই যথেষ্ট</p><div class="st-foot"><span class="st-links"><a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com ↗</a><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Chatbot</span></span></div></li>
 <li class="st-card st-fx" style="--i:25;--g:#dcebf7"><p class="st-prob"><span class="st-pn" aria-hidden="true">3</span><span>Assignment বা Research Paper পড়ার সময় নেই</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">NL</span><div><span class="st-sol">Solution:</span> <span class="st-name">NotebookLM</span><span class="st-role">PDF আপলোড দিন, Podcast এর মতো করে বুঝিয়ে দিবে</span></div></div><div class="st-foot"><span class="st-links"><a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Study</span></span></div></li>
@@ -7498,7 +7658,7 @@ const BLOG_POSTS = [
 <li class="st-card st-fx" style="--i:32;--g:#dcebf7"><p class="st-prob"><span class="st-pn" aria-hidden="true">10</span><span>Math আর Science এর কঠিন প্রশ্নের Solution Paid</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Ge</span><div><span class="st-sol">Solution:</span> <span class="st-name">Gemini</span><span class="st-role">প্রশ্নের ছবি আপলোড দিন, Step by Step সমাধান পাবেন</span></div></div><div class="st-foot"><span class="st-links"><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com ↗</a></span><span class="st-tags"><span class="st-tag">#Math</span></span></div></li></ul>
 <p class="st-note">ফ্রি সুবিধা ও ক্রেডিট সময়ের সঙ্গে বদলায়; ব্যবহারের আগে সাইটে দেখে নিন।</p>
 </div>
-<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">8</span><span>ক্লায়েন্ট খোঁজার ১০টি ফ্রি GitHub টুল</span></h3>
+<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">9</span><span>ক্লায়েন্ট খোঁজার ১০টি ফ্রি GitHub টুল</span></h3>
 <p class="st-intro">ফ্রিল্যান্সার, এজেন্সি বা ছোট কোম্পানি, সবার জন্যই ক্লায়েন্ট খোঁজা বড় কাজ। নিচের ১০টি ওপেন সোর্স টুল এই কাজের আলাদা আলাদা ধাপ সহজ করে: লিড খোঁজা, তথ্য বের করা, যাচাই, যোগাযোগ আর হিসাব রাখা।</p>
 <ul class="st-grid st-fgrid"><li class="st-card st-fx" style="--i:33;--g:#d8f0e2"><p class="st-prob"><span class="st-pn" aria-hidden="true">1</span><span>এলাকার ব্যবসার লিড দরকার</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">GM</span><div><span class="st-sol">Tool:</span> <span class="st-name">Google Maps Scraper</span><span class="st-role">Google Maps থেকে ব্যবসার তালিকা: নাম, ওয়েবসাইট, রেটিং আর রিভিউ, CSV বা JSON ফাইলে</span></div></div><div class="st-foot"><span class="st-links"><a href="https://github.com/gosom/google-maps-scraper" target="_blank" rel="noopener">github.com/gosom/google-maps-scraper ↗</a></span><span class="st-tags"><span class="st-price">MIT</span><span class="st-tag">#LeadGen</span></span></div></li>
 <li class="st-card st-fx" style="--i:34;--g:#e9e4f7"><p class="st-prob"><span class="st-pn" aria-hidden="true">2</span><span>সম্ভাব্য ক্লায়েন্টের খবর হাতছাড়া হয়</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Hu</span><div><span class="st-sol">Tool:</span> <span class="st-name">Huginn</span><span class="st-role">নিজের এজেন্ট বানান; নতুন টেন্ডার, জব পোস্ট বা কোম্পানির খবর এলেই জানিয়ে দেবে</span></div></div><div class="st-foot"><span class="st-links"><a href="https://github.com/huginn/huginn" target="_blank" rel="noopener">github.com/huginn/huginn ↗</a></span><span class="st-tags"><span class="st-price">MIT</span><span class="st-tag">#Monitoring</span></span></div></li>
@@ -7513,6 +7673,11 @@ const BLOG_POSTS = [
 <p class="st-warn"><strong>দায়িত্ব নিয়ে ব্যবহার করুন:</strong> স্ক্র্যাপিং আর ইমেল যাচাইয়ের টুল ব্যবহারের আগে সংশ্লিষ্ট ওয়েবসাইটের শর্তাবলি পড়ে নিন, বাংলাদেশের তথ্য সুরক্ষা নিয়ম ও GDPR-এর মতো নীতি মেনে চলুন। অনুমতি ছাড়া গণহারে ইমেল (স্প্যাম) পাঠাবেন না।</p>
 <p class="st-note">লাইসেন্স ও বিবরণ প্রতিটি GitHub রিপো থেকে নেওয়া, ২০ ডিসেম্বর ২০২৬ যাচাই করা। অনুপ্রেরণা: ক্লায়েন্ট খোঁজার ফ্রি GitHub টুল নিয়ে সোশ্যাল মিডিয়ার একটি পোস্ট।</p>
 <p class="st-save">পোস্টটা টাইমলাইনে সেভ করে রাখুন। কাজে লাগবে</p></div>
+<div class="st-group st-free"><h3 class="st-gh"><span class="st-gn" aria-hidden="true">9</span><span>নতুন যোগ: কথা-বলা AI Avatar <small>ডেভেলপার</small></span></h3>
+<ul class="st-grid st-fgrid"><li class="st-card st-fx" style="--i:43;--g:#e9e4f7"><p class="st-prob"><span class="st-pn" aria-hidden="true">1</span><span>ছবি থেকে real-time কথা-বলা avatar বানানো দরকার</span></p><div class="st-top"><span class="st-mono" aria-hidden="true">Av</span><div><span class="st-sol">Tool:</span> <span class="st-name">AvatarAI</span></div></div><p>মুখের ছবি আপলোড, ছোট অডিও থেকে voice clone, তারপর lip-sync ভিডিওসহ কথোপকথন। Open source (MIT), নিজের কম্পিউটার বা AWS-এ চালানো যায়।</p><p><a href="https://github.com/PunithVT/ai-avatar-system" target="_blank" rel="noopener">GitHub রিপো →</a></p><div class="st-foot"><span class="st-price">free, GPU খরচ আলাদা</span><span class="st-tags"><span class="st-tag">#AIAvatar</span><span class="st-tag">#VoiceClone</span></span></div></li></ul>
+<p class="st-warn"><strong>দায়িত্ব নিয়ে ব্যবহার করুন:</strong> কারও ছবি বা কণ্ঠ তাঁর স্পষ্ট অনুমতি ছাড়া ব্যবহার করা উচিত নয়।</p>
+<p class="st-note">Real-time চালাতে শক্তিশালী GPU লাগে (রিপোর হিসাবে 16–24 GB VRAM); cloud LLM ব্যবহার করলে API খরচ আলাদা। বাংলা ভাষার মান যাচাই করা হয়নি, টুলটিও এখানে পরীক্ষা করা হয়নি। তথ্য GitHub রিপো থেকে নেওয়া।</p>
+</div>
 </section>
 `,
     related:[
@@ -8004,11 +8169,12 @@ agents-repository/
     ]
   }
 ];
-// Posts with pinLast:true always sit at the end of the Thoughts list, whatever their date.
-BLOG_POSTS.sort((a,b)=>(a.pinLast?1:0)-(b.pinLast?1:0));
+// Posts with pinLast always sit at the end of the Thoughts list; a higher value sits lower.
+BLOG_POSTS.sort((a,b)=>(+a.pinLast||0)-(+b.pinLast||0));
 
 // Topic filter for the Thoughts page: broad topics built from each post's tags.
 const THOUGHT_TOPICS = [
+  {key:'vat',      label:'#VATCompliance', tags:['VAT Compliance']},
   {key:'cyber',    label:'#CyberSecurity', tags:['Cyber Security','Post-Quantum Cryptography','Passkey','Gmail','Google Account']},
   {key:'agents',   label:'#AIAgents',      tags:['AI Agents','AI Skills','Institutional AI','RAG','Tools','Developer Tools','Free Tools']},
   {key:'training', label:'#AITraining',    tags:['AI Training','Learning and Development','Education','Memory Management']},
@@ -8029,14 +8195,15 @@ function filterThoughts(key){
   const c = document.getElementById('blog-topic-count'); if(c) c.textContent = n + (n === 1 ? ' post' : ' posts');
 }
 function pageBlog(){
-  const topicCount = k => BLOG_POSTS.filter(b=>thoughtTopics(b).includes(k)).length;
+  const listed = BLOG_POSTS.filter(b=>!b.resourceOnly && !b.eventOnly);
+  const topicCount = k => listed.filter(b=>thoughtTopics(b).includes(k)).length;
   const topicBar = `
     <div class="blog-topics" role="toolbar" aria-label="Filter by topic">
-      <button type="button" class="blog-topic active" data-topic="all" aria-pressed="true" onclick="filterThoughts('all')">All <span>${BLOG_POSTS.length}</span></button>
+      <button type="button" class="blog-topic active" data-topic="all" aria-pressed="true" onclick="filterThoughts('all')">All <span>${listed.length}</span></button>
       ${THOUGHT_TOPICS.filter(t=>topicCount(t.key)).map(t=>`<button type="button" class="blog-topic" data-topic="${t.key}" aria-pressed="false" onclick="filterThoughts('${t.key}')">${t.label} <span>${topicCount(t.key)}</span></button>`).join('')}
-      <span id="blog-topic-count" class="blog-topic-count" aria-live="polite">${BLOG_POSTS.length} posts</span>
+      <span id="blog-topic-count" class="blog-topic-count" aria-live="polite">${listed.length} posts</span>
     </div>`;
-  const cards = BLOG_POSTS.map((b,i)=>`
+  const cards = listed.map((b,i)=>`
     <button type="button" class="blog-card bc-c${i%4}" data-topics="${thoughtTopics(b).join(' ')}" onclick="showPage('${b.id}')">
       <div class="blog-card-meta">${b.date} · ${b.lang === 'bn' ? 'বাংলা' : 'English'}</div>
       <div class="blog-card-title" lang="${b.lang}">${b.title}</div>
@@ -8122,13 +8289,14 @@ function shareBarHTML(b){
 }
 
 function pageBlogPost(b){
+  const home = b.resourceOnly ? {id:'resources',name:'Resources'} : b.eventOnly ? {id:'events',name:'Events and News'} : {id:'thoughts',name:'Thoughts'};
   const related = (b.related||[]).map(r=> r.href
     ? `<a href="${r.href}" target="_blank" rel="noopener" class="cons-doc-link">${r.label}</a>`
     : `<button type="button" class="cons-doc-link" style="border:none;font-family:var(--sans)" onclick="showPage('${r.page}')">${r.label}</button>`).join('');
   return `
     <div class="blog-crumb" role="navigation" aria-label="Breadcrumb">
       <a href="/" onclick="showPage('about');return false">Home</a><span class="sep">/</span>
-      <a href="/thoughts" onclick="showPage('thoughts');return false">Thoughts</a><span class="sep">/</span>
+      <a href="/${home.id}" onclick="showPage('${home.id}');return false">${home.name}</a><span class="sep">/</span>
       <span class="cur" lang="${b.lang}" aria-current="page">${b.title}</span>
     </div>
     <article class="blog-article" lang="${b.lang}">
@@ -8151,7 +8319,7 @@ function pageBlogPost(b){
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px">${related}</div>
       </div>
     </article>
-    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('thoughts')">← All thoughts</button>`;
+    <button type="button" class="blog-back" style="margin-top:28px" onclick="showPage('${home.id}')">← All ${home.name.toLowerCase()}</button>`;
 }
 
 function pageAI4SG(){
@@ -8440,10 +8608,13 @@ function pagePath(id){
 function pageFromPath(path){
   const parts = String(path||'').toLowerCase().split('/').filter(Boolean);
   if(!parts.length) return 'about';
-  // The EDGE training post moved into the Government Officials AIPA page (23 Dec 2026).
+  // The EDGE training post moved into the World Bank EDGE AIPA page (23 Dec 2026).
   if(parts[0] === 'thoughts' && parts[1] === 'edge-government-ai-training') return 'gov-aipa';
   if(parts[0] === 'ai-interview') return 'aipa-survey';
   if(parts[0] === 'blog-edge-government-ai-training') return 'gov-aipa';
+  // The VAT Mushak 6.3 post was removed (27 Dec 2026); old links go to Thoughts.
+  if(parts[0] === 'thoughts' && parts[1] === 'vat-mushak-63-signature') return 'thoughts';
+  if(parts[0] === 'blog-vat-mushak-63-signature') return 'thoughts';
   if(parts[0] === 'thoughts' && parts[1]) return 'blog-' + parts[1];
   return parts.join('');
 }
@@ -8456,7 +8627,7 @@ const PAGE_META = {
   'aipa-session-plan':{t:"AIPA Session Plan — BuildNation | Hadi Bhuiyan", d:"The AIPA Curriculum — 12 sessions in three 4-session tiers: AI for Work, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness)."},
   'management-aisa':{t:"AI Strategy Accelerator (AISA) — BuildNation | Hadi Bhuiyan",d:"AISA is a leadership-level consulting engagement for CxOs, HoDs and senior management that ends in a draft AI transformation strategy and action plan leadership can own."},
   programs:{t:"AI Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"BuildNation's AI Accelerator suite: AISA, AIPA and AITA. 350+ executives trained across 9 organizations."},
-  'ai-inference':{t:"Enterprise AI & CoWork Consultation — FutureMind AI Group",d:"A two-day Enterprise AI & CoWork Implementation Stack consultation: inference infrastructure, RAG, workflow sandboxing, no-code launcher and a scope-cost-roadmap document."},
+  'ai-inference':{t:"AI Inference Consultancy — Enterprise AI & CoWork | Hadi Bhuiyan",d:"Enterprise AI & CoWork consultancy for regulated organisations: AI inference infrastructure, RAG, workflow sandboxing, no-code launcher, legacy integration and governance, delivered as a scope, cost and roadmap document."},
   easyflow:{t:"EasyFlow — AI-Guided Presentation, Training & Assessment | FutureMind AI",d:"EasyFlow turns scattered slides, docs, videos, quizzes and submissions into one synchronized flow with a 1:1 AI-Agent — self-paced courses, live training and AI assessment at scale. The full FutureMind pitch, slide by slide."},
   events:{t:"Events and News — Hadi Bhuiyan",d:"Events, milestones and news — key appearances, program launches, awards, social initiatives and press coverage, from Microsoft panels to the AI-PA corporate cohorts."},
   'consulting-research':{t:"Consulting & Research — Hadi Bhuiyan",d:"Advisory engagements across digital banking (UCB), Tier-IV data-center feasibility, enterprise AI strategy & roadmapping (Dhaka Bank, Beximco Pharma, Synovia Pharma, Nuvista Pharma, Polar), plus IEEE publications and national policy contributions (Blockchain, SME digitization, consumer protection)."},
@@ -8479,7 +8650,7 @@ PAGE_META['product-jachai'] = {t:"Jachai — Product Authentication | Hadi Bhuiy
 PAGE_META['product-swaccho'] = {t:"Swaccho — Relief Distribution Tracking | Hadi Bhuiyan",d:"Swaccho: nationwide food and relief distribution tracking, Retail Digital Innovation Award 2021."};
 PAGE_META.profile = {t:"Profile — AI Transformation Proposal 2026 | Hadi Bhuiyan",d:"Hadi Bhuiyan's AI Transformation Proposal 2026: 350+ senior managers trained across 16 AIPA cohorts, an 8-quarter roadmap, 20+ years in telco and SaaS, advisory work, products, research and CV."};
 PAGE_META['aipa-survey'] = {t:"AIPA Survey (Fakir Fashions Limited) | Hadi Bhuiyan",d:"A short voice survey with an AI avatar before the AIPA programme, with a Google Form as an alternative."};
-PAGE_META['gov-aipa'] = {t:"Government Officials · World Bank–EDGE AI Proficiency Accelerator — LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) for government officials under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
+PAGE_META['gov-aipa'] = {t:"World Bank EDGE AIPA — AI Proficiency Accelerator for LGED, NBR, DGHS, Prime Minister's Office, EDGE Journalists | Hadi Bhuiyan",d:"AI Proficiency Accelerator (AIPA) under the World Bank–supported EDGE Project: EDGE snapshot (shares by profession and department), the AI as a Colleague curriculum, then LGED engineers, National Board of Revenue, Directorate General of Health Services, Prime Minister's Office and environment journalists."};
 PAGE_META['lged-ai-accelerator'] = {t:"LGED Government Engineers AI Accelerator — AIPA | Hadi Bhuiyan",d:"৬ ঘণ্টার AI কারিকুলাম: EDGE মনোনীত LGED প্রকৌশলী ও প্রকল্প ব্যবস্থাপকদের জন্য AI Proficiency Accelerator (AIPA), ডিসেম্বর ২০২৬। ২ দিনে ৬টি সেশন, ক্যাপস্টোন AI Workflow।"};
 PAGE_META.resources = {t:"Resources — Hadi Bhuiyan",d:"Concept notes and curated free courses: Mind Sequence (mindful sequencing for learning), Python for Beginners and Azure Zero to Hero."};
 PAGE_META['muktopaath-demand-radar'] = {t:"Muktopaath Demand Radar — Consulting | Hadi Bhuiyan",d:"Muktopaath Demand Radar: a live demand-radar app from Hadi Bhuiyan's consulting work."};
@@ -8552,8 +8723,8 @@ function showPage(id, updateHistory = true){
   syncNavHeight();
   const activeTab = document.querySelector('.subtabs .subtab.active');
   if(activeTab) activeTab.parentElement.scrollLeft = activeTab.offsetLeft - (activeTab.parentElement.clientWidth - activeTab.offsetWidth) / 2;
-  // presentation-deck mode: AI Inference renders as full-screen, snapping panels
-  const deck = (id === 'ai-inference' || id === 'easyflow');
+  // presentation-deck mode: EasyFlow renders as full-screen, snapping panels
+  const deck = (id === 'easyflow');
   document.body.classList.toggle('deck-mode', deck);
   if(deck) wrapDeckSlides('pg-' + id);
   // update nav
@@ -8833,8 +9004,10 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 .hm-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end;margin-top:clamp(24px,4vw,48px);padding:clamp(28px,4vw,56px)}
 .hm-name{font:700 clamp(46px,7vw,92px)/1 var(--sans);letter-spacing:-.02em;margin:0 0 14px;color:var(--n)}
 .hm-tagline{font-size:clamp(17px,1.6vw,21px);line-height:1.45;color:var(--n);margin:0 0 22px;max-width:46ch}
-.hm-links{display:flex;flex-wrap:wrap;gap:8px}
-.hm-links a{background:#fff;border:2px solid var(--n);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--sans);color:var(--n);text-decoration:none;white-space:nowrap}
+.hm-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hm-links a{display:flex;flex-direction:column;gap:6px;background:#fff;border:2.5px solid var(--n);border-radius:16px;padding:12px 18px;font:700 20px/1.2 var(--sans);color:var(--n);text-decoration:none;white-space:nowrap}
+.hm-links a small{font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.hm-links a:hover small{opacity:1}
 .hm-links a:hover{background:var(--n);color:#fff}
 .hm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hm-stats div{background:#fff;border:2px solid var(--n);border-radius:20px;padding:14px 16px}
@@ -8874,7 +9047,7 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 @media(max-width:560px){
   .hm-edu{grid-column:auto}
   .hm-box{border-radius:22px}
-  .hm-links a{white-space:normal}
+  .hm-links a{white-space:nowrap;font-size:17px;padding:10px 14px}
 }
 </style>
 <a id="wa-chat-bar" href="https://api.whatsapp.com/send/?phone=8801833180420&text=Hello+Hadi&type=phone_number&app_absent=0" target="_blank" rel="noopener">
