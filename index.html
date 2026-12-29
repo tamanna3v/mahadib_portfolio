@@ -62,7 +62,7 @@
       "name": "AI Proficiency Accelerator (AIPA)",
       "url": "https://mahadib.futuremind.ltd/aipa",
       "provider": {"@type": "Organization", "name": "BuildNation Limited", "url": "https://buildnation.com.bd"},
-      "description": "A 12-session corporate AI training program in three 4-session tiers, building hands-on capability from AI foundations to agentic automation. 350+ senior executives trained across 9 organizations with up to 40% productivity gains.",
+      "description": "A corporate AI training program of 4, 8 or 12 sessions in three 4-session tiers, building hands-on capability from AI foundations to agentic automation. 350+ senior executives trained across 9 organizations with up to 40% productivity gains.",
       "areaServed": "Bangladesh",
       "serviceType": "Corporate AI Training"
     },
@@ -77,7 +77,7 @@
         {
           "@type": "Question",
           "name": "What is the AI Proficiency Accelerator (AIPA)?",
-          "acceptedAnswer": {"@type": "Answer", "text": "AIPA is a 12-session corporate AI training program in three 4-session tiers by BuildNation that builds hands-on AI capability from foundations to agentic automation. It has trained 350+ senior executives across 9 corporate organizations in Bangladesh — including Ispahani, Beximco Pharma, Synovia Pharma, Nuvista Pharma and Japan Solar — with participants achieving up to 40% productivity gains."}
+          "acceptedAnswer": {"@type": "Answer", "text": "AIPA is a corporate AI training program of 4, 8 or 12 sessions in three 4-session tiers by BuildNation that builds hands-on AI capability from foundations to agentic automation. It has trained 350+ senior executives across 9 corporate organizations in Bangladesh — including Ispahani, Beximco Pharma, Synovia Pharma, Nuvista Pharma and Japan Solar — with participants achieving up to 40% productivity gains."}
         },
         {
           "@type": "Question",
@@ -2755,6 +2755,8 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ao-duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .ao-box{display:flex;flex-direction:column;gap:16px;background:rgba(255,255,255,.6);border:2.5px dashed #0f2a3a;border-radius:28px;padding:18px}
 .ao-box-aisa .ao-card{flex:1}
+.ao-box-aipa{background:#fff2c9}
+.ao-box-aisa{background:#e1edfb}
 .ao .ao-head h2{font-size:clamp(20px,1.9vw,26px)!important;line-height:1.2!important;margin:0!important;max-width:none!important}
 .ao .ao-card h3{font-size:20px!important;line-height:1.3!important;margin:0!important;max-width:none!important}
 .ao-lilac{background:#e9e1f7}
@@ -2783,6 +2785,16 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ao-strip .ao-pill-dark{margin-right:10px}
 .ao-strip b{color:#0f2a3a}
 .ao-links{display:flex;gap:18px;flex-wrap:wrap}
+.ao-aibs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;background:#fff;border:2.5px solid #0f2a3a;border-radius:24px;padding:18px 20px;font-family:var(--sans);color:#2b4250}
+.ao-aibs-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ao-aibs-main p{margin:0;font-size:15px;line-height:1.6}
+.ao-aibs-main p b{color:#0f2a3a}
+.ao-aibs-topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ao-aibs-topics li{background:#d8f1e3;border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;color:#0f2a3a}
+.ao-aibs-facts{margin:0;display:grid;gap:8px;align-content:start;background:#f9c74f;border:2px solid #0f2a3a;border-radius:18px;padding:14px 16px;transform:rotate(.6deg)}
+.ao-aibs-facts dt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3a3000}
+.ao-aibs-facts dd{margin:1px 0 0;font-size:15px;font-weight:700;color:#0f2a3a;line-height:1.35}
+@media (max-width:800px){.ao-aibs{grid-template-columns:1fr}.ao-aibs-facts{transform:none}}
 @media (max-width:900px){.ao-grid{grid-template-columns:1fr}.ao-card,.ao-card:nth-child(3){transform:none}}
 /* AIPA Survey tab */
 #pg-aipa-survey .iv-title{font-size:clamp(34px,4.4vw,56px)!important;margin-bottom:20px;font-family:"Hind Siliguri",var(--sans)!important}
@@ -2835,8 +2847,9 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .subtabs .subtab.subtab-hl{background:#f9c74f!important;color:#0f2a3a!important;border:1.5px solid #0f2a3a!important}
 .subtabs .subtab.subtab-hl.active{background:#f2a600!important}
 /* AIPA clients by programme */
-.apc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-@media(max-width:860px){.apc-grid{grid-template-columns:minmax(0,1fr)}}
+.apc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:1100px){.apc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.apc-grid{grid-template-columns:minmax(0,1fr)}}
 .apc-col{background:#fff;border:2px solid #0f2a3a;border-radius:20px;padding:16px 18px}
 .apc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px dashed rgba(15,42,58,.25)}
 .apc-head b{font-family:var(--sans);font-size:20px;font-weight:700;color:#0f2a3a}
@@ -3165,6 +3178,15 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 @media(max-width:640px),(prefers-reduced-motion:reduce){
   .bnx [style*="display:grid"] > [style*="border:1px solid rgba(28,32,43,.12)"],.aipa-step{transform:none!important}
 }
+/* /aipa: tighter spacing so the page needs less scrolling (29 Dec 2026) */
+#pg-aipa .bnx section[style*="padding:clamp(56px,8vw,86px)"]{padding:clamp(24px,3vw,38px) 0!important}
+#pg-aipa .bnx section[style*="background:var(--green-tint)"]{margin:14px auto!important}
+#pg-aipa [style*="margin:0 auto clamp(30px,4vw,38px)"],#pg-aipa [style*="margin:0 auto clamp(26px,3vw,32px)"],#pg-aipa [style*="margin:0 auto clamp(24px,3vw,32px)"]{margin-bottom:16px!important}
+#pg-aipa [style*="padding:clamp(48px,6vw,72px) 0 clamp(34px,4vw,44px)"]{padding:clamp(24px,3vw,36px) 0 clamp(16px,2vw,24px)!important}
+#pg-aipa .ao{padding:clamp(14px,2vw,24px) 0}
+#pg-aipa .fac{padding:clamp(32px,4vw,52px) 0}
+#pg-aipa .fac-grid{margin-top:clamp(20px,2.4vw,28px)}
+#pg-aipa .bnx h2[style*="margin:18px auto 0"],#pg-aipa .bnx p[style*="margin:18px auto 0"]{margin-top:10px!important}
 .rs-blog-grid{grid-template-columns:minmax(0,1fr)!important}
 .rs-blog-card{text-align:left;cursor:pointer;font:inherit;background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;width:100%}
 .rs-blog-card .research-title{font-family:"Hind Siliguri",var(--sans)!important;font-size:clamp(22px,2.4vw,30px)!important}
@@ -4400,7 +4422,7 @@ function pageProducts(){
   // Programs (29 Dec 2026): AIPA is the key programme (yellow), then AISA (sky), then the others.
   // Call For Nation / Swaccho moved to Social Good.
   const programs = [
-    {n:"01",title:"AI Proficiency Accelerator (AIPA)",cap:"Key programme · Workforce",desc:"AIPA is a project-based AI augmentation journey for employees: 12 sessions in 3 tiers, AI for Work, AI Proficiency and Enterprise AIPA.",cta:"Explore AIPA →",page:"aipa",tone:"yellow"},
+    {n:"01",title:"AI Proficiency Accelerator (AIPA)",cap:"Key programme · Workforce",desc:"AIPA is a project-based AI augmentation journey for employees: 4, 8 or 12 sessions in 3 tiers, AI Foundations, AI Proficiency and Enterprise AIPA.",cta:"Explore AIPA →",page:"aipa",tone:"yellow"},
     {n:"02",title:"AI Strategy Accelerator (AISA)",cap:"Leadership",desc:"For CxOs, heads of department and senior management. Ends in a draft AI transformation strategy and action plan that leadership can own.",cta:"Explore AISA →",page:"management-aisa",tone:"sky"},
     {n:"03",title:"Nationwide Blended Education",cap:"Pilot with the ICT Ministry",desc:"Nationwide blended-education piloting with the ICT Ministry: technology roadmap and vendor selection.",cta:"",page:""},
     {n:"04",title:"AI For Teachers",cap:"Social Good · FutureMind AI",desc:"Pro bono programme that scales teacher skilling with EasyFlow: Live Flow scales the learning experience, Course Flow makes the skill persistent.",cta:"Explore the programme →",page:"social-good"}
@@ -4899,6 +4921,13 @@ function aiaccClients(mint){
 // Logos (assets/logos/clients) come from the AIPA brochure, Drive brand files or the organisation's own site; no logo = name only.
 const APC_LOGO = "assets/logos/clients/";
 const AIPA_CLIENT_GROUPS = [
+  {prog:"AIPA", full:"AI Proficiency Accelerator · 4 to 12 sessions (4, 8 or 12)", items:[
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
+    {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
+    {n:"Japan Solartech",logo:"japan-solartech.png"},
+    {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
+    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
+    {n:"ICMAB",logo:"icmab.png"}]},
   {prog:"AISA", full:"AI Strategy Accelerator", items:[
     {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
@@ -4906,21 +4935,13 @@ const AIPA_CLIENT_GROUPS = [
     {n:"Rahimafrooz",logo:"rahimafrooz.png"},
     {n:"Ispahani Group",logo:"ispahani.png"},
     {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
-  {prog:"AIPA", full:"AI Proficiency Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
-    {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
-    {n:"Japan Solartech",logo:"japan-solartech.png"},
-    {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
-    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
-    {n:"ICMAB",logo:"icmab.png"}]},
-  {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:[
-    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
+  {prog:"AI for Work", full:"Single session", items:[
     {n:"Grameen Danone",logo:"grameen-danone.png"},
     {n:"Rethinking Leadership 5 (Banking)"},
     {n:"Rethinking Leadership 6 (Insurance)"},
     {n:"Nitol Niloy",logo:"nitol-niloy.png"},
     {n:"BSRM",logo:"bsrm.png"}]},
-  {prog:"EDGE · Government", full:"World Bank–supported EDGE Project, ICT Division", logo:"edge.png", wide:true, items:[
+  {prog:"EDGE · Government", full:"World Bank–supported EDGE Project, ICT Division", logo:"edge.png", items:[
     {n:"Prime Minister's Office",logo:"prime-ministers-office.png"},
     {n:"Local Government Engineering Department (LGED)"},
     {n:"National Board of Revenue",logo:"nbr.png"},
@@ -4978,7 +4999,7 @@ function aiaccDirector(mint){
 
 // AIPA tab (23 Dec 2026): AIPA as three 4-session tiers side by side, plus the one-day AIBS as an entry point.
 const AIPA_TIERS = [
-  {tone:"mint",tag:"TIER 1",range:"Sessions 1–4",title:"AI for Work",sub:"Very basic, for a general audience: AI used safely and well in everyday work.",
+  {tone:"mint",tag:"TIER 1",range:"Sessions 1–4",title:"AI Foundations",sub:"Very basic, for a general audience: AI used safely and well in everyday work.",
    sessions:[["AI basics, used safely","AI as a new junior colleague; why answers vary; what never goes into a public AI tool",["AI as a junior colleague","Probabilistic vs deterministic","Hallucination","Data privacy (traffic light)"],"Personal AI do's &amp; don'ts"],
              ["Asking clearly","Direction, input and expected result (DIG+8 basics); checking every answer",["DIG+8","R-C-T-F","Checking answers"],"Prompt templates for one's own tasks"],
              ["Projects, memory and instructions","Own documents in one place; standing instructions so nothing is repeated",["AI Project","NotebookLM","Memory &amp; custom instructions"],"A personal AI workspace"],
@@ -5001,8 +5022,8 @@ function aipaOptionsHTML(){
   <section class="ao" id="aipa-options">
     <div class="ao-wrap">
       <div class="ao-duo">
-      <div class="ao-box">
-      <div class="ao-head"><span class="ao-pill ao-pill-dark">AIPA · 12 sessions</span><h2>AI Proficiency Accelerator: three tiers, four sessions each</h2></div>
+      <div class="ao-box ao-box-aipa">
+      <div class="ao-head"><span class="ao-pill ao-pill-dark">AIPA · 4 to 12 sessions</span><h2>AI Proficiency Accelerator: three tiers, four sessions each</h2></div>
       <div class="ao-grid">${AIPA_TIERS.map(t=>`
         <article class="ao-card ao-${t.tone}">
           <div class="ao-top"><span class="ao-tag">${t.tag}</span><span class="ao-pill">${t.range}</span></div>
@@ -5011,6 +5032,7 @@ function aipaOptionsHTML(){
           <ol class="ao-list">${t.sessions.map(([h,d])=>`<li><span class="ao-n">${String(++n).padStart(2,'0')}</span><div><b>${h}</b><small>${d}</small></div></li>`).join('')}</ol>
         </article>`).join('')}
       </div>
+      ${go('aipa-session-plan','AIPA detailed session plan')}
       </div>
       <div class="ao-box ao-box-aisa">
         <div class="ao-head"><span class="ao-pill ao-pill-dark">AISA · 2 sessions</span><h2>AI Strategy Accelerator</h2></div>
@@ -5027,8 +5049,20 @@ function aipaOptionsHTML(){
       </div>
       </div>
       <div class="ao-strip">
-        <div><span class="ao-pill ao-pill-dark">AIBS · 1 day</span><b>Not ready for 12 sessions? Start with the AI Briefing Session:</b> a complete, practical picture of AI in a single day, 4 or 8 hours, no prerequisite.</div>
-        <div class="ao-links">${go('aibs','One-day briefing')}${go('aipa-session-plan','Detailed session plan')}</div>
+        <div><span class="ao-pill ao-pill-dark">AI for Work · 1 session</span><b>AI for Work is a single session:</b> AI used safely and well in everyday work, for a general audience, no prerequisite.</div>
+      </div>
+      <div class="ao-aibs">
+        <div class="ao-aibs-main">
+          <div class="ao-head"><span class="ao-pill ao-pill-dark">AIBS</span><h2>AI Briefing Session</h2></div>
+          <p><b>Not ready for AIPA yet?</b> A complete, practical picture of AI: what it is, where it fits, what it can and cannot do, and how to work with it independently. It stands on its own; AIPA or AISA can follow when relevant.</p>
+          <ul class="ao-aibs-topics"><li>How AI works</li><li>How to work with it</li><li>Where it fits</li><li>What it means for the organisation</li><li>Hands-on use</li><li>Time for the organisation's own questions</li></ul>
+          ${go('aibs','AIBS curriculum')}
+        </div>
+        <dl class="ao-aibs-facts">
+          <div><dt>Audience</dt><dd>Anyone; mixed groups work well</dd></div>
+          <div><dt>Prerequisite</dt><dd>None</dd></div>
+          <div><dt>Next step</dt><dd>AIPA or AISA, when relevant</dd></div>
+        </dl>
       </div>
     </div>
   </section>`;
@@ -5038,20 +5072,21 @@ const AIACC_FACILITATORS = [
   {key:"aisa",num:"01",tag:"AISA",name:"AI Strategy Accelerator",sub:"Leadership direction and AI strategy",accent:"#0d8c8a",soft:"#e3f4f3",
    people:[
      {init:"MA",name:"Mahtab Uddin Ahmed",role:"Strategy Lead",lines:["Founder, BuildCon Consultancies Limited","20+ years in strategic and finance transformation","Thought leadership: Embracing AI · Rethinking Leadership"]},
-     {init:"MC",name:"Munaf Mojib Chowdhury",role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC","Ex-Head of Meta Advertising Business in Bangladesh for an Official Meta ASP"],li:"linkedin.com/in/munafchowdhury"}
+     {init:"MC",name:"Munaf Mojib Chowdhury",logos:[["harvard-business-school","Harvard Business School"],["naspers","Naspers"],["axiata","Axiata"],["softbank","SoftBank"],["munaf-org",""],["telenor","Telenor"],["schibsted","Schibsted Media Group"],["aleph","Aleph"]],role:"Program Director",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC","Ex-Head of Meta Advertising Business in Bangladesh for an Official Meta ASP"],li:"linkedin.com/in/munafchowdhury"},
+     {init:"RI",name:"Rezwan Al Islam",logos:[["robi","Robi"]],role:"Program Director",lines:["Program Director, AI at Work corporate programme","Former Enterprise Business, Robi Axiata"],li:"linkedin.com/in/rezwanai"}
    ]},
   {key:"aipa",num:"02",tag:"AIPA",name:"AI Proficiency Accelerator",sub:"Hands-on AI capability for the workforce",accent:"#f5a623",soft:"#fdf1dc",
    people:[
-     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",role:"Program Director &amp; Core Facilitator",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata"],li:"linkedin.com/in/mahadib"},
-     {init:"RI",name:"Rezwan Al Islam",role:"Program Director",lines:["Program Director, AI at Work corporate programme","Former Enterprise Business, Robi Axiata"],li:"linkedin.com/in/rezwanai"},
-     {init:"MC",name:"Munaf Mojib Chowdhury",role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC"],li:"linkedin.com/in/munafchowdhury"},
-     {init:"SH",name:"Sakif Amzad Al Haque",role:"Facilitator",lines:["Sr. Deputy Manager, Brand &amp; Digital Media, MUMUSO Bangladesh","Former PRAN-RFL Group, Shukhee, The Daily Star","3× Bangladesh Brand Forum Awards · Author, “The Productive Marketer”"],li:"linkedin.com/in/sakifamzadalhaque"},
-     {init:"TI",name:"Talemul Islam",role:"Facilitator",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"}
+     {init:"HB",img:"assets/hadi-bhuiyan.jpg",name:"Hadi Bhuiyan",logos:[["commengine","CommEngine"],["robi","Robi"],["huawei","Huawei"],["nokia-siemens","Nokia Siemens Networks"],["premier-university","Premier University"]],role:"Program Director &amp; Core Facilitator",lines:["Co-Founder &amp; CPO, FutureMind AI (CommEngine Limited)","Consultant CPO, BuildNation Limited","Ex-Huawei, Nokia Siemens Networks, Robi Axiata; former faculty, Premier University","Member: National Blockchain Policy Forum, 4IR Committee (e-CAB), BDOSN, Institution of Engineers, Bangladesh"],li:"linkedin.com/in/mahadib"},
+     {init:"RI",name:"Rezwan Al Islam",logos:[["robi","Robi"]],role:"Program Director",lines:["Program Director, AI at Work corporate programme","Former Enterprise Business, Robi Axiata"],li:"linkedin.com/in/rezwanai"},
+     {init:"MC",name:"Munaf Mojib Chowdhury",logos:[["harvard-business-school","Harvard Business School"],["naspers","Naspers"],["axiata","Axiata"],["softbank","SoftBank"],["munaf-org",""],["telenor","Telenor"],["schibsted","Schibsted Media Group"],["aleph","Aleph"]],role:"Core Facilitator",lines:["Founder, Ekshathe Foundation","Head of Brand &amp; Communication, Axentec PLC","Ex-Head of Meta Advertising Business in Bangladesh for an Official Meta ASP"],li:"linkedin.com/in/munafchowdhury"},
+     {init:"SH",name:"Sakif Amzad Al Haque",logos:[["mumuso","MUMUSO"],["daily-star","The Daily Star"],["sakif-org-1",""],["juststorys","justStorys"],["sakif-org-2",""]],role:"Facilitator",lines:["Sr. Deputy Manager, Brand &amp; Digital Media, MUMUSO Bangladesh","Former PRAN-RFL Group, Shukhee, The Daily Star","7+ years in brand and digital marketing; 360° campaigns for 35+ FMCG brands; scaled a HealthTech to #1","3× Bangladesh Brand Forum Awards (incl. SDG Brand Champion; BBF Award, Digital &amp; Comms)","Author, “The Productive Marketer”"],li:"linkedin.com/in/sakifamzadalhaque"},
+     {init:"TI",name:"Talemul Islam",logos:[["talemul-companies","Companies worked with, including Millennium, Praava Health and Rahimafrooz"]],role:"Facilitator",lines:["Software Architect, Encoders Infotech","Former Software Architect, Millennium; former Senior Manager, Praava Health &amp; BatchService","11+ years in digital and AI products"],li:"linkedin.com/in/talemul"}
    ]},
   {key:"inf",num:"03",tag:"AI INFERENCE &amp; AGENTIC",name:"AI Inference &amp; Agentic",sub:"Private AI stacks, agents and integration",accent:"#16365a",soft:"#e6edf6",
    people:[
-     {init:"MA",name:"Maksud Alam",role:"Facilitator",lines:["Co-Founder, XpertSolvers Inc (SaaS &amp; enterprise AI building)","Co-Founder &amp; CTO, CommEngine &amp; Zachai","19+ years in digital transformation, blockchain and AI"],li:"linkedin.com/in/maksudalam"},
-     {init:"KT",name:"Kanij Fatema Tamanna",role:"Software Solution Architect",lines:["ImpactEngine","CommEngine Limited"],li:"linkedin.com/in/kftamanna"},
+     {init:"MA",name:"Maksud Alam",logos:[["hawar-it","HawarIT"],["commengine","CommEngine"],["xpertsolvers","XpertSolvers"],["aprosoft","Aprosoft"],["zachai","Zachai"]],role:"Facilitator",lines:["Co-Founder, XpertSolvers Inc (SaaS &amp; enterprise AI building)","Co-Founder &amp; CTO, CommEngine &amp; Zachai","19+ years in digital transformation, blockchain and AI"],li:"linkedin.com/in/maksudalam"},
+     {init:"KT",name:"Kanij Fatema Tamanna",logos:[["commengine","CommEngine"]],role:"Software Solution Architect",lines:["ImpactEngine","CommEngine Limited"],li:"linkedin.com/in/kftamanna"},
      {init:"DS",name:"Debabrata Sarkar",role:"Infrastructure Specialist",lines:["Former infrastructure expert at a2i and MySh"],li:"linkedin.com/in/debabrata-sarkar"},
      {init:"IJ",name:"Insan Arafat Jamil",role:"IIoT &amp; Connected Systems",lines:["FactoryNext"],li:"linkedin.com/in/insan-arafat-jamil"},
      {init:"RA",name:"Mohd. Ruhul Ameen",role:"AI / AR Architect",lines:["PhD, Marshall University","Founder, Ruhul Engineering"],li:"linkedin.com/in/ameenruhul"}
@@ -5066,6 +5101,7 @@ function aipaFacilitatorsHTML(){
             <div class="fac-name">${p.name}</div>
             <span class="fac-role">${p.role}</span>
             <ul class="fac-lines">${p.lines.map(l=>`<li>${l}</li>`).join('')}</ul>
+            ${p.logos?`<div class="fac-logos">${p.logos.map(([f,t])=>`<span class="fac-logo${f==='talemul-companies'?' fac-logo-wide':''}"><img src="assets/logos/people/${f}.png" alt="${t}"${t?` title="${t}"`:''} loading="lazy" decoding="async"></span>`).join('')}</div>`:''}
             ${p.li?`<a class="fac-li" href="https://${p.li}" target="_blank" rel="noopener">${p.li} ↗</a>`:''}
           </div>
         </div>`;
@@ -5103,6 +5139,10 @@ function aipaFacilitatorsHTML(){
   .fac-lines{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:3px}
   .fac-lines li{font-size:13px;line-height:1.45;color:#4b5563;padding-left:12px;position:relative}
   .fac-lines li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--fa)}
+  .fac-logos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fac-logo{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:3px 7px;background:#fff;border:1px solid #d6dee8;border-radius:8px}
+  .fac-logo img{display:block;height:100%;width:auto;max-width:88px;object-fit:contain}
+  .fac-logo-wide{height:34px}.fac-logo-wide img{max-width:100%}
   .fac-li{display:inline-block;margin-top:8px;font-family:var(--sans);font-weight:600;font-size:12px;color:#0d6f6d!important}
   .fac-li:hover{text-decoration:underline!important}
   .fac-note{margin:22px 0 0;color:#a9bbd0;font-size:13px}
@@ -5147,7 +5187,7 @@ function pageAIPA(){
           </div>
         </div>
         <div class="aipa-facts" style="min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding-top:6px">
-          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">12 sessions in 3 tiers: AI for Work, AI Proficiency, Enterprise AIPA</strong></div>
+          <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">4, 8 or 12 sessions in 3 tiers: AI Foundations, AI Proficiency, Enterprise AIPA</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Structure</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">3 tiers × 4 sessions</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Audience</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">All employees</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Prerequisite</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">None</strong></div>
@@ -5178,11 +5218,11 @@ ${aipaClientsByProgramme()}
       <div style="max-width:1040px;margin:0 auto clamp(30px,4vw,38px);text-align:center">
         <div style="font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--green)">The journey</div>
         <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0;text-wrap:balance">Three tiers. One progression.</h2>
-        <p style="max-width:780px;color:var(--muted);margin:18px auto 0;font-size:16.5px;line-height:1.7">Each tier is four sessions. An organisation can take the first tier on its own and continue to the next when ready.</p>
+        <p style="max-width:780px;color:var(--muted);margin:18px auto 0;font-size:16.5px;line-height:1.7">Each tier is four sessions, so AIPA runs as 4, 8 or 12 sessions. An organisation can take the first tier on its own and continue to the next when ready.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px">
         <div style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:24px;display:flex;flex-direction:column">
-          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Tier 1 · Sessions 1–4 · AI for Work</div>
+          <div style="color:var(--green);font-family:var(--sans);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600">Tier 1 · Sessions 1–4 · AI Foundations</div>
           <h3 style="font-family:var(--sans);font-weight:500;letter-spacing:-.02em;font-size:21px;margin:10px 0 0;line-height:1.25">Use AI safely and well in everyday work.</h3>
           <p style="color:var(--muted);font-size:14.5px;line-height:1.65;margin:8px 0 0">Very basic, for a general audience: safe use, asking clearly, own documents and standing instructions, and a first small tool built without code.</p>
           <div style="margin-top:16px;display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Safe use</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">DIG+8</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">Projects &amp; memory</span><span style="font-size:11.5px;border:1px solid rgba(28,32,43,.12);border-radius:0;padding:5px 10px;color:var(--muted)">No-code</span></div>
@@ -5239,7 +5279,7 @@ ${aipaClientsByProgramme()}
         <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0">What people usually want to know.</h2>
       </div>
       <div style="display:grid;gap:8px;max-width:900px;margin:0 auto">
-        <details open style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Do all three tiers have to be taken?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">No. Each tier is four sessions. Tier 1 (AI for Work) stands on its own for a general audience; Tiers 2 and 3 build on it. For a one-day start, the AI Briefing Session (AIBS) is available.</p></details>
+        <details open style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Do all three tiers have to be taken?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">No. Each tier is four sessions, so AIPA runs as 4, 8 or 12 sessions. Tier 1 (AI Foundations) stands on its own for a general audience; Tiers 2 and 3 build on it. For a shorter start, AI for Work is a single session, and the AI Briefing Session (AIBS) is also available.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Is AIPA just a course?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">No. Sessions are workshop-style, but the programme is built around projects that participants complete on their own work between lessons.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">Can one department take AIPA?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">Yes. AIPA can be shaped around one function or used across mixed teams.</p></details>
         <details style="border:1px solid rgba(28,32,43,.12);background:#fff;border-radius:0;padding:0 20px"><summary style="cursor:pointer;padding:16px 0;font-family:var(--sans);font-weight:500;font-size:16px">What changes after AIPA?</summary><p style="padding:0 0 17px;color:var(--muted);font-size:14.5px;line-height:1.7;margin:0">The goal is not just that people know more about AI. They start using it to handle recurring work faster, improve analysis, research and reporting, and build better ways of working into everyday tasks. When a workflow needs a deeper, integrated solution, AITA can take that next step into engineering.</p></details>
@@ -5249,20 +5289,6 @@ ${aipaClientsByProgramme()}
 
 ${aiaccDirector(!true)}
 ${aipaFacilitatorsHTML()}
-  <section style="padding:clamp(56px,8vw,86px) 0;background:var(--green-tint);border-top:1px solid rgba(28,32,43,.12);border-bottom:1px solid rgba(28,32,43,.12)">
-    <div style="width:min(1240px,calc(100% - 40px));margin:0 auto">
-      <div style="max-width:1040px;margin:0 auto clamp(30px,4vw,38px);text-align:center">
-        <div style="font-family:var(--sans);font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--green)">Explore the Accelerator</div>
-        <h2 style="font-family:var(--serif);font-weight:300;letter-spacing:-.032em;line-height:1.06;font-size:clamp(30px,3.9vw,54px);margin:10px 0 0">See the other programmes.</h2>
-        <p style="max-width:780px;color:var(--muted);margin:18px auto 0;font-size:16.5px;line-height:1.7">Each programme answers a different AI question.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px">
-        <a href="/aibs" onclick="showPage('aibs');return false" style="border:1px solid rgba(28,32,43,.12);border-radius:0;padding:18px;background:#fff;color:var(--ink);display:block" class="bnx-h3"><small style="display:block;color:var(--green);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600">01 · Briefing</small><strong style="display:block;margin-top:6px;font-family:var(--sans);font-weight:500;font-size:15px">AIBS — Understand AI</strong></a>
-        <a href="/aipa" onclick="showPage('aipa');return false" style="border:1px solid rgba(28,32,43,.12);border-radius:0;padding:18px;background:#fff;color:var(--ink);display:block" class="bnx-h3"><small style="display:block;color:var(--green);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600">02 · Workforce</small><strong style="display:block;margin-top:6px;font-family:var(--sans);font-weight:500;font-size:15px">AIPA — Build capability</strong></a>
-        <a href="/management-aisa" onclick="showPage('management-aisa');return false" style="border:1px solid rgba(28,32,43,.12);border-radius:0;padding:18px;background:#fff;color:var(--ink);display:block" class="bnx-h3"><small style="display:block;color:var(--green);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600">03 · Leadership</small><strong style="display:block;margin-top:6px;font-family:var(--sans);font-weight:500;font-size:15px">AISA — Decide the direction</strong></a>
-      </div>
-    </div>
-  </section>
 </section>
 </div>
 `;
@@ -6032,7 +6058,7 @@ function pageAIPASessionPlan(){
 <div class="aipa-slide aipa-ink" style="margin-bottom:18px">
   <div class="aipa-tag">Program 02 · AI Accelerator Suite</div>
   <div class="aipa-headline-xl">The AIPA<br><span style="color:#b9d4b8">Curriculum</span></div>
-  <div class="aipa-body" style="color:#d3d3cd;max-width:60ch">Twelve sessions in three tiers: AI for Work → AI Proficiency (Generative to Agentic) → Enterprise AIPA (Organisational AI Design &amp; Preparedness). Each tier is four sessions, so an organisation can start with the first tier and continue when ready.</div>
+  <div class="aipa-body" style="color:#d3d3cd;max-width:60ch">Up to twelve sessions in three tiers: AI Foundations → AI Proficiency (Generative to Agentic) → Enterprise AIPA (Organisational AI Design &amp; Preparedness). Each tier is four sessions, so an organisation can take 4, 8 or 12 sessions, starting with the first tier and continuing when ready.</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:32px">
     <div style="background:rgba(255,255,255,0.08);border-radius:0;padding:18px 16px"><div style="font-size:32px;font-weight:700;color:#b9d4b8;letter-spacing:-0.03em">12</div><div style="font-size:12px;color:#9a9a95;margin-top:4px">Sessions</div></div>
     <div style="background:rgba(255,255,255,0.08);border-radius:0;padding:18px 16px"><div style="font-size:32px;font-weight:700;color:#b9d4b8;letter-spacing:-0.03em">3</div><div style="font-size:12px;color:#9a9a95;margin-top:4px">Tiers of 4 sessions</div></div>
@@ -8830,9 +8856,9 @@ function pageFromPath(path){
 const PAGE_META = {
   about:{t:"Hadi Bhuiyan — Digital · AI · SaaS",d:"Digital, AI, Enterprise & SaaS leader in Bangladesh. Co-Founder of CommEngine, EasyDO.ai, FutureMind & BuildNation. 20+ years experience."},
   products:{t:"Products — Hadi Bhuiyan",d:"SaaS & AI products built by Hadi Bhuiyan: CommEngine SocialCRM, EasyDO.ai, EasyFlow, Madevo and more."},
-  aipa:{t:"AI Proficiency Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"AIPA is a project-based AI augmentation journey for employees — 12 sessions in three 4-session tiers: AI for Work, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness), with the one-day AI Briefing Session (AIBS) as an entry point; in three parts: foundations, automation, and workforce & organisation. Directed by Hadi Bhuiyan."},
+  aipa:{t:"AI Proficiency Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"AIPA is a project-based AI augmentation journey for employees — 4, 8 or 12 sessions in three 4-session tiers: AI Foundations, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness), with the single-session AI for Work and the AI Briefing Session (AIBS) as an entry point; in three parts: foundations, automation, and workforce & organisation. Directed by Hadi Bhuiyan."},
   aibs:{t:"AI Briefing Session (AIBS) — BuildNation | Hadi Bhuiyan",d:"AIBS gives people a complete, practical picture of AI in a single day — 4 or 8 hours, no prerequisite — so they can understand AI and work with it independently."},
-  'aipa-session-plan':{t:"AIPA Session Plan — BuildNation | Hadi Bhuiyan", d:"The AIPA Curriculum — 12 sessions in three 4-session tiers: AI for Work, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness)."},
+  'aipa-session-plan':{t:"AIPA Session Plan — BuildNation | Hadi Bhuiyan", d:"The AIPA Curriculum — up to 12 sessions in three 4-session tiers: AI Foundations, AI Proficiency (Generative to Agentic) and Enterprise AIPA (Organisational AI Design & Preparedness)."},
   'management-aisa':{t:"AI Strategy Accelerator (AISA) — BuildNation | Hadi Bhuiyan",d:"AISA is a leadership-level consulting engagement for CxOs, HoDs and senior management that ends in a draft AI transformation strategy and action plan leadership can own."},
   programs:{t:"AI Accelerator (AIPA) — BuildNation | Hadi Bhuiyan",d:"BuildNation's AI Accelerator suite: AISA, AIPA and AITA. 350+ executives trained across 9 organizations."},
   'ai-inference':{t:"AI Inference Consultancy — Enterprise AI & CoWork | Hadi Bhuiyan",d:"Enterprise AI & CoWork consultancy for regulated organisations: AI inference infrastructure, RAG, workflow sandboxing, no-code launcher, legacy integration and governance, delivered as a scope, cost and roadmap document."},
