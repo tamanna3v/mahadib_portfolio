@@ -4147,7 +4147,7 @@ function pageAbout(){
       <p class="hm-text hm-small">${EDUCATION.slice(1).map(e=>e.title).join(' · ')}</p>
     </article>
     ${CERTIFICATIONS.map(c=>`
-    <article class="hm-box hm-cert">
+    <article class="hm-box hm-cert${c.code==='CxO'?' hm-yellow':''}">
       <div class="hm-kicker">Certification${c.year?` · ${c.year}`:''}</div>
       <h3 class="hm-h3">${c.title}</h3>
       <p class="hm-text hm-small">${c.issuer}</p>
@@ -9015,6 +9015,7 @@ body.has-subtabs.deck-mode .aipa-slide-inner{padding-top:calc(var(--nav-h,76px) 
 .hm-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .hm-badges span{background:var(--g);color:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px/1 var(--sans)}
 .hm-cert{border-color:var(--g)}
+.hm-cert.hm-yellow{border-color:var(--n)}
 /* competence */
 .hm-competence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;background:var(--gs)}
 .hm-chips{display:flex;flex-wrap:wrap;gap:6px}
