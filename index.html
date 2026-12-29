@@ -2837,8 +2837,9 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .subtabs .subtab.subtab-hl{background:#f9c74f!important;color:#0f2a3a!important;border:1.5px solid #0f2a3a!important}
 .subtabs .subtab.subtab-hl.active{background:#f2a600!important}
 /* AIPA clients by programme */
-.apc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-@media(max-width:860px){.apc-grid{grid-template-columns:minmax(0,1fr)}}
+.apc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:1100px){.apc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.apc-grid{grid-template-columns:minmax(0,1fr)}}
 .apc-col{background:#fff;border:2px solid #0f2a3a;border-radius:20px;padding:16px 18px}
 .apc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:12px;border-bottom:1.5px dashed rgba(15,42,58,.25)}
 .apc-head b{font-family:var(--sans);font-size:20px;font-weight:700;color:#0f2a3a}
@@ -4901,13 +4902,6 @@ function aiaccClients(mint){
 // Logos (assets/logos/clients) come from the AIPA brochure, Drive brand files or the organisation's own site; no logo = name only.
 const APC_LOGO = "assets/logos/clients/";
 const AIPA_CLIENT_GROUPS = [
-  {prog:"AISA", full:"AI Strategy Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
-    {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
-    {n:"Dhaka Bank Limited",logo:"dhaka-bank.png"},
-    {n:"Rahimafrooz",logo:"rahimafrooz.png"},
-    {n:"Ispahani Group",logo:"ispahani.png"},
-    {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
   {prog:"AIPA", full:"AI Proficiency Accelerator · 4 to 12 sessions (4, 8 or 12)", items:[
     {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
@@ -4915,13 +4909,20 @@ const AIPA_CLIENT_GROUPS = [
     {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
     {n:"ABC Real Estate",logo:"abc-real-estate.png"},
     {n:"ICMAB",logo:"icmab.png"}]},
+  {prog:"AISA", full:"AI Strategy Accelerator", items:[
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
+    {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
+    {n:"Dhaka Bank Limited",logo:"dhaka-bank.png"},
+    {n:"Rahimafrooz",logo:"rahimafrooz.png"},
+    {n:"Ispahani Group",logo:"ispahani.png"},
+    {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
   {prog:"AI for Work", full:"Single session", items:[
     {n:"Grameen Danone",logo:"grameen-danone.png"},
     {n:"Rethinking Leadership 5 (Banking)"},
     {n:"Rethinking Leadership 6 (Insurance)"},
     {n:"Nitol Niloy",logo:"nitol-niloy.png"},
     {n:"BSRM",logo:"bsrm.png"}]},
-  {prog:"EDGE · Government", full:"World Bank–supported EDGE Project, ICT Division", logo:"edge.png", wide:true, items:[
+  {prog:"EDGE · Government", full:"World Bank–supported EDGE Project, ICT Division", logo:"edge.png", items:[
     {n:"Prime Minister's Office",logo:"prime-ministers-office.png"},
     {n:"Local Government Engineering Department (LGED)"},
     {n:"National Board of Revenue",logo:"nbr.png"},
