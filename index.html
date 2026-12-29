@@ -2813,6 +2813,7 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .apc-list{display:flex;flex-wrap:wrap;gap:8px}
 .apc-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-family:var(--sans);font-size:13px;font-weight:500;color:#0f2a3a;background:var(--green-soft);border:1px solid rgba(15,42,58,.18);border-radius:999px;padding:6px 12px;line-height:1.3}
 .apc-chip.has-logo{padding:4px 12px 4px 4px}
+.apc-logo+.apc-logo{margin-left:-4px}
 .apc-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;height:28px;min-width:28px;max-width:104px;padding:3px 6px;background:#fff;border:1px solid rgba(15,42,58,.12);border-radius:999px;overflow:hidden}
 .apc-logo img{display:block;height:100%;width:auto;max-width:92px;object-fit:contain}
 .apc-wide{grid-column:1/-1}
@@ -4834,21 +4835,21 @@ function aiaccClients(mint){
 const APC_LOGO = "assets/logos/clients/";
 const AIPA_CLIENT_GROUPS = [
   {prog:"AISA", full:"AI Strategy Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logo:"beximco-pharma.png"},
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Icecream Industries (Polar)",logo:"polar.png"},
     {n:"Dhaka Bank Limited",logo:"dhaka-bank.png"},
     {n:"Rahimafrooz",logo:"rahimafrooz.png"},
     {n:"Ispahani Group",logo:"ispahani.png"},
     {n:"LafargeHolcim",logo:"lafargeholcim.png"}]},
   {prog:"AIPA", full:"AI Proficiency Accelerator", items:[
-    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logo:"beximco-pharma.png"},
+    {n:"Beximco Pharma, Synovia Pharma &amp; Nuvista Pharma (multiple cohorts)",logos:["beximco-pharma.png","synovia.png","nuvista.png"]},
     {n:"Dhaka Bank (multiple cohorts)",logo:"dhaka-bank.png"},
     {n:"Japan Solartech",logo:"japan-solartech.png"},
     {n:"Ispahani Group (multiple cohorts)",logo:"ispahani.png"},
-    {n:"ABC Real Estate"},
+    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
     {n:"ICMAB",logo:"icmab.png"}]},
   {prog:"AI for Work", full:"Tier 1 · Sessions 1–4", items:[
-    {n:"ABC Real Estate"},
+    {n:"ABC Real Estate",logo:"abc-real-estate.png"},
     {n:"Grameen Danone",logo:"grameen-danone.png"},
     {n:"Rethinking Leadership 5 (Banking)"},
     {n:"Rethinking Leadership 6 (Insurance)"},
@@ -4858,8 +4859,8 @@ const AIPA_CLIENT_GROUPS = [
     {n:"Prime Minister's Office",logo:"prime-ministers-office.png"},
     {n:"Local Government Engineering Department (LGED)"},
     {n:"National Board of Revenue",logo:"nbr.png"},
-    {n:"Directorate General of Health Services"},
-    {n:"Department of Youth Development"},
+    {n:"Directorate General of Health Services",logo:"dghs.png"},
+    {n:"Department of Youth Development",logo:"dyd.png"},
     {n:"National Cyber Security Agency",logo:"ncsa.png"},
     {n:"EDGE Environment Journalists"}]}
 ];
@@ -4875,7 +4876,7 @@ function aipaClientsByProgramme(){
         ${AIPA_CLIENT_GROUPS.map(g=>`
         <div class="apc-col${g.wide?' apc-wide':''}">
           <div class="apc-head">${g.logo?`<img class="apc-head-logo" src="${APC_LOGO}${g.logo}" alt="" loading="lazy" decoding="async">`:''}<b>${g.prog}</b><span>${g.full}</span></div>
-          <div class="apc-list">${g.items.map(c=>`<span class="apc-chip${c.logo?' has-logo':''}">${c.logo?`<span class="apc-logo"><img src="${APC_LOGO}${c.logo}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="apc-name">${c.n}</span></span>`).join('')}</div>
+          <div class="apc-list">${g.items.map(c=>{const ls=c.logos||(c.logo?[c.logo]:[]);return `<span class="apc-chip${ls.length?' has-logo':''}">${ls.map(f=>`<span class="apc-logo"><img src="${APC_LOGO}${f}" alt="" loading="lazy" decoding="async"></span>`).join('')}<span class="apc-name">${c.n}</span></span>`;}).join('')}</div>
         </div>`).join('')}
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin-top:18px">
