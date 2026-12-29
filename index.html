@@ -2698,6 +2698,13 @@ body:has(#pg-gov-aipa),body:has(#pg-ai-inference){background:#e8f5ee!important;b
 .ao-card{display:flex;flex-direction:column;gap:10px;border:2.5px solid #0f2a3a;border-radius:24px;padding:20px 22px 22px;min-width:0}
 .ao-card:nth-child(1){transform:rotate(-.5deg)}.ao-card:nth-child(3){transform:rotate(.5deg)}
 .ao-mint{background:#d8f1e3}.ao-yellow{background:#f9c74f}.ao-sky{background:#dbeafa}
+/* AIPA hero: six quick facts as tilted poster boxes */
+.aipa-facts > div{border:2px solid #0f2a3a;border-radius:18px;padding:14px 16px 15px;min-width:0;transform:rotate(-.5deg);transition:transform .2s ease}
+.aipa-facts > div:nth-child(even){transform:rotate(.5deg)}
+.aipa-facts > div:hover{transform:rotate(0) translateY(-3px)}
+.aipa-facts > div:nth-child(3n+1){background:#d8f1e3}.aipa-facts > div:nth-child(3n+2){background:#f9c74f}.aipa-facts > div:nth-child(3n){background:#dbeafa}
+.aipa-facts > div small{color:#0f2a3a!important;opacity:.72}
+.aipa-facts > div strong{color:#0f2a3a}
 .ao-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .ao-tag{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;color:#0f2a3a}
 .ao-big{font-family:var(--sans);font-weight:800;font-size:28px;line-height:1;color:#0f9455}
@@ -5039,7 +5046,7 @@ function pageAIPA(){
             <a href="/aibs" onclick="showPage('aibs');return false" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:0;padding:13px 22px;font-family:var(--sans);font-weight:500;font-size:14px;background:#fff;color:var(--ink);border:1px solid rgba(28,32,43,.14)" class="bnx-h2">Start with AIBS</a>
           </div>
         </div>
-        <div style="min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px 24px;padding-top:6px">
+        <div class="aipa-facts" style="min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;padding-top:6px">
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Format</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">12 sessions in 3 tiers: AI for Work, AI Proficiency, Enterprise AIPA</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Structure</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">3 tiers × 4 sessions</strong></div>
           <div><small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-family:var(--sans);font-weight:600;margin-bottom:5px">Audience</small><strong style="display:block;font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.35">All employees</strong></div>
