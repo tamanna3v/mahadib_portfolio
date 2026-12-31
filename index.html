@@ -3193,6 +3193,40 @@ footer{background:var(--ev-navy)!important;font-family:var(--sans)!important;let
 #pg-aipa .fac{padding:clamp(32px,4vw,52px) 0}
 #pg-aipa .fac-grid{margin-top:clamp(20px,2.4vw,28px)}
 #pg-aipa .bnx h2[style*="margin:18px auto 0"],#pg-aipa .bnx p[style*="margin:18px auto 0"]{margin-top:10px!important}
+/* /consulting: clearer structure and less empty space (29 Dec 2026) */
+#pg-consulting > .section-title:first-child{padding-top:28px!important}
+#pg-consulting > .section-sub{margin-bottom:14px!important}
+#pg-consulting .crx-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+#pg-consulting .crx-jump a{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--ev-navy);background:#fff;border:2px solid var(--ev-navy);border-radius:999px;padding:6px 14px;text-decoration:none}
+#pg-consulting .crx-jump a:hover{background:var(--ev-yellow)}
+#pg-consulting .crx-box{border:2.5px dashed #0f2a3a;border-radius:28px;padding:18px;margin:0 0 18px;scroll-margin-top:140px}
+#pg-consulting .crx-cons{background:#fff2c9}
+#pg-consulting .crx-res{background:#e1edfb}
+#pg-consulting .crx-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}
+#pg-consulting .crx-head h3{margin:0;font-family:var(--sans);font-weight:700;font-size:clamp(22px,2.2vw,30px);color:#0f2a3a;letter-spacing:-.01em}
+#pg-consulting .crx-head p{flex-basis:100%;margin:0;font-size:15px;color:var(--ev-teal)}
+#pg-consulting .crx-pill{background:#0f2a3a;color:#fff;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:999px;padding:5px 12px}
+#pg-consulting .cons-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:start}
+#pg-consulting .cons-grid .cons-featured{grid-column:1/-1!important;grid-row:auto!important;padding:20px 22px!important}
+#pg-consulting .cons-feat-badge{margin-bottom:10px}
+#pg-consulting .cons-card{padding:18px 20px!important}
+#pg-consulting .cons-abs{margin-top:10px!important;padding-top:10px!important}
+#pg-consulting .cons-focus,#pg-consulting .cons-clients{margin-top:10px}
+#pg-consulting .cons-firm{margin-top:12px!important;padding-top:10px!important}
+#pg-consulting .cons-wide{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:22px;align-items:start}
+#pg-consulting .cons-wide > *{grid-column:1}
+#pg-consulting .cons-wide > .cons-blog{grid-column:2;grid-row:1 / span 8;margin-top:0}
+#pg-consulting .sub-label{margin:18px 0 12px!important}
+#pg-consulting .sub-label:first-child{margin-top:0!important}
+#pg-consulting .sub-label h3{font-size:clamp(20px,2vw,26px)!important;padding-bottom:8px!important}
+#pg-consulting .research-grid,#pg-consulting .writing-grid{gap:12px!important}
+#pg-consulting .research-grid .research-card,#pg-consulting .writing-card{padding:18px!important;gap:8px!important}
+#pg-consulting .research-grid .research-abs{padding-top:8px!important}
+#pg-consulting .writing-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#pg-consulting .research-grid:not(.rs-blog-grid){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1100px){#pg-consulting .cons-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#pg-consulting .writing-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){#pg-consulting .cons-wide{grid-template-columns:minmax(0,1fr)}#pg-consulting .cons-wide > .cons-blog{grid-column:1;grid-row:auto;margin-top:12px}#pg-consulting .research-grid:not(.rs-blog-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){#pg-consulting .cons-grid,#pg-consulting .writing-grid,#pg-consulting .research-grid:not(.rs-blog-grid){grid-template-columns:minmax(0,1fr)!important}#pg-consulting .crx-box{padding:12px;border-radius:20px}}
 .rs-blog-grid{grid-template-columns:minmax(0,1fr)!important}
 .rs-blog-card{text-align:left;cursor:pointer;font:inherit;background:var(--ev-yellow)!important;border-color:var(--ev-yellow)!important;width:100%}
 .rs-blog-card .research-title{font-family:"Hind Siliguri",var(--sans)!important;font-size:clamp(22px,2.4vw,30px)!important}
@@ -4588,7 +4622,7 @@ function consultingSection(){
     const docRow = c.doc ? `
       <a href="${c.doc.href}" target="_blank" rel="noopener" class="cons-doc-link">${c.doc.label}</a>` : '';
     return `
-      <div class="research-card cons-card${c.featured ? ' cons-featured' : ''}">
+      <div class="research-card cons-card${c.featured ? ' cons-featured' : ''}${c.blog ? ' cons-wide' : ''}">
         ${c.featured ? '<div class="cons-feat-badge">★ Top priority engagement</div>' : ''}
         <div class="cons-head">
           <span class="cons-icon" style="background:${c.bg}">${c.icon}</span>
@@ -4616,10 +4650,15 @@ function pageConsulting(){
   return `
     <h2 class="section-title">Consulting &amp; Research</h2>
     <p class="section-sub">Advisory engagements across enterprise AI strategy, digital banking, data-center infrastructure, operational governance and public-sector innovation.</p>
-    ${consultingSection()}
-    <h2 class="section-title cr-research-head" id="research">Research &amp; Writings</h2>
-    <p class="section-sub">IEEE publications, policy contributions, academic reviews &amp; writings</p>
-    ${researchSection()}`;
+    <nav class="crx-jump" aria-label="On this page"><a href="#crx-consulting" onclick="document.getElementById('crx-consulting').scrollIntoView({block:'start'});return false">Consulting · ${CONSULTING.length} engagements</a><a href="#research" onclick="document.getElementById('research').scrollIntoView({block:'start'});return false">Research &amp; Writings</a></nav>
+    <section class="crx-box crx-cons" id="crx-consulting">
+      <div class="crx-head"><span class="crx-pill">Consulting</span><h3>Advisory engagements</h3></div>
+      ${consultingSection()}
+    </section>
+    <section class="crx-box crx-res" id="research">
+      <div class="crx-head"><span class="crx-pill">Research</span><h3>Research &amp; Writings</h3><p>IEEE publications, policy contributions, academic reviews &amp; writings</p></div>
+      ${researchSection()}
+    </section>`;
 }
 
 function pageRecognition(){
