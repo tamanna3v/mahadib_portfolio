@@ -4650,7 +4650,7 @@ function pageConsulting(){
   return `
     <h2 class="section-title">Consulting &amp; Research</h2>
     <p class="section-sub">Advisory engagements across enterprise AI strategy, digital banking, data-center infrastructure, operational governance and public-sector innovation.</p>
-    <nav class="crx-jump" aria-label="On this page"><a href="#crx-consulting" onclick="document.getElementById('crx-consulting').scrollIntoView({block:'start'});return false">Consulting · ${CONSULTING.length} engagements</a><a href="#research" onclick="document.getElementById('research').scrollIntoView({block:'start'});return false">Research &amp; Writings</a></nav>
+    <div class="crx-jump" role="navigation" aria-label="On this page"><a href="#crx-consulting" onclick="document.getElementById('crx-consulting').scrollIntoView({block:'start'});return false">Consulting · ${CONSULTING.length} engagements</a><a href="#research" onclick="document.getElementById('research').scrollIntoView({block:'start'});return false">Research &amp; Writings</a></div>
     <section class="crx-box crx-cons" id="crx-consulting">
       <div class="crx-head"><span class="crx-pill">Consulting</span><h3>Advisory engagements</h3></div>
       ${consultingSection()}
